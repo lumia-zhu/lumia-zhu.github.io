@@ -60,9 +60,9 @@ The `.github/workflows/pages.yml` workflow builds pull requests for validation a
 Browser dependencies are limited to the small native site script; Markdown parsing and syntax highlighting run only during the build. The design is based on Kards by Styleshout. Font and icon assets retain their existing notices and licenses.
 # Website analytics
 
-Published pages use the existing GA4 stream after the visitor opts in. Analytics settings in the footer lets visitors change their choice. The two legacy redirects have no tag.
+Content pages send cookieless measurements to the existing GA4 stream with analytics and advertising storage denied. No prompt is displayed. Previously saved declines, Global Privacy Control, and Do Not Track disable measurement entirely.
 
 Use `paper_resource_click` for paper rankings, grouped by `paper_id` and `resource_type`. Native `click` and `file_download` are separate diagnostics. Add `data-resource` to each new paper resource link and keep the main PDF first inside its card or project. The PDF filename supplies a consistent paper ID across pages. Mark personal contact links with `data-contact="email"` or `data-contact="cv"` and `data-entry` for the position.
 
-Report CV and contact clicks using `cv_click` and `contact_email_click`. For the combined rate, divide sessions with either event by all sessions; a session with both counts once. Use campaign tags on external shares, for example `?utm_source=chi&utm_medium=qr&utm_campaign=poster`.
+Report CV and contact clicks using `cv_click` and `contact_email_click`. Use click and page-view volumes where available. User counts, cross-page sessions and session-based rates are unreliable with this setup. Standard GA4 reports can omit cookieless traffic when behavioral modeling is unavailable. Use campaign tags on external shares, for example `?utm_source=chi&utm_medium=qr&utm_campaign=poster`.
 

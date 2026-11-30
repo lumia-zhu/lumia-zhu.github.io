@@ -17,7 +17,8 @@ for (const file of files) {
   const html = await readFile(file, 'utf8');
   const name = path.relative(root, file);
   const expectedTags = ['experience.html', 'blog-post.html'].includes(name) ? 0 : 1;
-  assert.equal((html.match(/src="\/js\/analytics\.js"/g) || []).length, expectedTags, `${name}: analytics coverage`);
+  assert.equal((html.match(/src="\/js\/analytics\.js(?:\?v=\d+)?"/g) || []).length, expectedTags, `${name}: analytics coverage`);
+  assert(!/analytics-choice|analytics-settings|data-consent=/.test(html), `${name}: unexpected analytics prompt`);
   assert(!html.includes('googletagmanager.com/gtag'), `${name}: analytics must respect consent`);
   for (const [, anchor] of html.matchAll(/(<a\b[^>]*href="(?:[^"]*papers\/[^"]*\.pdf|mailto:zihaozhu9-c@[^"]*)"[^>]*>)/g)) {
     assert(/data-(resource|contact)=/.test(anchor), `${name}: missing event category on ${anchor}`);
