@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
@@ -105,5 +105,17 @@ for (const post of posts) {
 }
 
 await cp(path.join(root, 'node_modules/highlight.js/styles/atom-one-dark.min.css'), path.join(output, 'css/highlight.css'));
+const choice = await read('inc/analytics.html');
+// Apply the same opt-in and tag to every published content page, including future projects.
+for (const name of await readdir(output, { recursive: true })) {
+  if (!name.endsWith('.html') || ['experience.html', 'blog-post.html'].includes(name)) continue;
+  const file = path.join(output, name);
+  const html = await readFile(file, 'utf8');
+  if (!html.includes('</footer>')) throw new Error(`Missing analytics settings footer in ${name}`);
+  await writeFile(file, html
+    .replace('</head>', '<link rel="stylesheet" href="/css/analytics.css">\n<script defer src="/js/analytics.js"></script>\n</head>')
+    .replace('</footer>', '<button class="analytics-settings" type="button" lang="en" hidden>Analytics settings</button></footer>')
+    .replace('</body>', choice + '\n</body>'));
+}
 await writeFile(path.join(output, '.nojekyll'), '');
 console.log(`Built ${posts.length} static articles, 5 root pages, and project pages in _site.`);

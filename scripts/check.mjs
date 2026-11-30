@@ -16,6 +16,12 @@ let links = 0;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
   const name = path.relative(root, file);
+  const expectedTags = ['experience.html', 'blog-post.html'].includes(name) ? 0 : 1;
+  assert.equal((html.match(/src="\/js\/analytics\.js"/g) || []).length, expectedTags, `${name}: analytics coverage`);
+  assert(!html.includes('googletagmanager.com/gtag'), `${name}: analytics must respect consent`);
+  for (const [, anchor] of html.matchAll(/(<a\b[^>]*href="(?:[^"]*papers\/[^"]*\.pdf|mailto:zihaozhu9-c@[^"]*)"[^>]*>)/g)) {
+    assert(/data-(resource|contact)=/.test(anchor), `${name}: missing event category on ${anchor}`);
+  }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${name}: expected one page title`);
   assert.equal((html.match(/<main\b/g) || []).length, 1, `${name}: expected one main landmark`);
   assert(!/Loading (?:post|posts)|data-include=|\{\{\w+\}\}/.test(html), `${name}: unresolved dynamic content`);
