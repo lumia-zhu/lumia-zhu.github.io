@@ -5,8 +5,40 @@
     border-top: 0;
 }
 .news-widget .news-timeline { padding-left: 1.8rem; }
-.news-widget .news-timeline::before { left: 0; }
-.news-widget .news-timeline-dot { left: calc(-1.8rem + 1px); }
+.news-widget .news-timeline::before { left: 0; top: calc(.6rem + .5lh); }
+.news-widget .news-timeline-dot {
+    left: calc(-1.8rem + 1px);
+    top: calc(.6rem + .5lh - 4px);
+}
+.news-widget .news-timeline-item:first-child .news-timeline-dot {
+    top: calc(.6rem + .5lh - 6px);
+    width: 12px;
+    height: 12px;
+    border: 0;
+    box-shadow: 0 0 0 3px rgba(102, 186, 183, .22);
+}
+.news-widget .news-event { white-space: nowrap; }
+.news-widget .news-toggle[hidden] { display: none; }
+.news-widget .news-toggle {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-left: 1.8rem;
+    font: 1.2rem/1.5 "poppins-medium", sans-serif;
+    color: #337572;
+    cursor: pointer;
+}
+#experience .home-service .exp-card-desc a { color: #337572; }
+.news-widget .news-toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+.news-widget :is(.news-toggle, .news-link):focus-visible,
+.home-service .exp-card-desc a:focus-visible {
+    outline: 2px solid #337572;
+    outline-offset: 3px;
+}
 .news-widget .news-widget-title {
     position: relative;
     margin-bottom: 1.2rem;

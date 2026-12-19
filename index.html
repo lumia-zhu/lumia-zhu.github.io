@@ -15,7 +15,7 @@
 	<!-- CSS -->
    <link rel="stylesheet" href="css/base.css">  
    <link rel="stylesheet" href="css/main.css?v=20261031-static">
-   <link rel="stylesheet" href="css/home.css?v=20261119-award-type">
+   <link rel="stylesheet" href="css/home.css?v=20261219-news">
 
 	<!-- Favicons -->
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -93,7 +93,21 @@
 			<!-- News & Travel 时间轴 -->
 				<div class="news-widget">
 					<h2 class="news-widget-title">News &amp; Travel</h2>
-					<ul class="news-timeline">
+					<ul class="news-timeline" id="home-news">
+						<li class="news-timeline-item">
+							<span class="news-timeline-dot"></span>
+							<div class="news-timeline-content">
+								<time class="news-timeline-date" datetime="2026-12">2026.12</time>
+								<span class="news-timeline-text">Our paper was accepted to <span class="news-event">CHI 2027!</span> See you in Pittsburgh!</span>
+							</div>
+						</li>
+						<li class="news-timeline-item">
+							<span class="news-timeline-dot"></span>
+							<div class="news-timeline-content">
+								<time class="news-timeline-date" datetime="2026-11">2026.11</time>
+								<span class="news-timeline-text">I’m co-organizing a <a href="https://adhd-productivity.github.io/" target="_blank" rel="noopener" class="news-link news-event">CHI 2027 Meet-Up</a> on designing GenAI-powered productivity tools for individuals with ADHD.</span>
+							</div>
+						</li>
 						<li class="news-timeline-item">
 							<span class="news-timeline-dot"></span>
 							<div class="news-timeline-content">
@@ -123,6 +137,7 @@
 							</div>
 				   </li>
 					</ul>
+					<button type="button" class="news-toggle" aria-controls="home-news" aria-expanded="false" hidden>Show more</button>
    		</div>
 
    	</div>
@@ -500,6 +515,18 @@
 				<h2 id="home-section-3" class="exp-block-header">Academic Service</h2>
 				<div class="exp-timeline exp-timeline--flat">
 
+					<!-- Meet-Up Co-organizer -->
+					<div class="exp-card">
+						<div class="exp-card-body">
+							<div class="exp-card-top">
+								<div>
+									<h3 class="exp-card-title">Meet-Up Co-organizer</h3>
+								</div>
+							</div>
+							<p class="exp-card-desc">CHI 2027 · <a href="https://adhd-productivity.github.io/" target="_blank" rel="noopener">Redesigning Productivity Tools for ADHD With Generative AI</a></p>
+						</div>
+					</div>
+
 					<!-- Conference Reviewer -->
 					<div class="exp-card">
 						<div class="exp-card-body">
@@ -565,7 +592,7 @@
 		      </div>
 
 	<!-- JavaScript -->
-   <script defer src="js/site.js"></script>
+   <script defer src="js/site.js?v=20261219-news"></script>
 
 </body>
 </html>

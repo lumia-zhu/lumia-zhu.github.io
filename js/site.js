@@ -22,6 +22,27 @@
   });
   mobile.addEventListener('change', closeMenu);
 
+  // Leave the full timeline readable if scripting is unavailable.
+  const newsToggle = document.querySelector('.news-toggle');
+  const olderNews = document.querySelectorAll('#home-news > li:nth-child(n+5)');
+  if (newsToggle && olderNews.length) {
+    function setExpanded(expanded) {
+      olderNews.forEach(item => { item.hidden = !expanded; });
+      newsToggle.setAttribute('aria-expanded', String(expanded));
+      newsToggle.textContent = expanded ? 'Show less' : 'Show more';
+    }
+    setExpanded(false);
+    newsToggle.hidden = false;
+    newsToggle.addEventListener('click', () => {
+      const expand = newsToggle.getAttribute('aria-expanded') === 'false';
+      setExpanded(expand);
+      if (expand && newsToggle.matches(':focus-visible')) {
+        olderNews[0].tabIndex = -1;
+        olderNews[0].focus();
+      }
+    });
+  }
+
   const experience = document.querySelector('#experience.home-experience');
   const homeLink = nav?.querySelector('a[href="#top"]');
   const experienceLink = nav?.querySelector('a[href="#experience"]');
