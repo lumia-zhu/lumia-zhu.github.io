@@ -4,7 +4,7 @@ Static academic website hosted at <https://lumia-zhu.github.io/>. The existing H
 
 ## Local preview
 
-With Node.js 22 or newer and Python 3 installed:
+Use a Git checkout with Node.js 22 or newer and Python 3 installed.
 
 ```sh
 npm ci
@@ -44,7 +44,7 @@ Each article has a complete static page at `/blog/my-post/`. Reading it needs no
 - `blog.html`: blog listing template; `<!-- BLOG_POSTS -->` is filled by the build.
 - `projects/chi2026-metacognition/`: standalone CHI 2026 project page, scoped styles, citation, and contributor assets. Project folders are copied to `_site/projects/` during the build.
 - `_templates/post.html`: shared article layout.
-- `inc/footer.html`: shared footer, inserted at build time into every full page.
+- `inc/footer.html` and `css/footer.css` define the shared footer. Include `<div data-include="inc/footer.html"></div>` in new pages, including project pages.
 - `css/base.css`, `css/main.css`, `css/home.css`: base, shared, and homepage styles.
 - `css/fonts.css`: locally hosted WOFF2 fonts with `font-display: swap`.
 - `js/site.js`: navigation, section highlighting, back-to-top, and image previews.
@@ -54,6 +54,8 @@ Each article has a complete static page at `/blog/my-post/`. Reading it needs no
 `experience.html` redirects to `index.html#experience`, so old links stay useful without maintaining a second version of the CV.
 
 ## Deployment
+
+All pages show the same “Last updated” month. The build reads the latest Git commit affecting HTML, blog content, images, papers, project assets or citations. It uses the Asia/Shanghai time zone and the build year for copyright. Rebuilding the same content leaves the update month unchanged. Use a full Git history for publication.
 
 The `.github/workflows/pages.yml` workflow builds pull requests for validation and deploys successful `master` builds through GitHub Pages. The repository's Pages source is **GitHub Actions**.
 

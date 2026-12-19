@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,6 +23,18 @@ for (const post of posts) {
   seen.add(post.slug);
 }
 
+// Checkout mtimes change on every deploy. Use the latest content commit site-wide.
+const updatedAt = new Date(execFileSync('git', [
+  'log', '-1', '--format=%cI', '--', ':(glob)**/*.html', 'blog', 'images',
+  'papers', 'projects/*/assets/*', 'projects/*/*.bib'
+], { cwd: root, encoding: 'utf8' }).trim());
+if (Number.isNaN(updatedAt.valueOf())) throw new Error('Missing site content history');
+const dateOptions = { timeZone: 'Asia/Shanghai', year: 'numeric' };
+const footer = (await read('inc/footer.html')).replace(/<!--[\s\S]*?-->/g, '').trim()
+  .replace('{{year}}', new Date().toLocaleDateString('en-US', dateOptions))
+  .replace('{{month}}', updatedAt.toLocaleDateString('sv-SE', { ...dateOptions, month: '2-digit' }))
+  .replace('{{updated}}', updatedAt.toLocaleDateString('en-US', { ...dateOptions, month: 'long' }));
+
 // Recreate only the generated directory, using Node's filesystem API.
 // It is always the fixed _site child of this repository.
 const { rm } = await import('node:fs/promises');
@@ -36,8 +49,6 @@ for (const directory of ['css', 'js', 'fonts', 'images', 'papers', 'projects', '
 await cp(path.join(root, 'favicon.ico'), path.join(output, 'favicon.ico'));
 await cp(path.join(root, 'blog/posts.json'), path.join(output, 'blog/posts.json'));
 
-const footer = (await read('inc/footer.html')).replace(/<!--[\s\S]*?-->/g, '').trim();
-const includeFooter = (html) => html.replace(/<div data-include="inc\/footer.html"><\/div>/g, footer);
 const articleUrl = (post) => `/blog/${post.slug}/`;
 const cards = posts.map((post) => `
   <a class="blog-card" href="${articleUrl(post)}" lang="${post.lang}">
@@ -47,7 +58,7 @@ const cards = posts.map((post) => `
   </a>`).join('\n');
 
 for (const name of ['index.html', 'publications.html', 'experience.html', 'blog.html', 'blog-post.html']) {
-  let html = includeFooter(await read(name));
+  let html = await read(name);
   html = html.replace('<!-- BLOG_POSTS -->', cards);
   const legacyLinks = posts.map((post) => `<li lang="${post.lang}"><a href="${articleUrl(post)}">${escape(post.title)}</a></li>`).join('\n');
   html = html.replace('<!-- LEGACY_POST_LINKS -->', legacyLinks);
@@ -95,22 +106,26 @@ for (const post of posts) {
     body,
     codeStyles: /<pre><code/.test(body) ? '<link rel="stylesheet" href="/css/highlight.css">' : ''
   };
-  const html = includeFooter(template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in replacements)) throw new Error(`Unknown template field: ${key}`);
     return replacements[key];
-  }));
+  });
   const folder = path.join(output, 'blog', post.slug);
   await mkdir(folder, { recursive: true });
   await writeFile(path.join(folder, 'index.html'), html);
 }
 
 await cp(path.join(root, 'node_modules/highlight.js/styles/atom-one-dark.min.css'), path.join(output, 'css/highlight.css'));
-// Use cookieless measurement on content pages, including future projects.
+// Process the shared footer after copying project pages and generating articles.
 for (const name of await readdir(output, { recursive: true })) {
-  if (!name.endsWith('.html') || ['experience.html', 'blog-post.html'].includes(name)) continue;
+  if (!name.endsWith('.html')) continue;
   const file = path.join(output, name);
-  const html = await readFile(file, 'utf8');
-  await writeFile(file, html.replace('</head>', '<script defer src="/js/analytics.js?v=2"></script>\n</head>'));
+  const html = (await readFile(file, 'utf8')).replace('<div data-include="inc/footer.html"></div>', footer);
+  const head = ['<link rel="stylesheet" href="/css/footer.css">'];
+  if (!['experience.html', 'blog-post.html'].includes(name)) {
+    head.push('<script defer src="/js/analytics.js?v=2"></script>');
+  }
+  await writeFile(file, html.replace('</head>', head.join('\n') + '\n</head>'));
 }
 await writeFile(path.join(output, '.nojekyll'), '');
 console.log(`Built ${posts.length} static articles, 5 root pages, and project pages in _site.`);

@@ -1,0 +1,43 @@
+/* Project pages and the main site use different root font sizes. */
+footer.academic-footer {
+  background: #2d2d2d;
+  padding: 30px 16px;
+  color: rgba(255, 255, 255, .5);
+  text-align: center;
+  font: 13px/30px "poppins-regular", sans-serif;
+}
+
+.academic-footer .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 0 0 15px;
+  padding: 0;
+  list-style: none;
+  font-size: 20px;
+}
+.academic-footer .footer-social li { margin: 0; padding: 0; }
+.academic-footer .footer-social a { color: rgba(255, 255, 255, .6); }
+.academic-footer .footer-social a:is(:hover, :focus-visible) { color: #66BAB7; }
+
+.academic-footer .footer-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: .65em;
+}
+.academic-footer time { white-space: nowrap; }
+
+/* Leave room for the fixed back-to-top control on narrower screens. */
+@media (max-width: 540px) {
+  .academic-footer .footer-credit {
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.75;
+  }
+  .academic-footer .footer-separator { display: none; }
+}
+@media (max-width: 360px) {
+  footer.academic-footer { padding-bottom: 68px; }
+}

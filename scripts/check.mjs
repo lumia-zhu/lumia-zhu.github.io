@@ -13,9 +13,15 @@ async function collect(folder) {
 }
 await collect(root);
 let links = 0;
+let sharedFooter;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
   const name = path.relative(root, file);
+  const footers = html.match(/<footer\b[\s\S]*?<\/footer>/g) || [];
+  assert.equal(footers.length, 1, `${name}: expected one footer`);
+  sharedFooter ??= footers[0];
+  assert.equal(footers[0], sharedFooter, `${name}: inconsistent site footer`);
+  assert(html.includes('href="/css/footer.css"'), `${name}: missing shared footer stylesheet`);
   const expectedTags = ['experience.html', 'blog-post.html'].includes(name) ? 0 : 1;
   assert.equal((html.match(/src="\/js\/analytics\.js(?:\?v=\d+)?"/g) || []).length, expectedTags, `${name}: analytics coverage`);
   assert(!/analytics-choice|analytics-settings|data-consent=/.test(html), `${name}: unexpected analytics prompt`);
@@ -47,8 +53,13 @@ for (const file of files) {
     links++;
   }
 }
+assert.match(sharedFooter, /&copy; \d{4} Zihao ZHU<\/span>/);
+const timestamp = sharedFooter.match(/Last updated <time datetime="(\d{4}-(?:0[1-9]|1[0-2]))">([^<]+)<\/time>/);
+assert(timestamp, 'Footer needs a year-month timestamp');
+const month = new Date(timestamp[1] + '-01T00:00:00Z');
+assert.equal(timestamp[2], month.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long' }));
 const css = await readFile(path.join(root, 'css/main.css'), 'utf8');
 for (const [, value] of css.matchAll(/@import url\("([^"]+)"\)/g)) await access(path.join(root, 'css', value.split('?')[0]));
 const fonts = await readFile(path.join(root, 'css/fonts.css'), 'utf8');
 for (const [, value] of fonts.matchAll(/url\(['"]([^'"]+)['"]\)/g)) await access(path.resolve(root, 'css', value));
-console.log(`Checked ${files.length} complete HTML pages, ${links} local links, heading order, and font assets.`);
+console.log(`Checked ${files.length} HTML pages, shared footer (${timestamp[2]}), ${links} local links, heading order, and font assets.`);

@@ -747,74 +747,7 @@ header .logo a:hover {
  *
  * -------------------------------------------------------------------
  */
-footer {
-	padding-bottom: 3rem;
-	font-size: 1.4rem;
-	font-family: "poppins-regular", sans-serif;
-}
-footer a, footer a:visited {
-	color: #FFFFFF;
-}
-footer a:hover, footer a:focus {
-	color: #66BAB7;
-}
-footer .row {
-	max-width: 900px;
-}
-footer .social {
-	text-align: right;
-}
-footer .footer-social {
-	display: inline-block;
-	font-size: 2.1rem;
-	margin: 0;
-	padding: 0;
-	position: relative;
-	top: -.3rem;
-}
-footer .footer-social li {
-	display: inline-block;
-	margin: 0 12px;
-	padding: 0;
-}
-footer .footer-social li a {
-	color: #FFFFFF;
-}
-footer .copyright span {
-	display: inline-block;
-}
-footer .copyright span::after {
-	content: "|";
-	display: inline-block;
-	padding: 0 1rem 0 1.2rem;
-	color: rgba(255, 255, 255, 0.1);
-}
-footer .copyright span:last-child::after {
-	display: none;
-}
-
-/**
- * responsive:
- * footer
- * -------------------------------------------------------------------
- */
-@media only screen and (max-width:768px) {
-	footer {
-		text-align: center;
-	}
-	footer .social {
-		display: block;
-		width: 100%;
-		text-align: center;
-		margin-bottom: 1.5rem;
-	}
-	footer .copyright span {
-		display: block;
-	}
-	footer .copyright span::after {
-		display: none;
-	}
-}
+/* Shared footer styles live in footer.css. */
 
 /**
  * go to top - (_layout.scss)
@@ -2225,44 +2158,6 @@ header .logo a:hover {
 	.main-navigation li.current > a {
 		color: #66BAB7;
 	}
-}
-
-/* --- Updated Footer for Academic --- */
-footer.academic-footer {
-	background: #2d2d2d;
-	padding: 3rem 0;
-	text-align: center;
-}
-footer.academic-footer .copyright {
-	font-family: "poppins-regular", sans-serif;
-	font-size: 1.3rem;
-	color: rgba(255,255,255,0.5);
-}
-footer.academic-footer .copyright a {
-	color: rgba(255,255,255,0.7);
-}
-footer.academic-footer .copyright a:hover {
-	color: #66BAB7;
-}
-footer.academic-footer .footer-social {
-	display: flex;
-	justify-content: center;
-	gap: 2rem;
-	margin-bottom: 1.5rem;
-	font-size: 2rem;
-	list-style: none;
-	padding: 0;
-}
-footer.academic-footer .footer-social li {
-	display: inline-block;
-	padding: 0;
-	margin: 0;
-}
-footer.academic-footer .footer-social li a {
-	color: rgba(255,255,255,0.6);
-}
-footer.academic-footer .footer-social li a:hover {
-	color: #66BAB7;
 }
 
 /* --- Responsive: Academic Styles --- */
