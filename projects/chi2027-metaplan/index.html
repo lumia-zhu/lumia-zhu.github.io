@@ -15,7 +15,7 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=research">
+  <link rel="stylesheet" href="project.css?v=research-2">
   <link rel="stylesheet" href="../../css/project-research.css">
   <script defer src="project.js"></script>
 </head>
@@ -62,8 +62,9 @@
     </section>
 
     <section class="section overview" id="overview" aria-labelledby="overview-title">
-      <h2 id="overview-title">How can AI help students manage tasks without taking over their thinking?</h2>
-      <p>MetaPlan explores how generative AI can provide <strong>metacognitive scaffolding</strong> for university students with ADHD, supporting them in planning, monitoring, and adapting their own task-management strategies while keeping them actively involved in reflection and decision-making.</p>
+      <span class="question-label">Research Question</span>
+      <h2 id="overview-title">How can AI help students manage tasks <span>without taking over their thinking?</span></h2>
+      <p>MetaPlan explores how generative AI can provide <strong>metacognitive scaffolding</strong> for university students with ADHD, supporting them in planning, monitoring, and adapting their own <span>task-management</span> strategies while keeping them actively involved in <span>reflection and decision-making.</span></p>
     </section>
 
     <section class="section split" id="abstract" aria-labelledby="abstract-title">
@@ -119,46 +120,30 @@
       </div>
     </section>
 
-    <section class="section split implementation" id="implementation" aria-labelledby="implementation-title">
-      <h2 id="implementation-title">Open-source implementation</h2>
-      <div>
-        <p>We open-sourced MetaPlan to support further research on GenAI-based metacognitive scaffolding. The repository includes the Windows desktop app, AI prompts, and interaction design documentation. The offline demo uses synthetic data and scripted replies.</p>
-        <ul class="implementation-links">
-          <li><a data-resource="code" href="https://github.com/lumia-zhu/MetaPlan" target="_blank" rel="noopener">Source Code</a></li>
-          <li><a data-resource="design" href="https://github.com/lumia-zhu/MetaPlan/blob/main/docs/design.md" target="_blank" rel="noopener">Design &amp; Prompts</a></li>
-          <li><a data-resource="demo" href="https://github.com/lumia-zhu/MetaPlan#try-the-offline-demo" target="_blank" rel="noopener">Offline Demo</a></li>
-        </ul>
-      </div>
-    </section>
-
     <section class="section" id="study" aria-labelledby="study-title">
-      <div class="split">
-        <h2 id="study-title">Field study</h2>
+      <h2 id="study-title">Field study</h2>
+      <p>For two weeks, <strong>22 university students with ADHD</strong> used MetaPlan in their everyday work. They recorded 1,024 tasks and marked 691 as complete.</p>
+      <h3>Metacognitive changes</h3>
+      <p>Students’ mean self-reported scores increased significantly on both dimensions of the adapted Metacognitive Awareness Inventory (MAI-19) from the beginning to the end of the study.</p>
+      <dl class="scores">
         <div>
-          <p>For two weeks, <strong>22 university students with ADHD</strong> used MetaPlan in their everyday work. They recorded 1,024 tasks and marked 691 as complete.</p>
-          <h3>Metacognitive changes</h3>
-          <p>Students’ mean self-reported scores increased significantly on both dimensions of the adapted Metacognitive Awareness Inventory (MAI-19) from the beginning to the end of the study.</p>
-          <dl class="scores">
-            <div>
-              <dt>Knowledge of cognition</dt>
-              <dd><span class="score-pair">3.17 <span class="score-arrow">→</span> 3.70</span>
-                <span class="statistics"><span><i>p</i><sub>Holm</sub> &lt; .001</span> <span><i>d</i><sub>z</sub> = 0.92</span></span></dd>
-            </div>
-            <div>
-              <dt>Regulation of cognition</dt>
-              <dd><span class="score-pair">3.46 <span class="score-arrow">→</span> 3.80</span>
-                <span class="statistics"><span><i>p</i><sub>Holm</sub> = .007</span> <span><i>d</i><sub>z</sub> = 0.63</span></span></dd>
-            </div>
-          </dl>
-          <h3>Task management</h3>
-          <p>Four of five self-reported ratings changed significantly. Students felt clearer about next steps, more aware of distractions, and better able to resume tasks and adjust their strategies. Ratings for prioritizing tasks did not change significantly.</p>
+          <dt>Knowledge of cognition</dt>
+          <dd><span class="score-pair">3.17 <span class="score-arrow">→</span> 3.70</span>
+            <span class="statistics"><span><i>p</i><sub>Holm</sub> &lt; .001</span> <span><i>d</i><sub>z</sub> = 0.92</span></span></dd>
         </div>
-      </div>
+        <div>
+          <dt>Regulation of cognition</dt>
+          <dd><span class="score-pair">3.46 <span class="score-arrow">→</span> 3.80</span>
+            <span class="statistics"><span><i>p</i><sub>Holm</sub> = .007</span> <span><i>d</i><sub>z</sub> = 0.63</span></span></dd>
+        </div>
+      </dl>
+      <h3>Self-reported task management ratings</h3>
+      <p>Four of the five ratings changed significantly. Students felt clearer about next steps, more aware of distractions, and better able to resume tasks and adjust their strategies. Ratings for prioritizing tasks did not change significantly.</p>
       <figure class="results">
         <a class="figure-link" href="assets/ratings.png" target="_blank" rel="noopener" aria-label="Enlarge Figure 5, self-reported ratings">
           <img src="assets/ratings.png" width="2530" height="810" loading="lazy" alt="Five box plots compare ratings on days 1, 8 and 15. Four measures increased significantly over time. Task prioritization did not.">
         </a>
-        <figcaption><span>Figure 5 · Self-reported task-management ratings on days 1, 8 and 15</span><a href="assets/ratings.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+        <figcaption><span>Figure 5 · Self-reported task management ratings on days 1, 8 and 15</span><a href="assets/ratings.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
       </figure>
       <p class="study-note">The study had no control group, so these changes cannot be attributed to MetaPlan alone.</p>
     </section>
@@ -168,24 +153,15 @@
       <ol class="findings-list">
         <li>
           <h3>Even rejected suggestions can support metacognition</h3>
-          <div>
-            <p>A suggested first step gave students a point of reference for examining their own strategies. Some questioned whether a suggestion fit their working habits, while others used it to think through what should come next.</p>
-            <p class="example">P12 preferred discussing a design task with GPT before opening the design software suggested by MetaPlan.</p>
-          </div>
+          <p>A suggested first step gave students a point of reference for examining their own strategies. Some questioned whether a suggestion fit their working habits, while others used it to think through what should come next.</p>
         </li>
         <li>
           <h3>Getting stuck can become a moment of self-awareness</h3>
-          <div>
-            <p>Conversations around stuck points helped students recognize gaps in their understanding, emotional barriers, and moments when they had drifted away from strategies they already knew.</p>
-            <p class="example">P19 recognized during a conversation that they had slipped back into perfectionism, despite having already developed a strategy to manage it.</p>
-          </div>
+          <p>Conversations around stuck points helped students recognize gaps in their understanding, emotional barriers, and moments when they had drifted away from strategies they already knew.</p>
         </li>
         <li>
           <h3>Revisiting behavioral traces can challenge beliefs about oneself</h3>
-          <div>
-            <p>Students combined activity records with their own experiences to reconsider assumptions about how they worked and explore alternative strategies for future tasks.</p>
-            <p class="example">P3 reconsidered their belief that they worked mainly at night after discovering substantial work-related activity in the afternoon.</p>
-          </div>
+          <p>Students combined activity records with their own experiences to reconsider assumptions about how they worked and explore alternative strategies for future tasks.</p>
         </li>
       </ol>
     </section>
@@ -210,6 +186,18 @@
 }</code></pre>
       </div>
       <p id="copy-status" role="status"></p>
+    </section>
+
+    <section class="section split implementation" id="implementation" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Open-source implementation</h2>
+      <div>
+        <p>We open-sourced MetaPlan to support further research on GenAI-based metacognitive scaffolding. The repository includes the Windows desktop app, AI prompts, and interaction design documentation. The offline demo uses synthetic data and scripted replies.</p>
+        <ul class="implementation-links">
+          <li><a data-resource="code" href="https://github.com/lumia-zhu/MetaPlan" target="_blank" rel="noopener">Source Code</a></li>
+          <li><a data-resource="design" href="https://github.com/lumia-zhu/MetaPlan/blob/main/docs/design.md" target="_blank" rel="noopener">Design &amp; Prompts</a></li>
+          <li><a data-resource="demo" href="https://github.com/lumia-zhu/MetaPlan#try-the-offline-demo" target="_blank" rel="noopener">Offline Demo</a></li>
+        </ul>
+      </div>
     </section>
 
     <section class="section split related-research" id="related" aria-labelledby="related-title">
