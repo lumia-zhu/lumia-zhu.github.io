@@ -37,6 +37,15 @@ Open <http://127.0.0.1:8765/>. `_site/` is generated output and is not committed
 
 Each article has a complete static page at `/blog/my-post/`. Reading it needs no Markdown renderer or content requests in the browser. Code highlighting is also generated at build time. Existing `blog-post.html#my-post` bookmarks redirect to the matching article; without JavaScript that address offers article links.
 
+## Update a paper
+
+Each project folder has an entry in `papers.json`. The build replaces `<!-- PAPER_METADATA -->` in the project page head with the browser title, author list, and static Highwire citation tags.
+
+- Use `pageTitle` for the browser tab and `citation.title` for the complete paper title. List each author separately in publication order. Use the cited version's date (`YYYY` or `YYYY/MM/DD`).
+- Keep the citation fields consistent with the visible reference and `citation.bib`. For a preprint, use the arXiv year and identifier. When the proceedings record is available, update the date, venue, pages and DOI together. For journals using article numbers, follow the publisher's page field.
+- Keep the source PDF in `papers/` and use its existing URL for the visible paper links. The build copies it unchanged to `_site/projects/<slug>/paper.pdf` and derives the absolute citation URLs from the project's canonical link. No second source PDF is needed.
+- Run `npm run build` and `npm run check` to verify the generated titles, citation fields, author order and both copies of each PDF.
+
 ## Edit the site
 
 - `index.html`: profile, selected publications, and the current full experience.
@@ -48,7 +57,7 @@ Each article has a complete static page at `/blog/my-post/`. Reading it needs no
 - `css/base.css`, `css/main.css`, `css/home.css`: base, shared, and homepage styles.
 - `css/fonts.css`: locally hosted WOFF2 fonts with `font-display: swap`.
 - `js/site.js`: navigation, section highlighting, back-to-top, and image previews.
-- `scripts/build.mjs`: Markdown and shared-footer generation into `_site/`.
+- `scripts/build.mjs`: Markdown, paper metadata, PDF copies and shared-footer generation into `_site/`.
 - `scripts/check.mjs`: generated-site validation.
 
 `experience.html` redirects to `index.html#experience`, so old links stay useful without maintaining a second version of the CV.

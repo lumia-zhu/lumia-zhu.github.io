@@ -12,6 +12,43 @@ async function collect(folder) {
   }
 }
 await collect(root);
+const papers = JSON.parse(await readFile(new URL('../papers.json', import.meta.url), 'utf8'));
+const projects = files.map(file => path.relative(root, file).split(path.sep))
+  .filter(parts => parts.length === 3 && parts[0] === 'projects' && parts[2] === 'index.html')
+  .map(parts => parts[1]);
+assert.deepEqual(projects.sort(), Object.keys(papers).sort(), 'Each project needs one papers.json entry');
+
+const decode = value => value.replaceAll('&quot;', '"').replaceAll('&#39;', "'")
+  .replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&');
+for (const [slug, { pageTitle, pdf, citation }] of Object.entries(papers)) {
+  const folder = path.join(root, 'projects', slug);
+  const html = await readFile(path.join(folder, 'index.html'), 'utf8');
+  const head = html.split('</head>')[0];
+  const canonical = `https://lumia-zhu.github.io/projects/${slug}/`;
+  assert(head.includes(`rel="canonical" href="${canonical}"`), `${slug}: unexpected canonical URL`);
+  assert(pageTitle && citation.title && Array.isArray(citation.author) && citation.author.length, `${slug}: missing paper details`);
+  assert.match(citation.publication_date, /^\d{4}(?:\/\d{2}\/\d{2})?$/, `${slug}: citation date`);
+  assert.deepEqual([...head.matchAll(/<title>(.*?)<\/title>/g)].map(m => decode(m[1])), [pageTitle], `${slug}: browser title`);
+  const tags = {};
+  for (const [, key, value] of head.matchAll(/<meta name="citation_([a-z_]+)" content="([^"]*)">/g)) {
+    assert(value.trim(), `${slug}: empty citation_${key}`);
+    (tags[key] ??= []).push(decode(value));
+  }
+  assert.deepEqual(tags, {
+    ...Object.fromEntries(Object.entries(citation).map(([key, value]) => [key, Array.isArray(value) ? value : [value]])),
+    abstract_html_url: [canonical],
+    pdf_url: [canonical + 'paper.pdf']
+  }, `${slug}: citation metadata or author order`);
+
+  assert(html.includes(`href="../../${pdf}"`), `${slug}: missing original paper link`);
+  const original = await readFile(new URL('../' + pdf, import.meta.url));
+  assert.equal(original.subarray(0, 5).toString(), '%PDF-', `${pdf}: invalid PDF header`);
+  for (const file of [path.join(root, pdf), path.join(folder, 'paper.pdf')]) {
+    assert(original.equals(await readFile(file)), `${file}: PDF differs from ${pdf}`);
+  }
+}
+console.log(`Verified ${projects.length} project titles, citation tags and identical PDF copies.`);
+
 let links = 0;
 let sharedFooter;
 for (const file of files) {
@@ -31,7 +68,7 @@ for (const file of files) {
   }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${name}: expected one page title`);
   assert.equal((html.match(/<main\b/g) || []).length, 1, `${name}: expected one main landmark`);
-  assert(!/Loading (?:post|posts)|data-include=|\{\{\w+\}\}/.test(html), `${name}: unresolved dynamic content`);
+  assert(!/Loading (?:post|posts)|data-include=|PAPER_METADATA|\{\{\w+\}\}/.test(html), `${name}: unresolved dynamic content`);
   assert(!/jquery|plugins\.js|modernizr|vendor\.css|cdnjs\.cloudflare/.test(html), `${name}: old browser dependencies`);
   let previous = 0;
   for (const [, level] of html.matchAll(/<h([1-6])\b/g)) {

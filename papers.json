@@ -1,0 +1,51 @@
+{
+  "chi2027-metaplan": {
+    "pageTitle": "MetaPlan: GenAI Task Management for Students with ADHD | CHI 2027",
+    "pdf": "papers/chi2027-metaplan.pdf",
+    "citation": {
+      "title": "MetaPlan: GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD",
+      "author": ["Zihao Zhu", "Xiaoyu Zhang", "Yu Xu", "Yuhan Luo"],
+      "publication_date": "2026",
+      "arxiv_id": "2612.33599"
+    }
+  },
+  "chi2026-metacognition": {
+    "pageTitle": "Scaffolding Metacognition with GenAI for Students with ADHD | CHI 2026",
+    "pdf": "papers/chi2026-adhd.pdf",
+    "citation": {
+      "title": "Scaffolding Metacognition with GenAI: Exploring Design Opportunities to Support Task Management for University Students with ADHD",
+      "author": ["Zihao Zhu", "Junnan Yu", "Yuhan Luo"],
+      "publication_date": "2026/04/13",
+      "conference_title": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+      "firstpage": "1",
+      "lastpage": "24",
+      "doi": "10.1145/3772318.3790697"
+    }
+  },
+  "ijhcs2025-gpt-support": {
+    "pageTitle": "How People Prompt GPT for Mental Health Support | IJHCS 2025",
+    "pdf": "papers/ijhcs2025-gpt.pdf",
+    "citation": {
+      "title": "“This is human intelligence debugging artificial intelligence”: Examining how people prompt GPT in seeking mental health support",
+      "author": ["Zhuoyang Li", "Zihao Zhu", "Xinning Gui", "Yuhan Luo"],
+      "publication_date": "2025",
+      "journal_title": "International Journal of Human-Computer Studies",
+      "volume": "203",
+      "firstpage": "103555",
+      "doi": "10.1016/j.ijhcs.2025.103555"
+    }
+  },
+  "chi2025-vr-agents": {
+    "pageTitle": "LLM-Powered Pedagogical Agents for VR History Education | CHI 2025",
+    "pdf": "papers/chi2025-vr.pdf",
+    "citation": {
+      "title": "Exploring LLM-Powered Role and Action-Switching Pedagogical Agents for History Education in Virtual Reality",
+      "author": ["Zihao Zhu", "Ao Yu", "Xin Tong", "Pan Hui"],
+      "publication_date": "2025/04/25",
+      "conference_title": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems",
+      "firstpage": "1",
+      "lastpage": "19",
+      "doi": "10.1145/3706598.3713109"
+    }
+  }
+}

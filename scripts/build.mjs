@@ -26,7 +26,7 @@ for (const post of posts) {
 // Checkout mtimes change on every deploy. Use the latest content commit site-wide.
 const updatedAt = new Date(execFileSync('git', [
   'log', '-1', '--format=%cI', '--', ':(glob)**/*.html', 'blog', 'images',
-  'papers', 'projects/*/assets/*', 'projects/*/*.bib'
+  'papers', 'papers.json', 'projects/*/assets/*', 'projects/*/*.bib'
 ], { cwd: root, encoding: 'utf8' }).trim());
 if (Number.isNaN(updatedAt.valueOf())) throw new Error('Missing site content history');
 const dateOptions = { timeZone: 'Asia/Shanghai', year: 'numeric' };
@@ -48,6 +48,38 @@ for (const directory of ['css', 'js', 'fonts', 'images', 'papers', 'projects', '
 }
 await cp(path.join(root, 'favicon.ico'), path.join(output, 'favicon.ico'));
 await cp(path.join(root, 'blog/posts.json'), path.join(output, 'blog/posts.json'));
+
+// Keep the original /papers/ links. Scholar expects the full text alongside the abstract.
+const papers = JSON.parse(await read('papers.json'));
+for (const [slug, { pageTitle, pdf, citation }] of Object.entries(papers)) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !/^papers\/[a-z0-9-]+\.pdf$/.test(pdf)) {
+    throw new Error(`Invalid paper path: ${slug}, ${pdf}`);
+  }
+  const folder = path.join(output, 'projects', slug);
+  const file = path.join(folder, 'index.html');
+  const html = await readFile(file, 'utf8');
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+  if (!canonical || !html.includes('<!-- PAPER_METADATA -->')) {
+    throw new Error(`${slug}: missing canonical URL or paper metadata placeholder`);
+  }
+  const tags = [
+    `<title>${escape(pageTitle)}</title>`,
+    `<meta name="author" content="${escape(citation.author.join(', '))}">`
+  ];
+  const fields = {
+    ...citation,
+    abstract_html_url: canonical,
+    pdf_url: new URL('paper.pdf', canonical).href
+  };
+  for (const [name, values] of Object.entries(fields)) {
+    if (!/^[a-z_]+$/.test(name)) throw new Error(`${slug}: invalid citation field ${name}`);
+    for (const value of Array.isArray(values) ? values : [values]) {
+      tags.push(`<meta name="citation_${name}" content="${escape(value)}">`);
+    }
+  }
+  await writeFile(file, html.replace('<!-- PAPER_METADATA -->', () => tags.join('\n  ')));
+  await cp(path.join(output, pdf), path.join(folder, 'paper.pdf'));
+}
 
 const articleUrl = (post) => `/blog/${post.slug}/`;
 const cards = posts.map((post) => `
