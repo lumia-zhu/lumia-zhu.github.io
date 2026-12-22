@@ -90,6 +90,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .authors { font-size: 13px; gap: 6px 12px; }
   .affiliations { font-size: 11px; }
   .eyebrow { gap: 10px; font-size: 11px; }
+  .resources a { padding-inline: 15px; }
   .section { padding: 42px 0; }
   .split { grid-template-columns: 1fr; gap: 18px; }
 }
@@ -112,7 +113,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero { padding: 32px 0; }
   .subtitle { font-size: 17px; }
   .authors { margin-top: 18px; }
-  .resources a { padding-inline: 16px; }
+  .resources { gap: 8px; }
+  .resources a { padding-inline: 12px; }
   .section { padding: 35px 0; }
   .tabs { justify-content: space-between; gap: 8px; }
   .tabs button { font-size: 13px; }
@@ -129,7 +131,7 @@ html:has(dialog[open]) { overflow: hidden; }
   nav { gap: 8px; font-size: 10px; }
   .back span { display: none; }
   .eyebrow { font-size: 10px; }
-  .resources a { font-size: 12px; padding-inline: 13px; }
+  .resources a { font-size: 12px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
