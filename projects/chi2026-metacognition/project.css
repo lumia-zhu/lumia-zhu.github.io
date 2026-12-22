@@ -89,8 +89,8 @@ h2 { font-size: 28px; line-height: 1.3; letter-spacing: -.035em; }
 pre { margin: 0; padding: 21px; color: #47594f; font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font-family: Consolas, "Liberation Mono", monospace; }
 .copy-status { min-height: 22px; margin-top: 6px; color: var(--accent); font-size: 12px; }
-.citation-section { border-bottom: 0; padding-bottom: 38px; }
-.page-footer { display: flex; justify-content: center; text-align: center; gap: 24px; padding-block: 25px 36px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.citation-section { padding-bottom: 38px; }
+.page-footer { display: flex; justify-content: center; text-align: center; gap: 24px; padding-block: 25px 36px; font-size: 11px; color: var(--muted); }
 
 @media (max-width: 800px) {
   .shell { width: calc(100% - 48px); }
