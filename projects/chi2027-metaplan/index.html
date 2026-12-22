@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetaPlan: GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD · CHI 2027</title>
+  <meta name="description" content="How 22 university students with ADHD used MetaPlan to choose a first step, work through obstacles and reflect on their work over two weeks.">
+  <meta name="author" content="Zihao Zhu, Xiaoyu Zhang, Yu Xu, Yuhan Luo">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MetaPlan · CHI 2027">
+  <meta property="og:description" content="GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD">
+  <meta property="og:image" content="https://lumia-zhu.github.io/images/pub-chi2027-metaplan.png">
+  <meta property="og:url" content="https://lumia-zhu.github.io/projects/chi2027-metaplan/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://lumia-zhu.github.io/projects/chi2027-metaplan/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="page-header">
+    <nav class="shell" aria-label="Project sections">
+      <a class="back" href="../../publications.html"><span aria-hidden="true">←</span> Publications</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#design">Design</a>
+      <a href="#study">Study</a>
+      <a href="#citation">Cite</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div>
+        <p class="eyebrow"><span class="venue">CHI 2027</span> Pittsburgh, USA · May 10–14, 2027</p>
+        <h1 id="project-title">Meta<span>Plan</span> <span class="subtitle">GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD</span></h1>
+        <div class="authors" aria-label="Authors">
+          <span><a href="../../">Zihao Zhu</a><sup>1</sup></span>
+          <span>Xiaoyu Zhang<sup>2</sup></span>
+          <span>Yu Xu<sup>1</sup></span>
+          <span><a href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener">Yuhan Luo</a><sup>1</sup></span>
+        </div>
+        <div class="affiliations">
+          <p><sup>1</sup> Department of Computer Science, City University of Hong Kong</p>
+          <p><sup>2</sup> School of Creative Media, City University of Hong Kong</p>
+        </div>
+        <div class="resources">
+          <a class="primary" data-resource="pdf" href="../../papers/chi2027-metaplan.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6M9 17h6"/></svg>Paper</a>
+          <a data-resource="arxiv" href="https://arxiv.org/abs/2612.33599" target="_blank" rel="noopener">arXiv</a>
+          <a href="#citation">BibTeX</a>
+        </div>
+      </div>
+      <figure>
+        <a class="figure-link" href="../../images/pub-chi2027-metaplan.png" target="_blank" rel="noopener" aria-label="Enlarge Figure 1, the MetaPlan overview">
+          <img src="../../images/pub-chi2027-metaplan.png" width="2436" height="1542" alt="A student chooses a first step, talks through what makes a reading task difficult and reflects on their notes with MetaPlan." fetchpriority="high">
+        </a>
+        <figcaption><span>Figure 1 · MetaPlan in use</span><a href="../../images/pub-chi2027-metaplan.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="section split" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>University students with ADHD face task management challenges in self-directed academic work, placing demands on their metacognitive capacity to plan tasks, monitor progress, and adapt strategies. Generative AI (GenAI) can offer support but risks displacing effortful thinking through which metacognitive capacity develops. We developed MetaPlan, a task management tool that embeds GenAI scaffolding across task initiation, execution, and reflection to support metacognitive development by engaging students in reflection and decision-making. In a two-week deployment with 22 university students with ADHD, self-reported scores increased significantly for knowledge and regulation of cognition and four of five task-management items. Participants evaluated AI suggestions selectively, appropriated stuck-point reporting to clarify goals and express emotions, and identified previously unrecognized work patterns through AI dialogue about their behavioral traces. These findings inform the design of GenAI-enabled metacognitive support that helps students interpret task experiences and develop, evaluate, and adapt their own strategies.</p>
+    </section>
+
+    <section class="section" id="design" aria-labelledby="design-title">
+      <h2 id="design-title">How MetaPlan works</h2>
+      <p class="intro">In our <a href="../chi2026-metacognition/">CHI 2026 co-design study</a>, students with ADHD helped us explore where AI could support their thinking during academic work. We built MetaPlan around three moments in a task.</p>
+      <div class="stages">
+        <div class="tabs" role="tablist" aria-label="Task stages" hidden>
+          <button type="button" role="tab" id="tab-start" aria-controls="start" aria-selected="true">Initiation</button>
+          <button type="button" role="tab" id="tab-stuck" aria-controls="stuck" aria-selected="false" tabindex="-1">Execution</button>
+          <button type="button" role="tab" id="tab-reflect" aria-controls="reflect" aria-selected="false" tabindex="-1">Reflection</button>
+        </div>
+        <div class="stage" id="start">
+          <div>
+            <h3>Choose a first step</h3>
+            <p>“Read a paper” can feel too broad to start. When a student selects a task, the Task Hub asks what they could do first. They can pick a suggestion, write their own step, or skip the prompt and begin.</p>
+          </div>
+          <figure>
+            <a class="figure-link" href="assets/task-hub.png" target="_blank" rel="noopener" aria-label="Enlarge the Task Hub">
+              <img src="assets/task-hub.png" width="1325" height="1225" loading="lazy" alt="The Task Hub shows a reading task and prompts the student to choose or type a concrete first action.">
+            </a>
+            <figcaption>Figure 2a–b · Task Hub and first-step prompt</figcaption>
+          </figure>
+        </div>
+        <div class="stage" id="stuck">
+          <div>
+            <h3>Work through a stuck point</h3>
+            <p>A student who keeps jumping between sections can select “Feeling Stuck” in the floating widget. In the conversation shown here, the AI suggests writing down one question they want the paper to answer before reading on.</p>
+          </div>
+          <figure>
+            <a class="figure-link" href="assets/stuck.png" target="_blank" rel="noopener" aria-label="Enlarge the stuck-point conversation">
+              <img src="assets/stuck.png" width="1200" height="906" loading="lazy" alt="A student describes jumping between sections of a paper. The AI suggests identifying a question to guide their reading.">
+            </a>
+            <figcaption>Figure 2c · A conversation about a reading obstacle</figcaption>
+          </figure>
+        </div>
+        <div class="stage" id="reflect">
+          <div>
+            <h3>Look back at work patterns</h3>
+            <p>The dashboard shows task time, app use, mood and moments of difficulty. Students can ask the AI about an unexpected pattern, add context that the charts miss and decide what to try next time.</p>
+          </div>
+          <figure>
+            <a class="figure-link" href="assets/reflection.png" target="_blank" rel="noopener" aria-label="Enlarge the daily and weekly review screens">
+              <img src="assets/reflection.png" width="2024" height="1300" loading="lazy" alt="Daily and weekly activity charts sit beside a conversation about why reading felt harder to start than to continue.">
+            </a>
+            <figcaption>Figure 3 · Daily and weekly reflection</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="study" aria-labelledby="study-title">
+      <div class="split">
+        <h2 id="study-title">Field study</h2>
+        <div>
+          <p>For two weeks, <strong>22 university students with ADHD</strong> used MetaPlan in their everyday work. They recorded 1,024 tasks and marked 691 as complete. In interviews, students described using the “Feeling Stuck” prompt to clarify goals and express frustration. Talking through their activity data helped them notice patterns they had missed.</p>
+          <p>Students reported significant gains in four of five task-management ratings. They felt clearer about next steps, more aware of distractions and better able to resume tasks and adjust their strategies. Ratings for prioritizing tasks did not change significantly.</p>
+        </div>
+      </div>
+      <figure class="results">
+        <a class="figure-link" href="assets/ratings.png" target="_blank" rel="noopener" aria-label="Enlarge Figure 5, self-reported ratings">
+          <img src="assets/ratings.png" width="2530" height="810" loading="lazy" alt="Five box plots compare ratings on days 1, 8 and 15. Four measures increased significantly over time. Task prioritization did not.">
+        </a>
+        <figcaption><span>Figure 5 · Self-reported task-management ratings on days 1, 8 and 15</span><a href="assets/ratings.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+      </figure>
+      <p class="study-note">The study had no control group, so these changes cannot be attributed to MetaPlan alone.</p>
+    </section>
+
+    <section class="section" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citing the preprint</h2>
+      <p class="reference">Zihao Zhu, Xiaoyu Zhang, Yu Xu, and Yuhan Luo. 2026. <strong>MetaPlan: GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD.</strong> <a data-resource="arxiv" href="https://arxiv.org/abs/2612.33599">arXiv:2612.33599</a></p>
+      <div class="bibtex-panel">
+        <div class="toolbar">
+          <strong>BibTeX</strong>
+          <a data-resource="citation_download" href="citation.bib" download>Download .bib ↓</a>
+          <button data-resource="citation_copy" id="copy" type="button" hidden>Copy citation</button>
+        </div>
+        <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@misc{zhu2026metaplan,
+  title         = {{MetaPlan}: {GenAI} Scaffolding as Metacognitive Support in Task Management for University Students with {ADHD}},
+  author        = {Zhu, Zihao and Zhang, Xiaoyu and Xu, Yu and Luo, Yuhan},
+  year          = {2026},
+  eprint        = {2612.33599},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.HC},
+  url           = {https://arxiv.org/abs/2612.33599}
+}</code></pre>
+      </div>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <dialog aria-label="Figure preview">
+    <form method="dialog"><button autofocus aria-label="Close preview">×</button></form>
+    <img alt="">
+    <a href="../../images/pub-chi2027-metaplan.png" target="_blank" rel="noopener">View full size ↗</a>
+  </dialog>
+  <div data-include="inc/footer.html"></div>
+</body>
+</html>

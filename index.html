@@ -14,8 +14,8 @@
 
 	<!-- CSS -->
    <link rel="stylesheet" href="css/base.css">  
-   <link rel="stylesheet" href="css/main.css?v=20261031-static">
-   <link rel="stylesheet" href="css/home.css?v=20261219-links">
+   <link rel="stylesheet" href="css/main.css?v=20261222-figures">
+   <link rel="stylesheet" href="css/home.css?v=20261222-spacing-3">
 
 	<!-- Favicons -->
 	<link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -170,11 +170,28 @@
                 </aside>
 
 				<!-- ===== Selected Publications ===== -->
-				<div class="selected-pubs">
+				<div class="selected-pubs" id="selected-publications">
 					<div class="home-section-heading">
                         <h2 class="selected-pubs-title home-section-title">Selected Publications</h2>
                         <a href="publications.html" class="sel-pub-more">View all publications</a>
                     </div>
+
+			<!-- CHI 2027 -->
+			<div class="sel-pub-item">
+				<div class="sel-pub-thumb">
+					<button type="button" class="figure-preview" aria-label="View MetaPlan Figure 1"><img src="images/pub-chi2027-metaplan.png" srcset="images/pub-chi2027-metaplan-thumb.png 812w, images/pub-chi2027-metaplan.png 2436w" sizes="220px" alt="MetaPlan helps a student choose a first step, work through a reading difficulty and reflect on activity data."></button>
+				</div>
+				<div class="sel-pub-body">
+					<span class="pub-badge pub-badge-chi">CHI 2027</span>
+					<h3 class="sel-pub-heading"><a data-resource="project" class="sel-pub-title" href="projects/chi2027-metaplan/" target="_blank" rel="noopener">MetaPlan: GenAI Scaffolding as Metacognitive Support in Task Management for University Students with ADHD</a></h3>
+					<p class="sel-pub-authors"><span class="me">Zihao ZHU</span>, <span>Xiaoyu ZHANG</span>, <span>Yu XU</span>, <span>Yuhan LUO</span></p>
+					<ul class="pub-links">
+						<li><a data-resource="pdf" href="papers/chi2027-metaplan.pdf" target="_blank" rel="noopener">PDF</a></li>
+						<li><a data-resource="arxiv" href="https://arxiv.org/abs/2612.33599" target="_blank" rel="noopener">arXiv</a></li>
+						<li><a data-resource="project" href="projects/chi2027-metaplan/" target="_blank" rel="noopener">Web</a></li>
+					</ul>
+				</div>
+			</div>
 
 			<!-- CHI 2026 -->
 			<div class="sel-pub-item">
@@ -592,7 +609,7 @@
 		      </div>
 
 	<!-- JavaScript -->
-   <script defer src="js/site.js?v=20261219-news"></script>
+   <script defer src="js/site.js?v=20261222-figures"></script>
 
 </body>
 </html>

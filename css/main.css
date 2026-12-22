@@ -1396,6 +1396,22 @@ body {
 	padding: 6px;
 	box-sizing: border-box;
 }
+#selected-publications { scroll-margin-top: 10rem; }
+:is(.sel-pub-authors, .pub-authors) > span { white-space: nowrap; }
+.pub-thumb .figure-preview {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 0;
+	margin: 0;
+	border: none;
+	background: transparent;
+	cursor: zoom-in;
+}
+.pub-thumb .figure-preview:focus-visible {
+	outline: 2px solid #418582;
+	outline-offset: 2px;
+}
 .pub-thumb img {
 	width: 100%;
 	height: auto;

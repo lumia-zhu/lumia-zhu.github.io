@@ -93,7 +93,7 @@
   }
   if (lightbox && preview) {
     document.addEventListener('click', (event) => {
-      const trigger = event.target.closest('.pub-thumb img, .sel-pub-thumb .figure-preview');
+      const trigger = event.target.closest('.pub-thumb img, .figure-preview');
       if (!trigger) return;
       const image = trigger.matches('img') ? trigger : trigger.querySelector('img');
       if (!image) return;
