@@ -15,7 +15,8 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="project.css?v=research">
+  <link rel="stylesheet" href="../../css/project-research.css">
   <script defer src="project.js"></script>
 </head>
 <body>
@@ -60,6 +61,11 @@
       </figure>
     </section>
 
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">How can AI help students manage tasks without taking over their thinking?</h2>
+      <p>MetaPlan explores how generative AI can provide <strong>metacognitive scaffolding</strong> for university students with ADHD, supporting them in planning, monitoring, and adapting their own task-management strategies while keeping them actively involved in reflection and decision-making.</p>
+    </section>
+
     <section class="section split" id="abstract" aria-labelledby="abstract-title">
       <h2 id="abstract-title">Abstract</h2>
       <p>University students with ADHD face task management challenges in self-directed academic work, placing demands on their metacognitive capacity to plan tasks, monitor progress, and adapt strategies. Generative AI (GenAI) can offer support but risks displacing effortful thinking through which metacognitive capacity develops. We developed MetaPlan, a task management tool that embeds GenAI scaffolding across task initiation, execution, and reflection to support metacognitive development by engaging students in reflection and decision-making. In a two-week deployment with 22 university students with ADHD, self-reported scores increased significantly for knowledge and regulation of cognition and four of five task-management items. Participants evaluated AI suggestions selectively, appropriated stuck-point reporting to clarify goals and express emotions, and identified previously unrecognized work patterns through AI dialogue about their behavioral traces. These findings inform the design of GenAI-enabled metacognitive support that helps students interpret task experiences and develop, evaluate, and adapt their own strategies.</p>
@@ -67,7 +73,7 @@
 
     <section class="section" id="design" aria-labelledby="design-title">
       <h2 id="design-title">How MetaPlan works</h2>
-      <p class="intro">In our <a href="../chi2026-metacognition/">CHI 2026 co-design study</a>, students with ADHD helped us explore where AI could support their thinking during academic work. We built MetaPlan around three moments in a task.</p>
+      <p class="intro">In our <a href="../chi2026-metacognition/" data-resource="project">CHI 2026 study</a>, we held co-design sessions with 20 university students with ADHD and interviewed five ADHD experts. Their insights shaped how MetaPlan supports students as they start a task, work through difficulties, and reflect on their experience.</p>
       <div class="stages">
         <div class="tabs" role="tablist" aria-label="Task stages" hidden>
           <button type="button" role="tab" id="tab-start" aria-controls="start" aria-selected="true">Initiation</button>
@@ -113,12 +119,39 @@
       </div>
     </section>
 
+    <section class="section split implementation" id="implementation" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Open-source implementation</h2>
+      <div>
+        <p>We open-sourced MetaPlan to support further research on GenAI-based metacognitive scaffolding. The repository includes the Windows desktop app, AI prompts, and interaction design documentation. The offline demo uses synthetic data and scripted replies.</p>
+        <ul class="implementation-links">
+          <li><a data-resource="code" href="https://github.com/lumia-zhu/MetaPlan" target="_blank" rel="noopener">Source Code</a></li>
+          <li><a data-resource="design" href="https://github.com/lumia-zhu/MetaPlan/blob/main/docs/design.md" target="_blank" rel="noopener">Design &amp; Prompts</a></li>
+          <li><a data-resource="demo" href="https://github.com/lumia-zhu/MetaPlan#try-the-offline-demo" target="_blank" rel="noopener">Offline Demo</a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="study" aria-labelledby="study-title">
       <div class="split">
         <h2 id="study-title">Field study</h2>
         <div>
-          <p>For two weeks, <strong>22 university students with ADHD</strong> used MetaPlan in their everyday work. They recorded 1,024 tasks and marked 691 as complete. In interviews, students described using the “Feeling Stuck” prompt to clarify goals and express frustration. Talking through their activity data helped them notice patterns they had missed.</p>
-          <p>Students reported significant gains in four of five task-management ratings. They felt clearer about next steps, more aware of distractions and better able to resume tasks and adjust their strategies. Ratings for prioritizing tasks did not change significantly.</p>
+          <p>For two weeks, <strong>22 university students with ADHD</strong> used MetaPlan in their everyday work. They recorded 1,024 tasks and marked 691 as complete.</p>
+          <h3>Metacognitive changes</h3>
+          <p>Students’ mean self-reported scores increased significantly on both dimensions of the adapted Metacognitive Awareness Inventory (MAI-19) from the beginning to the end of the study.</p>
+          <dl class="scores">
+            <div>
+              <dt>Knowledge of cognition</dt>
+              <dd><span class="score-pair">3.17 <span class="score-arrow">→</span> 3.70</span>
+                <span class="statistics"><span><i>p</i><sub>Holm</sub> &lt; .001</span> <span><i>d</i><sub>z</sub> = 0.92</span></span></dd>
+            </div>
+            <div>
+              <dt>Regulation of cognition</dt>
+              <dd><span class="score-pair">3.46 <span class="score-arrow">→</span> 3.80</span>
+                <span class="statistics"><span><i>p</i><sub>Holm</sub> = .007</span> <span><i>d</i><sub>z</sub> = 0.63</span></span></dd>
+            </div>
+          </dl>
+          <h3>Task management</h3>
+          <p>Four of five self-reported ratings changed significantly. Students felt clearer about next steps, more aware of distractions, and better able to resume tasks and adjust their strategies. Ratings for prioritizing tasks did not change significantly.</p>
         </div>
       </div>
       <figure class="results">
@@ -128,6 +161,33 @@
         <figcaption><span>Figure 5 · Self-reported task-management ratings on days 1, 8 and 15</span><a href="assets/ratings.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
       </figure>
       <p class="study-note">The study had no control group, so these changes cannot be attributed to MetaPlan alone.</p>
+    </section>
+
+    <section class="section" id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">Key findings</h2>
+      <ol class="findings-list">
+        <li>
+          <h3>Even rejected suggestions can support metacognition</h3>
+          <div>
+            <p>A suggested first step gave students a point of reference for examining their own strategies. Some questioned whether a suggestion fit their working habits, while others used it to think through what should come next.</p>
+            <p class="example">P12 preferred discussing a design task with GPT before opening the design software suggested by MetaPlan.</p>
+          </div>
+        </li>
+        <li>
+          <h3>Getting stuck can become a moment of self-awareness</h3>
+          <div>
+            <p>Conversations around stuck points helped students recognize gaps in their understanding, emotional barriers, and moments when they had drifted away from strategies they already knew.</p>
+            <p class="example">P19 recognized during a conversation that they had slipped back into perfectionism, despite having already developed a strategy to manage it.</p>
+          </div>
+        </li>
+        <li>
+          <h3>Revisiting behavioral traces can challenge beliefs about oneself</h3>
+          <div>
+            <p>Students combined activity records with their own experiences to reconsider assumptions about how they worked and explore alternative strategies for future tasks.</p>
+            <p class="example">P3 reconsidered their belief that they worked mainly at night after discovering substantial work-related activity in the afternoon.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="section" id="citation" aria-labelledby="citation-title">
@@ -150,6 +210,20 @@
 }</code></pre>
       </div>
       <p id="copy-status" role="status"></p>
+    </section>
+
+    <section class="section split related-research" id="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related research</h2>
+      <ul class="research-links">
+        <li>
+          <a href="../chi2026-metacognition/" data-resource="project">Scaffolding Metacognition with GenAI <span>CHI 2026 <span aria-hidden="true">↗</span></span></a>
+          <p>Our co-design study explored how GenAI could support students with ADHD in managing academic tasks and informed the design of MetaPlan.</p>
+        </li>
+        <li>
+          <a href="../ijhcs2025-gpt-support/" data-resource="project">Prompting GPT for Mental Health Support <span>IJHCS 2025 <span aria-hidden="true">↗</span></span></a>
+          <p>We examined how people refine their prompts to shape the emotional support they receive from GPT.</p>
+        </li>
+      </ul>
     </section>
   </main>
   <dialog aria-label="Figure preview">
