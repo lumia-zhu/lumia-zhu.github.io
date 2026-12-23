@@ -75,5 +75,7 @@ Content pages send cookieless measurements to the existing GA4 stream with analy
 
 Use `paper_resource_click` for paper rankings, grouped by `paper_id` and `resource_type`. Native `click` and `file_download` are separate diagnostics. Add `data-resource` to each new paper resource link and keep the main PDF first inside its card or project. The PDF filename supplies a consistent paper ID across pages. Mark personal contact links with `data-contact="email"` or `data-contact="cv"` and `data-entry` for the position.
 
-Report CV and contact clicks using `cv_click` and `contact_email_click`. Use click and page-view volumes where available. User counts, cross-page sessions and session-based rates are unreliable with this setup. Standard GA4 reports can omit cookieless traffic when behavioral modeling is unavailable. Use campaign tags on external shares, for example `?utm_source=chi&utm_medium=qr&utm_campaign=poster`.
+For links to another project page, use `data-resource="project"`. The build assigns the destination paper ID from `papers.json`. The `entry_point` field distinguishes News (`news`), selected publications (`home`), the full list (`publications`) and project pages (`project`). A project link click and a page view measure separate actions.
+
+Report CV and contact clicks using the event counts for `cv_click` and `contact_email_click`. Use click and page-view volumes where available. User counts, cross-page sessions and session-based rates are unreliable with this setup. Standard GA4 reports can omit cookieless traffic when behavioral modeling is unavailable. Use campaign tags on external shares, for example `?utm_source=chi&utm_medium=qr&utm_campaign=poster`.
 

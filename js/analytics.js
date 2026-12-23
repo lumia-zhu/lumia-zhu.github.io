@@ -45,16 +45,23 @@
       });
       return;
     }
-    const group = control.closest('.sel-pub-item, .pub-item-v2') ||
-      (location.pathname.startsWith('/projects/') ? document : null);
-    if (!group) return;
-    const paperLink = group.querySelector('a[href*="/papers/"][href$=".pdf"], a[href^="papers/"][href$=".pdf"]');
-    if (!paperLink) return;
-    const paper = new URL(paperLink.href).pathname.split('/').pop().replace(/\.pdf$/, '');
     const type = control.dataset.resource;
-    if (type) gtag('event', 'paper_resource_click', {
-      paper_id: paper, resource_type: type,
-      entry_point: group === document ? 'project' : group.matches('.sel-pub-item') ? 'home' : 'publications'
+    if (!type) return;
+    const card = control.closest('.sel-pub-item, .pub-item-v2');
+    let entry;
+    if (control.closest('#home-news')) entry = 'news';
+    else if (card) entry = card.matches('.sel-pub-item') ? 'home' : 'publications';
+    else if (location.pathname.startsWith('/projects/')) entry = 'project';
+    else return;
+
+    let paper = control.dataset.paperId;
+    if (!paper && entry !== 'news') {
+      const pdf = (card || document).querySelector('a[href*="/papers/"][href$=".pdf"], a[href^="papers/"][href$=".pdf"]');
+      if (pdf) paper = new URL(pdf.href).pathname.split('/').pop().replace(/\.pdf$/, '');
+    }
+    if (!paper) return;
+    gtag('event', 'paper_resource_click', {
+      paper_id: paper, resource_type: type, entry_point: entry
     });
   }
   document.addEventListener('click', trackClick);

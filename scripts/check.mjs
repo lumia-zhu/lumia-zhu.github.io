@@ -66,6 +66,16 @@ for (const file of files) {
   for (const [, anchor] of html.matchAll(/(<a\b[^>]*href="(?:[^"]*papers\/[^"]*\.pdf|mailto:zihaozhu9-c@[^"]*)"[^>]*>)/g)) {
     assert(/data-(resource|contact)=/.test(anchor), `${name}: missing event category on ${anchor}`);
   }
+  const pageUrl = new URL(name.split(path.sep).join('/'), 'https://lumia-zhu.github.io/');
+  for (const [anchor, href] of html.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>/g)) {
+    if (href.startsWith('#') || href.startsWith('?')) continue;
+    const target = new URL(href, pageUrl);
+    const slug = target.pathname.match(/^\/projects\/([^/]+)\/(?:index\.html)?$/)?.[1];
+    if (target.origin !== pageUrl.origin || !slug) continue;
+    const id = path.basename(papers[slug].pdf, '.pdf');
+    assert(anchor.includes('data-resource="project"') && anchor.includes(`data-paper-id="${id}"`),
+      `${name}: expected a project click for ${id} on ${href}`);
+  }
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${name}: expected one page title`);
   assert.equal((html.match(/<main\b/g) || []).length, 1, `${name}: expected one main landmark`);
   assert(!/Loading (?:post|posts)|data-include=|PAPER_METADATA|\{\{\w+\}\}/.test(html), `${name}: unresolved dynamic content`);

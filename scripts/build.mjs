@@ -152,10 +152,22 @@ await cp(path.join(root, 'node_modules/highlight.js/styles/atom-one-dark.min.css
 for (const name of await readdir(output, { recursive: true })) {
   if (!name.endsWith('.html')) continue;
   const file = path.join(output, name);
-  const html = (await readFile(file, 'utf8')).replace('<div data-include="inc/footer.html"></div>', footer);
+  const html = (await readFile(file, 'utf8')).replace('<div data-include="inc/footer.html"></div>', footer)
+    // Project links can appear in News or point from one paper to another.
+    // Use the destination's PDF stem, which may differ from the project slug.
+    .replace(/<a\b[^>]*\bdata-resource="project"[^>]*>/g, (tag) => {
+      const href = tag.match(/\shref="([^"]+)"/)?.[1];
+      const url = new URL(href, 'https://lumia-zhu.github.io/' + name.split(path.sep).join('/'));
+      const slug = url.pathname.match(/^\/projects\/([^/]+)\/(?:index\.html)?$/)?.[1];
+      const pdf = papers[slug]?.pdf;
+      if (!pdf || url.origin !== 'https://lumia-zhu.github.io') {
+        throw new Error(`${name}: unknown project link ${href}`);
+      }
+      return tag.replace(/^<a\b/, `<a data-paper-id="${path.basename(pdf, '.pdf')}"`);
+    });
   const head = ['<link rel="stylesheet" href="/css/footer.css">'];
   if (!['experience.html', 'blog-post.html'].includes(name)) {
-    head.push('<script defer src="/js/analytics.js?v=2"></script>');
+    head.push('<script defer src="/js/analytics.js?v=3"></script>');
   }
   await writeFile(file, html.replace('</head>', head.join('\n') + '\n</head>'));
 }
