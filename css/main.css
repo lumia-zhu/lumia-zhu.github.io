@@ -966,9 +966,9 @@ body {
 .profile-info .bio {
 	font-family: "lora-regular", serif;
 	font-size: 1.6rem;
-	line-height: 1.9;
+	line-height: 1.72;
 	color: #555;
-	margin-bottom: 2rem;
+	margin-bottom: 1.4rem;
 }
 .profile-info .bio strong {
 	font-family: "lora-bold", serif;
