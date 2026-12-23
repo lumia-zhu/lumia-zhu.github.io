@@ -62,6 +62,7 @@ figcaption a { flex: none; }
 .overview p span, .overview strong { display: inline-block; }
 .overview strong { color: var(--accent); }
 .intro { margin: 15px 0 24px; max-width: 79ch; }
+.intro, .stage p { text-wrap: pretty; }
 .intro a, .reference a, .stage p a { text-decoration: underline; text-decoration-color: #accdc7; }
 .tabs { display: flex; gap: 34px; border-bottom: 1px solid var(--line); }
 .tabs button { position: relative; font: 14px/1.5 var(--medium); padding: 12px 0; color: var(--muted); }
@@ -72,6 +73,7 @@ figcaption a { flex: none; }
 .tabs button[aria-selected=true]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: currentColor; }
 .stage { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 7%; align-items: center; margin-top: 34px; scroll-margin-top: 90px; }
 .stage p .figure-link { display: inline; }
+.stage em { font-family: var(--medium); font-style: normal; }
 #reflect img { height: clamp(318px, 35vw, 415px); object-fit: contain; }
 .stage figcaption { justify-content: center; text-align: center; border-top: 0; margin-top: 6px; }
 .first-step { width: min(100%, 510px); justify-self: center; }
