@@ -29,7 +29,13 @@ tabs.forEach((tab, i) => {
     tabs[keys[event.key]].focus();
   });
 });
+function showLinkedStage() {
+  const index = stages.findIndex(stage => stage.id === location.hash.slice(1));
+  if (index !== -1) activateTab(index);
+}
 activateTab(0);
+showLinkedStage();
+window.addEventListener('hashchange', showLinkedStage);
 tabList.hidden = false;
 
 const dialog = document.querySelector('dialog');
