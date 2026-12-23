@@ -15,9 +15,9 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=execution">
+  <link rel="stylesheet" href="project.css?v=task-flow">
   <link rel="stylesheet" href="../../css/project-research.css">
-  <script defer src="project.js?v=execution"></script>
+  <script defer src="project.js?v=task-flow"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,14 +82,15 @@
         </div>
         <div class="stage" id="start">
           <div>
-            <h3>Choose a first step</h3>
-            <p>“Read a paper” can feel too broad to start. When a student selects a task, the Task Hub asks what they could do first. They can pick a suggestion, write their own step, or skip the prompt and begin.</p>
+            <h3>Choose or enter a first step</h3>
+            <p>After a student selects a task in the <a class="figure-link" href="assets/task-hub.png" target="_blank" rel="noopener" data-preview-alt="The Task Hub, first-step prompt and daily mood check-in in Figure 2a–b.">Task Hub</a>, MetaPlan asks, “What is the first concrete action you can take?”</p>
+            <p>The student can choose an AI suggestion, enter their own first step, or skip the prompt and begin.</p>
           </div>
-          <figure>
-            <a class="figure-link" href="assets/task-hub.png" target="_blank" rel="noopener" aria-label="Enlarge the Task Hub">
-              <img src="assets/task-hub.png" width="1325" height="1225" loading="lazy" alt="The Task Hub shows a reading task and prompts the student to choose or type a concrete first action.">
+          <figure class="first-step">
+            <a class="figure-link" href="assets/first-step.png" target="_blank" rel="noopener" aria-label="Enlarge the first-step prompt">
+              <img src="assets/first-step.png" width="1092" height="638" loading="lazy" alt="For a reading task, the student can type a first step, select a suggestion such as searching for the paper, or skip the prompt.">
             </a>
-            <figcaption>Figure 2a–b · Task Hub and first-step prompt</figcaption>
+            <figcaption>Figure 2b · First-step prompt</figcaption>
           </figure>
         </div>
         <div class="stage" id="stuck">
@@ -99,13 +100,19 @@
             <p>Here, a student keeps jumping between sections of a paper. The AI suggests writing down one question they want the paper to answer before reading on.</p>
           </div>
           <figure class="execution-flow">
-            <a class="figure-link widget-link" href="assets/floating-widget.png" target="_blank" rel="noopener" aria-label="Enlarge the floating widget">
+            <a class="figure-link" href="assets/floating-widget.png" target="_blank" rel="noopener" aria-label="Enlarge the floating widget">
               <img src="assets/floating-widget.png" width="1200" height="104" loading="lazy" alt="The floating widget shows the current task and elapsed time, with Pause, Complete task and Feeling Stuck controls.">
             </a>
+            <div class="obstacle-step">
+              <a class="figure-link" href="assets/stuck-reason.png" target="_blank" rel="noopener" title="View the prompt in Figure 2c1" data-preview-alt="Students can choose a common reason or describe their difficulty in their own words before selecting Talk it through.">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18M5.5 8h5M8 5.5v5"/></svg>
+                Select or describe the difficulty
+              </a>
+            </div>
             <a class="figure-link" href="assets/stuck.png" target="_blank" rel="noopener" aria-label="Enlarge the stuck-point conversation">
               <img src="assets/stuck.png" width="1200" height="906" loading="lazy" alt="A student describes jumping between sections of a paper. The AI suggests identifying a question to guide their reading.">
             </a>
-            <figcaption>Figure 2 · Floating widget (c) and AI conversation (c2)</figcaption>
+            <figcaption>Figure 2c · From “Feeling Stuck” to an AI conversation</figcaption>
           </figure>
         </div>
         <div class="stage" id="reflect">

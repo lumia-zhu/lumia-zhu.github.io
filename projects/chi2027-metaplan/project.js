@@ -47,7 +47,7 @@ if (dialog.showModal) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       preview.src = link.href;
-      preview.alt = link.querySelector('img').alt;
+      preview.alt = link.dataset.previewAlt || link.querySelector('img').alt;
       dialog.querySelector('a').href = link.href;
       dialog.showModal();
     });
