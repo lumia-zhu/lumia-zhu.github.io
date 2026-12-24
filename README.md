@@ -68,6 +68,8 @@ All pages show the same “Last updated” month. The build reads the latest Git
 
 The `.github/workflows/pages.yml` workflow builds pull requests for validation and deploys successful `master` builds through GitHub Pages. The repository's Pages source is **GitHub Actions**.
 
+[www.zihaozhu.com](https://www.zihaozhu.com/) deploys from the same `master` branch through Vercel. Keep the build and checks in `vercel.json` aligned with the Pages workflow. Both hosts must publish `_site/`. After a release, check **both** the GitHub Actions run and the Vercel deployment for the same commit.
+
 Browser dependencies are limited to the small native site script; Markdown parsing and syntax highlighting run only during the build. The design is based on Kards by Styleshout. Font and icon assets retain their existing notices and licenses.
 # Website analytics
 
