@@ -15,113 +15,1003 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=follow-up">
-  <link rel="stylesheet" href="../../css/project-research.css">
-  <script defer src="project.js?v=20261102-1"></script>
+  <link rel="stylesheet" href="project.css?v=story-1">
+  <script defer src="project.js?v=story-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="page-header">
-    <div class="shell header-inner">
-      <nav aria-label="Project sections">
-        <a href="#abstract">Abstract</a>
-        <a data-resource="video" href="#video">Video</a>
-        <a href="#contributors">Authors</a>
-        <a href="#citation">Cite</a>
-      </nav>
-    </div>
+    <span id="top"></span>
+    <nav class="shell" aria-label="Project sections">
+      <a href="../../publications.html">← &nbsp;Publications</a><a href="#study">Study</a
+      ><a href="#findings">Findings</a><a href="#framework">Framework</a><a href="#contributors">Authors</a
+      ><a href="#citation">Cite</a>
+    </nav>
   </header>
-
   <main id="main" class="shell">
-    <section class="hero" aria-labelledby="project-title">
-      <div class="hero-heading">
-        <div class="hero-title">
-          <div class="eyebrow"><span class="venue">CHI 2026</span><span>Barcelona, Spain · April 13–17, 2026</span></div>
-          <h1 id="project-title">Scaffolding Metacognition<br><span>with GenAI</span></h1>
+    <div class="introduction">
+      <div>
+        <div class="hero-heading">
+          <div class="hero-title">
+            <div class="eyebrow">
+              <span class="venue">CHI 2026</span><span>Barcelona, Spain · April 13–17, 2026</span>
+            </div>
+            <h1 id="project-title">Scaffolding Metacognition <br /><span>with GenAI</span></h1>
+          </div>
+        </div>
+        <p class="subtitle">
+          Exploring Design Opportunities to Support Task Management for University Students with ADHD
+        </p>
+        <div class="author-line" aria-label="Authors">
+          <span><a href="../../index.html">Zihao Zhu</a><sup>1</sup></span>
+          <span><a href="https://www.junnanyu.com/" target="_blank" rel="noopener">Junnan Yu</a><sup>2</sup></span>
+          <span
+            ><a href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener">Yuhan Luo</a><sup>1, *</sup></span
+          >
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup> Department of Computer Science, City University of Hong Kong</span>
+          <span><sup>2</sup> School of Design, The Hong Kong Polytechnic University</span>
+        </div>
+        <p class="corresponding hero-author-note">
+          * Corresponding author: <a href="mailto:yuhanluo@cityu.edu.hk">Yuhan Luo</a>
+        </p>
+        <div class="resource-links">
+          <a
+            data-resource="pdf"
+            class="resource-link resource-link-icon primary"
+            href="../../papers/chi2026-adhd.pdf"
+            target="_blank"
+            rel="noopener"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6M9 17h6" /></svg
+            >PDF</a
+          ><a data-resource="doi" class="resource-link" href="https://doi.org/10.1145/3772318.3790697">DOI</a
+          ><a data-resource="arxiv" class="resource-link" href="https://arxiv.org/abs/2602.09381">arXiv</a
+          ><a data-resource="slides" class="resource-link" href="../../papers/chi2026-adhd-slides.pdf">Slides</a
+          ><a data-resource="video" class="resource-link" href="#video">Video</a
+          ><a class="resource-link" href="#citation">Cite</a>
         </div>
       </div>
-      <p class="subtitle">Exploring Design Opportunities to Support Task Management for University Students with ADHD</p>
-      <div class="author-line" aria-label="Authors">
-        <span><a href="https://lumia-zhu.github.io/">Zihao Zhu</a><sup>1</sup></span>
-        <span><a href="https://www.junnanyu.com/" target="_blank" rel="noopener">Junnan Yu</a><sup>2</sup></span>
-        <span><a href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener">Yuhan Luo</a><sup>1, *</sup></span>
+
+      <figure class="art">
+        <img
+          fetchpriority="high"
+          src="assets/co-design.png"
+          id="sketch"
+          alt="An illustrated remote co-design session. A student considers a task plan alongside a task list and timer on a shared whiteboard."
+        />
+        <figcaption>
+          Students used a shared whiteboard to design support for tasks they found difficult.
+          <a data-resource="pdf" href="../../papers/chi2026-adhd.pdf#page=6" target="_blank" rel="noopener"
+            >Fig. 1c ↗</a
+          >
+        </figcaption>
+      </figure>
+    </div>
+    <section class="question">
+      <h2>
+        How might GenAI support <em>metacognition</em> as
+        <span style="white-space: nowrap">university students</span> with ADHD manage academic tasks?
+      </h2>
+      <p>
+        P9 imagined setting aside two days to write an abstract and having GenAI suggest two hours. To judge whether
+        either estimate makes sense, the student has to consider how much work the abstract needs and how long similar
+        writing has taken them.
+        <a data-resource="pdf" class="citation" href="../../papers/chi2026-adhd.pdf#page=9">§ 4.2.1 ↗</a>
+      </p>
+      <p>
+        That judgment draws on <strong>metacognitive knowledge</strong> of the task, available strategies and one’s own
+        abilities. Once work begins, comparing actual progress with the plan is <strong>monitoring</strong>. Deciding to
+        change strategy in response is <strong>control</strong>. Noticing that anxiety is making it hard to start can
+        also change which strategy a student chooses.
+      </p>
+      <p>
+        Students can <strong>offload</strong> the effort of gathering deadlines to GenAI. Delegating every planning
+        decision could also take away opportunities to practice judgment. We explored how GenAI might
+        <strong>scaffold metacognition</strong> by helping students check their assumptions and revise their own
+        strategies. <a data-resource="pdf" class="citation" href="../../papers/chi2026-adhd.pdf#page=15">§ 5.2 ↗</a>
+      </p>
+    </section>
+    <section class="method" id="study">
+      <h2 class="section-title">Co-design study</h2>
+      <div>
+        <p>
+          In individual sessions, <strong>20 university students diagnosed with ADHD</strong> chose challenges from
+          their own academic lives and sketched how GenAI could help. Students described support in their own terms. We
+          interviewed <strong>five ADHD experts</strong> about these ideas. During analysis, we used metacognition to
+          interpret the students’ accounts, sketches and expert feedback.
+          <a data-resource="pdf" class="citation" href="../../papers/chi2026-adhd.pdf#page=5">§ 3 ↗</a>
+        </p>
       </div>
-      <div class="affiliations">
-        <span><sup>1</sup> Department of Computer Science, City University of Hong Kong</span>
-        <span><sup>2</sup> School of Design, The Hong Kong Polytechnic University</span>
-      </div>
-      <p class="corresponding hero-author-note">* Corresponding author: <a href="mailto:yuhanluo@cityu.edu.hk">Yuhan Luo</a></p>
-      <div class="resource-links" aria-label="Project resources">
-        <a data-resource="pdf" class="resource-link resource-link-icon primary" href="../../papers/chi2026-adhd.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6M9 17h6"/></svg>Paper</a>
-        <a data-resource="video" class="resource-link resource-link-icon" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>Video</a>
-        <a data-resource="doi" class="resource-link" href="https://doi.org/10.1145/3772318.3790697" target="_blank" rel="noopener">DOI</a>
-        <a data-resource="arxiv" class="resource-link" href="https://arxiv.org/abs/2602.09381" target="_blank" rel="noopener">arXiv</a>
-        <a data-resource="slides" class="resource-link" href="../../papers/chi2026-adhd-slides.pdf" target="_blank" rel="noopener">Slides</a>
-      </div>
-      <img class="hero-art" src="assets/time-task-companion.png" width="1254" height="1254" alt="" aria-hidden="true">
     </section>
 
-    <figure class="teaser">
-      <a class="figure-link" href="../../images/pub-chi2026-adhd.jpg" target="_blank" rel="noopener" aria-label="Open the full-size research framework figure">
-        <img src="../../images/pub-chi2026-adhd.jpg" width="3950" height="1762" alt="Research framework mapping organization, execution, and adjustment to metacognitive challenges and opportunities for GenAI support, including task and self-awareness, reflective task execution, emotional regulation, and contextual adaptivity." fetchpriority="high">
-      </a>
-      <figcaption><span>Task management, metacognitive challenges, and opportunities for GenAI support.</span><a href="../../images/pub-chi2026-adhd.jpg" target="_blank" rel="noopener">View full size</a></figcaption>
-    </figure>
-
-    <section id="abstract" class="section split-section" aria-labelledby="abstract-title">
-      <div class="section-heading"><h2 id="abstract-title">Abstract</h2></div>
-      <div class="prose">
-        <p>For university students transitioning to an independent and flexible lifestyle, having ADHD poses multiple challenges to their academic task management, which are closely tied to their metacognitive struggles—difficulties in awareness and regulation of one’s own thinking processes. The recently surged Generative AI shows promise to mitigate these gaps with its advanced information understanding and generation capabilities. As an exploratory step, we conducted co-design sessions with 20 university students diagnosed with ADHD, followed by interviews with five experts specialized in ADHD intervention. Adopting a metacognitive lens, we examined participants’ ideas on GenAI-based task management support and experts’ assessments, which led to three design directions: providing cognitive scaffolding to enhance task and self-awareness, promoting reflective task execution for building metacognitive abilities, and facilitating emotional regulation to sustain task engagement. Drawing on these findings, we discuss opportunities for GenAI to support the metacognitive needs of neurodivergent populations, offering future directions for both research and practice.</p>
+    <section id="findings">
+      <div class="people"><h2 class="section-title">Key findings</h2></div>
+      <p class="sub">
+        Each example plays automatically. Select another idea to see it in action. We reconstructed these examples from
+        students’ sketches and accounts using sample data and dialogue.
+      </p>
+      <article class="group" data-index="0" aria-label="Task and self-awareness" aria-roledescription="carousel">
+        <div class="copy">
+          <span class="tag">01 &nbsp; Task and self-awareness</span>
+          <h3>Students wanted to see what their tasks required and judge what they could realistically do.</h3>
+          <div class="picker" role="group" aria-label="Select a design">
+            <button type="button" aria-controls="demo0" data-id="3a" data-pick="0" aria-pressed="true">
+              Collecting tasks</button
+            ><button type="button" aria-controls="demo0" data-id="3b" data-pick="1" aria-pressed="false">
+              Setting priorities
+            </button>
+          </div>
+          <div class="panel" aria-live="polite">
+            <div class="detail">
+              <p>P2 wanted to long-press a message to add a task to a time-ordered list without leaving the chat.</p>
+            </div>
+            <div class="detail" hidden>
+              <p>
+                P7 wanted to weigh an AI suggestion against the deadline and decide whether a task deserved five stars
+                or four.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="right" id="demo0">
+          <div class="version" data-idea="3a">
+            <div class="stage">
+              <div class="topline">
+                <span>P2 &nbsp;·&nbsp; Fig. 3a</span><span class="status">Chat message</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay demo" aria-label="Replay demo">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view03a">
+                <div class="scene capture">
+                  <div class="minor">Class chat</div>
+                  <button class="bubble" data-act="collect">
+                    <span>We have a French class tomorrow.</span
+                    ><small
+                      ><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M9 11V5a2 2 0 0 1 4 0v6-2q2-2 3 1 2-1 3 1 2 0 2 2v3l-3 5H9l-6-7q-1-3 2-2l4 3zm-4-4a6 6 0 1 1 12 0"
+                        />
+                      </svg>
+                      Hold or click to add</small
+                    >
+                  </button>
+                  <div class="result list" aria-live="polite">
+                    <div class="minor">
+                      <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7m4 10q2 2 4 0M12 2v2" />
+                      </svg>
+                      My tasks
+                    </div>
+                    <div class="pending">No upcoming tasks</div>
+                  </div>
+                </div>
+              </div>
+              <div class="touch-demo" aria-hidden="true"></div>
+              <div class="demoMeter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 3a · P2 · Collecting tasks"
+                data-note="P2 described a notification or home-screen widget. A long press adds the French class from the sketch. A click works here too."
+                data-ref="7"
+                data-pg="9"
+                data-cn="23"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P2" src="assets/fig-3a-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图7"
+                  src="assets/fig-3a-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=9"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 9 ↗</a
+              >
+            </div>
+          </div>
+          <div class="version" data-idea="3b" hidden>
+            <div class="stage">
+              <div class="topline">
+                <span>P7 &nbsp;·&nbsp; Fig. 3b</span><span class="status">Priority</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay demo" aria-label="Replay demo">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view03b">
+                <div class="scene priority">
+                  <div class="white task">
+                    <span
+                      ><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5" />
+                      </svg>
+                      Book report</span
+                    ><span class="dates">Aim for May 23<br />Due May 25</span>
+                  </div>
+                  <div class="rating">
+                    <div class="minor">GenAI suggests</div>
+                    <div class="stars" aria-label="5 out of 5 stars">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
+                        <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" /></svg
+                      ><svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
+                        <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" /></svg
+                      ><svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
+                        <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" /></svg
+                      ><svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
+                        <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" /></svg
+                      ><svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
+                        <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" />
+                      </svg>
+                    </div>
+                    <strong>5 out of 5</strong>
+                  </div>
+                  <div class="choices">
+                    <button data-act="five">Keep 5 stars</button><button data-act="four">Set 4 stars</button>
+                  </div>
+                </div>
+              </div>
+              <div class="touch-demo" aria-hidden="true"></div>
+              <div class="demoMeter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 3b · P7 · Setting priorities"
+                data-note="The report and dates come from the sketch. P7 described weighing four stars against five. The larger design generates a ranked list that the student can rearrange."
+                data-ref="8"
+                data-pg="10"
+                data-cn="23"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P7" src="assets/fig-3b-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图8"
+                  src="assets/fig-3b-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=10"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 10 ↗</a
+              >
+            </div>
+          </div>
+          <div class="arrows">
+            <button type="button" class="backward" aria-label="Previous example">←</button
+            ><span class="counter">1 / 2</span
+            ><button type="button" class="forward" aria-label="Next example">→</button>
+          </div>
+        </div>
+      </article>
+      <article class="group" data-index="0" aria-label="Reflective task execution" aria-roledescription="carousel">
+        <div class="copy">
+          <span class="tag">02 &nbsp; Reflective task execution</span>
+          <h3>Students wanted to find a first step, monitor progress and adjust their plans as they worked.</h3>
+          <div class="picker" role="group" aria-label="Select a design">
+            <button type="button" aria-controls="demo1" data-id="4a" data-pick="0" aria-pressed="true">
+              Breaking a task down</button
+            ><button type="button" aria-controls="demo1" data-id="4b" data-pick="1" aria-pressed="false">
+              Reminders that change</button
+            ><button type="button" aria-controls="demo1" data-id="4c" data-pick="2" aria-pressed="false">
+              Checking progress
+            </button>
+          </div>
+          <div class="panel" aria-live="polite">
+            <div class="detail">
+              <p>
+                To make starting easier, P15 wanted GenAI to break a visual effects assignment into steps and estimate
+                the work involved.
+              </p>
+            </div>
+            <div class="detail" hidden>
+              <p>
+                Familiar alarms became easy to ignore. P16 imagined changing facial expressions paired with sound and
+                vibration to make starting easier.
+              </p>
+            </div>
+            <div class="detail" hidden>
+              <p>
+                P11 wanted to compare pages read with the daily goal and see how many more pages would close the gap.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="right" id="demo1">
+          <div class="version" data-idea="4a">
+            <div class="stage">
+              <div class="topline">
+                <span>P15 &nbsp;·&nbsp; Fig. 4a</span><span class="status">Suggested steps</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay demo" aria-label="Replay demo">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view14a">
+                <div class="scene breakdown">
+                  <div class="minor">Assignment</div>
+                  <div class="project">
+                    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5" />
+                    </svg>
+                    Finish the visual effects assignment
+                  </div>
+                  <div class="result">
+                    <button class="primary" data-act="steps">
+                      Break it into steps
+                      <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 12h16m-6-6 6 6-6 6" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="touch-demo" aria-hidden="true"></div>
+              <div class="demoMeter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 4a · P15 · Breaking a task down"
+                data-note="The sketch lists these three actions. The caption describes estimates based on typical benchmarks and past behavior. This example shows only the breakdown."
+                data-ref="9"
+                data-pg="11"
+                data-cn="23"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P15" src="assets/fig-4a-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图9"
+                  src="assets/fig-4a-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=11"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 11 ↗</a
+              >
+            </div>
+          </div>
+          <div class="version" data-idea="4b" hidden>
+            <div class="stage">
+              <div class="topline">
+                <span>P16 &nbsp;·&nbsp; Fig. 4b</span><span class="status">Visual preview only</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay demo" aria-label="Replay demo">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view14b">
+                <div class="scene reminder">
+                  <div class="minor center">
+                    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 4h8v16H8zM5 7v10M2 9v6M19 7v10m3-8v6" />
+                    </svg>
+                    Vibration <span class="dot"></span>
+                    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 10v4h4l5 4V6l-5 4zM16 9q3 3 0 6m3-9q6 6 0 12" />
+                    </svg>
+                    Sound
+                  </div>
+                  <div class="changing">
+                    <svg viewBox="0 0 170 106" aria-hidden="true" class="cue">
+                      <g stroke="#25463e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none">
+                        <g class="rays" stroke="#54837a">
+                          <path d="M29 30 15 19m9 31H6m23 20-15 11M141 30l14-11m-9 31h18m-23 20 15 11" />
+                        </g>
+                        <g class="visage">
+                          <circle cx="85" cy="52" r="44" fill="#fee4a9" />
+                          <path stroke="#dc967b" stroke-width="5" d="M56 57h6m46 0h6" />
+                          <path stroke-width="3.5" d="M66 36q5-4 10 0m18 0q5-4 10 0M70 45v5m30-5v5M75 62q10 11 20 0" />
+                        </g>
+                      </g></svg
+                    ><strong>Time to get started</strong>
+                  </div>
+                  <div class="choices">
+                    <button class="primary" data-act="go">Start</button
+                    ><button class="snooze" data-act="delay">Delay</button
+                    ><button class="decline" data-act="cancel">Cancel</button>
+                  </div>
+                </div>
+              </div>
+              <div class="touch-demo" aria-hidden="true"></div>
+              <div class="demoMeter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 4b · P16 · Reminders that change"
+                data-note="The sketch includes start, delay and cancel. It suggests a follow-up if the student delays. The changing faces show the reminder idea. Sound and vibration are represented visually."
+                data-ref="10"
+                data-pg="11"
+                data-cn="24"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P16" src="assets/fig-4b-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图10"
+                  src="assets/fig-4b-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=11"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 11 ↗</a
+              >
+            </div>
+          </div>
+          <div class="version" data-idea="4c" hidden>
+            <div class="stage">
+              <div class="topline">
+                <span>P11 &nbsp;·&nbsp; Fig. 4c</span><span class="status">Sample page counts</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay demo" aria-label="Replay demo">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view14c">
+                <div class="scene reading">
+                  <div class="line">
+                    <strong>Pages read</strong><span class="minor"><i></i>Read <i></i>Left</span>
+                  </div>
+                  <div class="chart" role="group" aria-label="Select a day">
+                    <button
+                      aria-label="Mon, 12 of 16 pages read"
+                      aria-pressed="true"
+                      data-act="day"
+                      data-n="12"
+                      data-goal="16"
+                    >
+                      <span class="tube" style="height: 73.6px"><i style="height: 75%"></i></span
+                      ><span>Mon</span></button
+                    ><button
+                      aria-label="Tue, 17 of 20 pages read"
+                      aria-pressed="false"
+                      data-act="day"
+                      data-n="17"
+                      data-goal="20"
+                    >
+                      <span class="tube" style="height: 92px"><i style="height: 85%"></i></span><span>Tue</span></button
+                    ><button
+                      aria-label="Wed, 9 of 15 pages read"
+                      aria-pressed="false"
+                      data-act="day"
+                      data-n="9"
+                      data-goal="15"
+                    >
+                      <span class="tube" style="height: 69px"><i style="height: 60%"></i></span><span>Wed</span></button
+                    ><button
+                      aria-label="Thu, 5 of 10 pages read"
+                      aria-pressed="false"
+                      data-act="day"
+                      data-n="5"
+                      data-goal="10"
+                    >
+                      <span class="tube" style="height: 46px"><i style="height: 50%"></i></span><span>Thu</span></button
+                    ><button
+                      aria-label="Fri, 13 of 15 pages read"
+                      aria-pressed="false"
+                      data-act="day"
+                      data-n="13"
+                      data-goal="15"
+                    >
+                      <span class="tube" style="height: 69px"><i style="height: 86.66666666666667%"></i></span
+                      ><span>Fri</span>
+                    </button>
+                  </div>
+                  <div class="result summary" role="status">
+                    <span>Monday · 12 of 16 pages</span><strong>Read 4 more pages to meet the goal.</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="touch-demo" aria-hidden="true"></div>
+              <div class="demoMeter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 4c · P11 · Checking progress"
+                data-note="P11 proposed a daily comparison and an estimate of the work left. The five bars follow the sketch. Page counts are illustrative."
+                data-ref="11"
+                data-pg="12"
+                data-cn="24"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P11" src="assets/fig-4c-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图11"
+                  src="assets/fig-4c-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=12"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 12 ↗</a
+              >
+            </div>
+          </div>
+          <div class="arrows">
+            <button type="button" class="backward" aria-label="Previous example">←</button
+            ><span class="counter">1 / 3</span
+            ><button type="button" class="forward" aria-label="Next example">→</button>
+          </div>
+        </div>
+      </article>
+      <article class="group" data-index="0" aria-label="Emotional regulation" aria-roledescription="carousel">
+        <div class="copy">
+          <span class="tag">03 &nbsp; Emotional regulation</span>
+          <h3>
+            Students wanted to recognize when difficult feelings were getting in the way and find a way back to work.
+          </h3>
+          <div class="picker" role="group" aria-label="Select a design">
+            <button type="button" aria-controls="demo2" data-id="5a" data-pick="0" aria-pressed="true">
+              A study companion</button
+            ><button type="button" aria-controls="demo2" data-id="5b" data-pick="1" aria-pressed="false">
+              A favorite character
+            </button>
+          </div>
+          <div class="panel" aria-live="polite">
+            <div class="detail">
+              <p>
+                P7 imagined studying alongside a virtual companion who could listen when they needed to vent and gently
+                flag urgent work if they lost track of time.
+              </p>
+            </div>
+            <div class="detail" hidden>
+              <p>
+                P10 imagined a favorite game character helping plan tasks, responding affectionately when the plan went
+                well and going quiet when it fell through.
+              </p>
+              <p class="expert">
+                <b>Expert concern</b> Experts valued specific encouragement but warned that withdrawing contact could
+                make it harder to try again.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="right" id="demo2">
+          <div class="version" data-idea="5a">
+            <div class="stage">
+              <div class="topline">
+                <span>P7 &nbsp;·&nbsp; Fig. 5a</span><span class="status">Chat demo</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay conversation" aria-label="Replay conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view25a">
+                <div class="companion-chat" data-type="5a">
+                  <div class="desk">
+                    <div class="study" aria-hidden="true"></div>
+                    <div class="inroom"><i></i>Study room</div>
+                    <div class="me">
+                      <svg viewBox="0 0 60 64" aria-hidden="true">
+                        <path d="M3 65Q4 41 30 41t27 24" fill="#4a6a82" />
+                        <circle cx="30" cy="27" r="18" fill="#e6a778" />
+                        <path d="M12 29Q5 7 25 5 54 1 48 30L40 16Q25 25 15 20Z" fill="#433731" />
+                        <path
+                          d="M23 27v2m14-2v2m-10 6q3 3 6 0"
+                          fill="none"
+                          stroke="#453931"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                        /></svg
+                      ><span>You</span>
+                    </div>
+                  </div>
+                  <div class="chatMeter" aria-hidden="true"><div></div></div>
+                  <div
+                    class="transcript"
+                    role="log"
+                    aria-label="Illustrative chat history"
+                    aria-live="polite"
+                    aria-relevant="additions"
+                    tabindex="0"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 5a · P7 · A study companion"
+                data-note="P7 described venting and losing track of urgent work. The sketch resembles a live study room with optional writing sounds. This illustration is silent. We drew on P7’s account of putting off a thesis draft on p. 9. The dialogue and avatar are illustrative."
+                data-ref="12"
+                data-pg="13"
+                data-cn="24"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P7" src="assets/fig-5a-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图12"
+                  src="assets/fig-5a-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=13"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 13 ↗</a
+              >
+            </div>
+          </div>
+          <div class="version" data-idea="5b" hidden>
+            <div class="stage">
+              <div class="topline">
+                <span>P10 &nbsp;·&nbsp; Fig. 5b</span><span class="status">Chat demo</span
+                ><button class="playchat" type="button" aria-label="Pause conversation" title="Pause conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg></button
+                ><button class="reset" type="button" title="Replay conversation" aria-label="Replay conversation">
+                  <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10a8.5 8.5 0 1 1 .9 7M4 4v6h6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="mount" id="view25b">
+                <div class="companion-chat" data-type="5b">
+                  <div class="desk">
+                    <div class="study" aria-hidden="true"></div>
+                    <div class="inroom"><i></i>Game character</div>
+                  </div>
+                  <div class="chatMeter" aria-hidden="true"><div></div></div>
+                  <div
+                    class="transcript"
+                    role="log"
+                    aria-label="Illustrative chat history"
+                    aria-live="polite"
+                    aria-relevant="additions"
+                    tabindex="0"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <div class="caption">
+              <button
+                type="button"
+                class="picture"
+                data-caption="Fig. 5b · P10 · A favorite character"
+                data-note="P10 described breaking down tasks, setting priorities and receiving repeated reminders. This example shows the two possible responses using a stand-in character. Experts warned that silence as a penalty could make it harder to try again."
+                data-ref="13"
+                data-pg="13"
+                data-cn="24"
+              >
+                <img hidden loading="lazy" alt="English version of the sketch by P10" src="assets/fig-5b-en.png" /><img
+                  hidden
+                  loading="lazy"
+                  lang="zh"
+                  alt="中文原稿 图13"
+                  src="assets/fig-5b-zh.png"
+                />Compare sketch
+                <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16v16H4zM12 4v16" />
+                </svg></button
+              ><a
+                data-resource="pdf"
+                href="../../papers/chi2026-adhd.pdf#page=13"
+                class="source"
+                target="_blank"
+                rel="noopener"
+                >Paper p. 13 ↗</a
+              >
+            </div>
+          </div>
+          <div class="arrows">
+            <button type="button" class="backward" aria-label="Previous example">←</button
+            ><span class="counter">1 / 2</span
+            ><button type="button" class="forward" aria-label="Next example">→</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="framework">
+      <div class="people">
+        <h2 class="section-title">Research framework</h2>
+        <div class="comparison" aria-label="Framework view" role="group">
+          <button id="adapted" aria-pressed="true">Redrawn figure</button
+          ><button id="published" aria-pressed="false">Paper figure</button>
+        </div>
+      </div>
+      <p class="desc">
+        The framework maps where students encountered difficulties and what support they proposed. Students also wanted
+        help revising a plan when an urgent task came up. GenAI could suggest which activities to simplify or postpone,
+        leaving the choice to the student.
+        <a data-resource="pdf" href="../../papers/chi2026-adhd.pdf#page=12">§ 4.2.2 ↗</a>
+      </p>
+      <button type="button" class="framebutton" aria-label="Enlarge the research framework">
+        <img
+          src="assets/framework.svg"
+          alt="Organization leads to initiation and continuation. Students monitor their progress, reflect and adjust. Support spans task and self-awareness, reflective execution, emotional regulation and adaptation to changing circumstances."
+        /><img
+          hidden
+          loading="lazy"
+          src="../../images/pub-chi2026-adhd.jpg"
+          alt="Figure 2 as published in the paper."
+        /><span class="zoom" aria-hidden="true"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6M10 7v6" /></svg
+        ></span>
+      </button>
+      <div class="figure-credit">
+        <span id="frametext">Adapted from Fig. 2 · The original stages, connections, and legend are preserved.</span
+        ><a
+          data-resource="pdf"
+          class="source"
+          href="../../papers/chi2026-adhd.pdf#page=8"
+          target="_blank"
+          rel="noopener"
+          >Fig. 2 ↗</a
+        >
       </div>
     </section>
-
-    <section id="video" class="section" aria-labelledby="video-title">
-      <div class="section-topline">
-        <div class="section-heading"><h2 id="video-title">Video</h2></div>
-        <a data-resource="video" class="text-link" href="https://www.youtube.com/watch?v=vWu4yfu3jIo" target="_blank" rel="noopener">Watch on YouTube</a>
-      </div>
-      <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/vWu4yfu3jIo" title="Scaffolding Metacognition with GenAI — CHI 2026 video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <p class="media-note">Published by ACM SIGCHI.</p>
+    <section id="implications">
+      <h2 class="section-title">Design implications</h2>
+      <article>
+        <div>
+          <h3>Leave students room to check and revise a plan.</h3>
+          <a
+            data-resource="pdf"
+            class="source"
+            href="../../papers/chi2026-adhd.pdf#page=15"
+            target="_blank"
+            rel="noopener"
+            >§ 5.2.1 ↗</a
+          >
+        </div>
+        <p>
+          GenAI can reduce cognitive load by gathering assignments from different sources. If it also sets every
+          priority and allocates all the time, students may lose opportunities to practice planning. Students could
+          check the list for missing requirements and compare estimates with past experience before revising the plan.
+        </p>
+      </article>
+      <article>
+        <div>
+          <h3>Help students weigh their interests against deadlines.</h3>
+          <a
+            data-resource="pdf"
+            class="source"
+            href="../../papers/chi2026-adhd.pdf#page=16"
+            target="_blank"
+            rel="noopener"
+            >§ 5.2.2 ↗</a
+          >
+        </div>
+        <p>
+          Starting with an enjoyable creative project may help a student get moving. Hours spent polishing it could also
+          crowd out preparation for an imminent exam. If GenAI simply endorses the preferred activity, it risks
+          reinforcing avoidance. Making deadlines, workload and the risks of delaying exam preparation visible gives the
+          student a basis for deciding when to switch.
+        </p>
+      </article>
+      <article>
+        <div>
+          <h3>Help students develop ways to manage emotions on their own.</h3>
+          <a
+            data-resource="pdf"
+            class="source"
+            href="../../papers/chi2026-adhd.pdf#page=16"
+            target="_blank"
+            rel="noopener"
+            >§ 5.2.3 ↗</a
+          >
+        </div>
+        <p>
+          Constant reassurance or rewards may encourage students to depend on AI for comfort. A brief check-in could
+          help a student name a feeling, reconsider a setback in light of their goal, and choose a small next step. One
+          expert suggested exploring what prompted a positive feeling, including memories of past successes.
+          <a data-resource="pdf" class="citation" href="../../papers/chi2026-adhd.pdf#page=13">E2 ↗</a>
+        </p>
+      </article>
+      <p class="desc">
+        This exploratory study identified design opportunities. It did not test whether the proposed interfaces improved
+        metacognitive skills.
+      </p>
     </section>
-
-    <section id="contributors" class="section" aria-labelledby="contributors-title">
-      <div class="section-heading"><h2 id="contributors-title">Authors</h2></div>
-      <div class="contributors">
-        <article class="contributor">
-          <a class="portrait-link" href="https://lumia-zhu.github.io/" aria-label="Zihao Zhu’s homepage"><img src="../../images/profile-pic.png" width="112" height="112" alt="Zihao Zhu" loading="lazy"></a>
-          <h3><a href="https://lumia-zhu.github.io/">Zihao Zhu</a></h3>
-          <p class="contributor-role">Ph.D. Candidate</p>
-          <p class="contributor-affiliation">Department of Computer Science<br>City University of Hong Kong</p>
-        </article>
-        <article class="contributor">
-          <a class="portrait-link" href="https://www.junnanyu.com/" target="_blank" rel="noopener" aria-label="Junnan Yu’s homepage"><img src="assets/junnan-yu.png" width="112" height="112" alt="Junnan Yu" loading="lazy"></a>
-          <h3><a href="https://www.junnanyu.com/" target="_blank" rel="noopener">Junnan Yu</a></h3>
-          <p class="contributor-role">Assistant Professor</p>
-          <p class="contributor-affiliation">School of Design<br>The Hong Kong Polytechnic University</p>
-        </article>
-        <article class="contributor">
-          <a class="portrait-link" href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener" aria-label="Yuhan Luo’s homepage"><img src="assets/yuhan-luo.jpg" width="112" height="112" alt="Yuhan Luo" loading="lazy"></a>
-          <h3><a href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener">Yuhan Luo</a></h3>
-          <p class="contributor-role">Assistant Professor</p>
-          <p class="contributor-affiliation">Department of Computer Science<br>City University of Hong Kong</p>
-        </article>
-      </div>
-      <p class="corresponding">* Corresponding author: <a href="mailto:yuhanluo@cityu.edu.hk">Yuhan Luo</a></p>
+    <section id="follow-up" class="follow">
+      <a data-resource="project" class="source" href="../chi2027-metaplan/">MetaPlan · CHI 2027 →</a>
+      <p>Explore the follow-up project on GenAI support for task management.</p>
     </section>
-
-    <section id="acknowledgments" class="section split-section" aria-labelledby="acknowledgments-title">
-      <div class="section-heading"><h2 id="acknowledgments-title">Acknowledgments</h2></div>
-      <div class="prose"><p>We thank our participants for their time and valuable contributions to this study. We also thank the reviewers for their thoughtful and constructive feedback. This research was supported by City University of Hong Kong (#7020106).</p></div>
-    </section>
-
-    <section id="citation" class="section citation-section" aria-labelledby="citation-title">
-      <div class="section-heading"><h2 id="citation-title">Citing this work</h2></div>
-      <p class="citation-text">Zihao Zhu, Junnan Yu, and Yuhan Luo. 2026. <strong>Scaffolding Metacognition with GenAI: Exploring Design Opportunities to Support Task Management for University Students with ADHD.</strong> In <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI ’26)</em>, April 13–17, 2026, Barcelona, Spain. ACM, New York, NY, USA, 24 pages. <a data-resource="doi" href="https://doi.org/10.1145/3772318.3790697">https://doi.org/10.1145/3772318.3790697</a></p>
-      <div class="bibtex-panel">
-        <div class="bibtex-toolbar"><span>BibTeX</span><div class="citation-actions"><a data-resource="citation_download" href="citation.bib" download>Download .bib <span aria-hidden="true">↓</span></a><button data-resource="citation_copy" id="copy-citation" type="button" hidden>Copy citation <span aria-hidden="true">⧉</span></button></div></div>
-        <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@inproceedings{zhu2026scaffolding,
+    <div class="materials">
+      <section id="abstract" aria-labelledby="abstract-title">
+        <div class="mat-heading"><h2 class="section-title" id="abstract-title">Abstract</h2></div>
+        <div class="mat-content">
+          <p>
+            For university students transitioning to an independent and flexible lifestyle, having ADHD poses multiple
+            challenges to their academic task management, which are closely tied to their metacognitive
+            struggles—difficulties in awareness and regulation of one’s own thinking processes. The recently surged
+            Generative AI shows promise to mitigate these gaps with its advanced information understanding and
+            generation capabilities. As an exploratory step, we conducted co-design sessions with 20 university students
+            diagnosed with ADHD, followed by interviews with five experts specialized in ADHD intervention. Adopting a
+            metacognitive lens, we examined participants’ ideas on GenAI-based task management support and experts’
+            assessments, which led to three design directions: providing cognitive scaffolding to enhance task and
+            self-awareness, promoting reflective task execution for building metacognitive abilities, and facilitating
+            emotional regulation to sustain task engagement. Drawing on these findings, we discuss opportunities for
+            GenAI to support the metacognitive needs of neurodivergent populations, offering future directions for both
+            research and practice.
+          </p>
+        </div>
+      </section>
+      <section id="video" aria-labelledby="video-title">
+        <div class="mat-heading">
+          <h2 class="section-title" id="video-title">Video</h2>
+          <p class="media-note">Published by ACM SIGCHI.</p>
+          <a
+            data-resource="video"
+            class="text-link"
+            href="https://www.youtube.com/watch?v=vWu4yfu3jIo"
+            target="_blank"
+            rel="noopener"
+            >Watch on YouTube</a
+          >
+        </div>
+        <div class="mat-content">
+          <a
+            data-resource="video"
+            class="mat-poster"
+            href="https://www.youtube.com/watch?v=vWu4yfu3jIo"
+            target="_blank"
+            rel="noopener"
+            aria-label="Scaffolding Metacognition with GenAI — CHI 2026 video (YouTube)"
+          >
+            <img
+              alt="Opening slide of the CHI 2026 presentation"
+              width="1440"
+              height="810"
+              src="assets/video-cover.png"
+            />
+            <span aria-hidden="true"
+              ><svg viewBox="0 0 24 24"><path d="M7 3.8v16.4L21 12Z" /></svg
+            ></span>
+          </a>
+        </div>
+      </section>
+      <section id="contributors" aria-labelledby="contributors-title">
+        <div class="mat-heading"><h2 class="section-title" id="contributors-title">Authors</h2></div>
+        <div class="mat-content">
+          <div class="contributors">
+            <article class="contributor">
+              <a class="portrait-link" href="../../index.html" aria-label="Zihao Zhu’s homepage"
+                ><img src="../../images/profile-pic.png" width="112" height="112" alt="Zihao Zhu" loading="lazy"
+              /></a>
+              <h3><a href="../../index.html">Zihao Zhu</a></h3>
+              <p class="contributor-role">Ph.D. Candidate</p>
+              <p class="contributor-affiliation">Department of Computer Science<br />City University of Hong Kong</p>
+            </article>
+            <article class="contributor">
+              <a
+                class="portrait-link"
+                href="https://www.junnanyu.com/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Junnan Yu’s homepage"
+                ><img src="assets/junnan-yu.png" width="112" height="112" alt="Junnan Yu" loading="lazy"
+              /></a>
+              <h3><a href="https://www.junnanyu.com/" target="_blank" rel="noopener">Junnan Yu</a></h3>
+              <p class="contributor-role">Assistant Professor</p>
+              <p class="contributor-affiliation">School of Design<br />The Hong Kong Polytechnic University</p>
+            </article>
+            <article class="contributor">
+              <a
+                class="portrait-link"
+                href="https://yuhanlolo.github.io/me/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Yuhan Luo’s homepage"
+                ><img src="assets/yuhan-luo.jpg" width="112" height="112" alt="Yuhan Luo" loading="lazy"
+              /></a>
+              <h3>
+                <a href="https://yuhanlolo.github.io/me/" target="_blank" rel="noopener">Yuhan Luo</a><sup>*</sup>
+              </h3>
+              <p class="contributor-role">Assistant Professor</p>
+              <p class="contributor-affiliation">Department of Computer Science<br />City University of Hong Kong</p>
+            </article>
+          </div>
+          <p class="corresponding">* Corresponding author: <a href="mailto:yuhanluo@cityu.edu.hk">Yuhan Luo</a></p>
+        </div>
+      </section>
+      <section id="acknowledgments" aria-labelledby="acknowledgments-title">
+        <div class="mat-heading"><h2 class="section-title" id="acknowledgments-title">Acknowledgments</h2></div>
+        <div class="mat-content">
+          <p>
+            We thank our participants for their time and valuable contributions to this study. We also thank the
+            reviewers for their thoughtful and constructive feedback. This research was supported by City University of
+            Hong Kong (#7020106).
+          </p>
+        </div>
+      </section>
+      <section id="citation" aria-labelledby="citation-title">
+        <div class="mat-heading"><h2 class="section-title" id="citation-title">Citing this work</h2></div>
+        <div class="mat-content">
+          <p class="citation-text">
+            Zihao Zhu, Junnan Yu, and Yuhan Luo. 2026.
+            <strong
+              >Scaffolding Metacognition with GenAI: Exploring Design Opportunities to Support Task Management for
+              University Students with ADHD.</strong
+            >
+            In <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems (CHI ’26)</em>, April
+            13–17, 2026, Barcelona, Spain. ACM, New York, NY, USA, 24 pages.
+            <a data-resource="doi" href="https://doi.org/10.1145/3772318.3790697"
+              >https://doi.org/10.1145/3772318.3790697</a
+            >
+          </p>
+          <div class="mat-tools">
+            <div class="citation-actions">
+              <a data-resource="citation_download" href="citation.bib" download="citation.bib"
+                >Download .bib <span aria-hidden="true">↓</span></a
+              ><button data-resource="citation_copy" id="copy-citation" type="button" hidden>
+                Copy citation <span aria-hidden="true">⧉</span>
+              </button>
+            </div>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+          <details>
+            <summary>BibTeX</summary>
+            <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@inproceedings{zhu2026scaffolding,
   author    = {Zhu, Zihao and Yu, Junnan and Luo, Yuhan},
   title     = {Scaffolding Metacognition with {GenAI}: Exploring Design Opportunities to Support Task Management for University Students with {ADHD}},
   booktitle = {Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems},
@@ -134,19 +1024,29 @@
   doi       = {10.1145/3772318.3790697},
   url       = {https://doi.org/10.1145/3772318.3790697}
 }</code></pre>
-      </div>
-      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-    </section>
-
-    <section id="follow-up" class="section split-section follow-up" aria-labelledby="follow-up-title">
-      <div class="section-heading"><h2 id="follow-up-title">Follow-up research</h2></div>
-      <div class="prose">
-        <p>Building on these design opportunities, we developed <a href="../chi2027-metaplan/" data-resource="project">MetaPlan (CHI 2027)</a>, a GenAI-powered system that provides metacognitive scaffolding across task initiation, execution, and reflection. We explored its use in a two-week field study with 22 university students with ADHD.</p>
-      </div>
-    </section>
-    <p class="page-footer">CHI 2026 · Scaffolding Metacognition with GenAI</p>
+          </details>
+        </div>
+      </section>
+    </div>
+    <div class="project-end">
+      <span>CHI 2026 &nbsp;·&nbsp; Scaffolding Metacognition with GenAI</span>
+      <div><a href="#top">Back to top ↑</a></div>
+    </div>
   </main>
-
+  <dialog id="light" aria-labelledby="dt">
+    <div class="dtop">
+      <span id="dt"></span>
+      <div><button id="magnify">Zoom in</button> <button id="dismiss">Close</button></div>
+    </div>
+    <div id="evidence" hidden>
+      <div id="context"></div>
+      <div class="dialognav">
+        <button type="button" id="switchView">中文原稿</button
+        ><a data-resource="pdf" class="source" target="_blank" rel="noopener" id="pageRef">Paper ↗</a>
+      </div>
+    </div>
+    <div id="view"><img id="large" alt="" /></div>
+  </dialog>
   <div data-include="inc/footer.html"></div>
 </body>
 </html>
