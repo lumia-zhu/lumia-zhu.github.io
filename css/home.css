@@ -323,6 +323,7 @@
     padding-top: 0;
 }
 @media (max-width: 768px) {
+    .profile-info .research-interests { text-wrap: pretty; }
     .profile-left .profile-links { margin-top: .2rem; }
 }
 /* Override the mobile sidebar's centering so each column keeps one left edge. */
