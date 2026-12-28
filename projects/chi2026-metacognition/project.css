@@ -803,7 +803,36 @@ section strong {
 #findings {
   padding-bottom: 14px;
 }
-#findings > .sub,
+.findings-intro {
+  margin-top: 12px;
+  max-width: 1025px;
+}
+.challenges {
+  margin: 22px 0;
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.challenges > div {
+  display: grid;
+  grid-template-columns: minmax(225px, 24%) minmax(0, 1fr);
+  column-gap: 3.5%;
+  align-items: baseline;
+  padding-block: 14px;
+}
+.challenges > div + div {
+  border-top: 1px solid var(--line);
+}
+.challenges dt {
+  font-family: poppins-semibold, sans-serif;
+  letter-spacing: -0.015em;
+}
+.challenges dd {
+  margin: 0;
+  color: #455650;
+  text-wrap: pretty;
+}
+.demo-note,
 .figure-credit {
   margin-top: 9px;
   color: #556b65;
@@ -826,15 +855,23 @@ section strong {
 }
 .group .tag {
   font:
-    normal 13px/1.5 poppins-medium,
+    normal 15px/1.5 poppins-semibold,
     sans-serif;
   color: var(--accent);
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 9px;
+}
+.group .tag::after {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: currentColor;
 }
 .group h3 {
   font-size: clamp(19px, 1.75vw, 23px);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .group .story {
   font-size: 14px;
@@ -1095,6 +1132,15 @@ body:has(dialog[open]) {
   .art figcaption {
     font-size: 11px;
   }
+  .challenges {
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .challenges > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-block: 13px;
+  }
   .group {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1102,7 +1148,7 @@ body:has(dialog[open]) {
     padding: 28px 0;
   }
   .group .tag {
-    font-size: 12px;
+    font-size: 14px;
   }
   .group h3 {
     font-size: 20px;

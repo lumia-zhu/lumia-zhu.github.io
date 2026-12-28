@@ -15,7 +15,7 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=story-2">
+  <link rel="stylesheet" href="project.css?v=story-3">
   <script defer src="project.js?v=story-1"></script>
 </head>
 <body>
@@ -99,7 +99,7 @@
         abilities, evaluate their strategies, and adjust how they work.
       </p>
       <p>
-        These processes are central to metacognition—the awareness and regulation of one’s own thinking.
+        These processes are central to <strong>metacognition</strong>—the awareness and regulation of one’s own thinking.
         For example, when an assignment takes longer than expected, a student might reflect on what slowed
         them down and decide whether to allocate more time or try a different approach. In this study, we explore
         <strong>how GenAI can scaffold these metacognitive processes</strong> by helping people reflect on their
@@ -113,16 +113,52 @@
       </p>
     </section>
 
-    <section id="findings">
-      <div class="people"><h2 class="section-title">Key findings</h2></div>
-      <p class="sub">
-        Each example plays automatically. Select another idea to see it in action. We reconstructed these examples from
-        students’ sketches and accounts using sample data and dialogue.
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 class="section-title" id="findings-title">Key Findings</h2>
+      <p class="findings-intro">
+        Drawing on co-design sessions with <strong>20 university students with ADHD</strong> and interviews with
+        <strong>five ADHD experts</strong>, we identified four metacognitive challenges in academic task management.
       </p>
-      <article class="group" data-index="0" aria-label="Task and self-awareness" aria-roledescription="carousel">
+      <dl class="challenges">
+        <div>
+          <dt>Lack of Awareness</dt>
+          <dd>
+            Students struggled to identify tasks across fragmented information sources, estimate how long they would
+            take, and determine their priorities.
+          </dd>
+        </div>
+        <div>
+          <dt>Barriers to Initiation</dt>
+          <dd>
+            Task overload, low motivation, and perfectionism often made it difficult to translate intentions into action.
+          </dd>
+        </div>
+        <div>
+          <dt>Attention Control Difficulty</dt>
+          <dd>
+            Students experienced both distraction and hyperfocus, and struggled to adjust their plans when unexpected
+            changes occurred.
+          </dd>
+        </div>
+        <div>
+          <dt>Emotional Barriers</dt>
+          <dd>
+            Anxiety and fear of disappointing others could lead to prolonged procrastination and task avoidance.
+          </dd>
+        </div>
+      </dl>
+      <p>
+        Synthesizing students’ design ideas and experts’ feedback, we identified three design directions for GenAI
+        to scaffold metacognition.
+      </p>
+      <p class="demo-note">
+        Each example plays automatically. Select another idea to see it in action. We reconstructed these examples
+        from students’ sketches and accounts using sample data and dialogue.
+      </p>
+      <article class="group" data-index="0" aria-labelledby="awareness-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag">01 &nbsp; Task and self-awareness</span>
-          <h3>Students wanted to see what their tasks required and judge what they could realistically do.</h3>
+          <span class="tag" aria-hidden="true">01</span>
+          <h3 id="awareness-title">Providing Cognitive Scaffolding to Enhance Task and Self-Awareness</h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo0" data-id="3a" data-pick="0" aria-pressed="true">
               Collecting tasks</button
@@ -297,10 +333,10 @@
           </div>
         </div>
       </article>
-      <article class="group" data-index="0" aria-label="Reflective task execution" aria-roledescription="carousel">
+      <article class="group" data-index="0" aria-labelledby="execution-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag">02 &nbsp; Reflective task execution</span>
-          <h3>Students wanted to find a first step, monitor progress and adjust their plans as they worked.</h3>
+          <span class="tag" aria-hidden="true">02</span>
+          <h3 id="execution-title">Promoting Reflective Task Execution for Building Metacognitive Abilities</h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo1" data-id="4a" data-pick="0" aria-pressed="true">
               Breaking a task down</button
@@ -580,12 +616,10 @@
           </div>
         </div>
       </article>
-      <article class="group" data-index="0" aria-label="Emotional regulation" aria-roledescription="carousel">
+      <article class="group" data-index="0" aria-labelledby="regulation-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag">03 &nbsp; Emotional regulation</span>
-          <h3>
-            Students wanted to recognize when difficult feelings were getting in the way and find a way back to work.
-          </h3>
+          <span class="tag" aria-hidden="true">03</span>
+          <h3 id="regulation-title">Facilitating Emotional Regulation to Sustain Task Engagement</h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo2" data-id="5a" data-pick="0" aria-pressed="true">
               A study companion</button
