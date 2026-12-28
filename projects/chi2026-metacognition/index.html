@@ -15,8 +15,8 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=story-3">
-  <script defer src="project.js?v=story-1"></script>
+  <link rel="stylesheet" href="project.css?v=story-5">
+  <script defer src="project.js?v=story-3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
     <span id="top"></span>
     <nav class="shell" aria-label="Project sections">
       <a href="../../publications.html">← &nbsp;Publications</a><a href="#study">Study</a
-      ><a href="#findings">Findings</a><a href="#framework">Framework</a><a href="#contributors">Authors</a
+      ><a href="#findings">Findings</a><a href="#framework">GenAI support</a><a href="#contributors">Authors</a
       ><a href="#citation">Cite</a>
     </nav>
   </header>
@@ -157,8 +157,9 @@
       </p>
       <article class="group" data-index="0" aria-labelledby="awareness-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag" aria-hidden="true">01</span>
-          <h3 id="awareness-title">Providing Cognitive Scaffolding to Enhance Task and Self-Awareness</h3>
+          <h3 id="awareness-title">
+            Providing Cognitive Scaffolding <span class="purpose">to Enhance Task and Self-Awareness</span>
+          </h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo0" data-id="3a" data-pick="0" aria-pressed="true">
               Collecting tasks</button
@@ -172,8 +173,7 @@
             </div>
             <div class="detail" hidden>
               <p>
-                P7 wanted to weigh an AI suggestion against the deadline and decide whether a task deserved five stars
-                or four.
+                P7 wanted to weigh GenAI’s suggested priority against the deadline and adjust the rating as needed.
               </p>
             </div>
           </div>
@@ -272,8 +272,8 @@
                     ><span class="dates">Aim for May 23<br />Due May 25</span>
                   </div>
                   <div class="rating">
-                    <div class="minor">GenAI suggests</div>
-                    <div class="stars" aria-label="5 out of 5 stars">
+                    <div class="minor">GenAI suggests 5 stars</div>
+                    <div class="stars" aria-hidden="true">
                       <svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
                         <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" /></svg
                       ><svg aria-hidden="true" viewBox="0 0 24 24" class="gold">
@@ -286,10 +286,21 @@
                         <path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z" />
                       </svg>
                     </div>
-                    <strong>5 out of 5</strong>
+                    <strong>Your priority · 5 stars</strong>
                   </div>
-                  <div class="choices">
-                    <button data-act="five">Keep 5 stars</button><button data-act="four">Set 4 stars</button>
+                  <div class="priority-scale">
+                    <input
+                      type="range"
+                      aria-label="Your priority for the book report"
+                      aria-valuetext="5 out of 5 stars"
+                      min="1"
+                      max="5"
+                      step="1"
+                      value="5"
+                    />
+                    <div class="scale-labels" aria-hidden="true">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -301,7 +312,7 @@
                 type="button"
                 class="picture"
                 data-caption="Fig. 3b · P7 · Setting priorities"
-                data-note="The report and dates come from the sketch. P7 described weighing four stars against five. The larger design generates a ranked list that the student can rearrange."
+                data-note="P7 described reconsidering a five-star suggestion in light of the deadline. The slider illustrates that adjustment. The sketch shows a ranked task list that the student can rearrange."
                 data-ref="8"
                 data-pg="10"
                 data-cn="23"
@@ -335,8 +346,9 @@
       </article>
       <article class="group" data-index="0" aria-labelledby="execution-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag" aria-hidden="true">02</span>
-          <h3 id="execution-title">Promoting Reflective Task Execution for Building Metacognitive Abilities</h3>
+          <h3 id="execution-title">
+            Promoting Reflective Task Execution <span class="purpose">for Building Metacognitive Abilities</span>
+          </h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo1" data-id="4a" data-pick="0" aria-pressed="true">
               Breaking a task down</button
@@ -382,20 +394,22 @@
               <div class="mount" id="view14a">
                 <div class="scene breakdown">
                   <div class="minor">Assignment</div>
-                  <div class="project">
-                    <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5" />
-                    </svg>
-                    Finish the visual effects assignment
-                  </div>
-                  <div class="result">
-                    <button class="primary" data-act="steps">
-                      Break it into steps
+                  <button
+                    type="button"
+                    class="project"
+                    data-act="steps"
+                    aria-expanded="false"
+                    aria-controls="assignment-steps"
+                  >
+                    <span>
                       <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12h16m-6-6 6 6-6 6" />
+                        <path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5" />
                       </svg>
-                    </button>
-                  </div>
+                      Finish the visual effects assignment
+                    </span>
+                    <small>Press and hold to see steps</small>
+                  </button>
+                  <div class="result" id="assignment-steps" role="status"></div>
                 </div>
               </div>
               <div class="touch-demo" aria-hidden="true"></div>
@@ -406,7 +420,7 @@
                 type="button"
                 class="picture"
                 data-caption="Fig. 4a · P15 · Breaking a task down"
-                data-note="The sketch lists these three actions. The caption describes estimates based on typical benchmarks and past behavior. This example shows only the breakdown."
+                data-note="P15’s sketch lists these three actions. This demo uses a long press to reveal them. The paper also describes time estimates based on typical benchmarks and past behavior."
                 data-ref="9"
                 data-pg="11"
                 data-cn="23"
@@ -618,8 +632,9 @@
       </article>
       <article class="group" data-index="0" aria-labelledby="regulation-title" aria-roledescription="carousel">
         <div class="copy">
-          <span class="tag" aria-hidden="true">03</span>
-          <h3 id="regulation-title">Facilitating Emotional Regulation to Sustain Task Engagement</h3>
+          <h3 id="regulation-title">
+            Facilitating Emotional Regulation <span class="purpose">to Sustain Task Engagement</span>
+          </h3>
           <div class="picker" role="group" aria-label="Select a design">
             <button type="button" aria-controls="demo2" data-id="5a" data-pick="0" aria-pressed="true">
               A study companion</button
@@ -789,52 +804,11 @@
         </div>
       </article>
     </section>
-    <section id="framework">
-      <div class="people">
-        <h2 class="section-title">Research framework</h2>
-        <div class="comparison" aria-label="Framework view" role="group">
-          <button id="adapted" aria-pressed="true">Redrawn figure</button
-          ><button id="published" aria-pressed="false">Paper figure</button>
-        </div>
-      </div>
-      <p class="desc">
-        The framework maps where students encountered difficulties and what support they proposed. Students also wanted
-        help revising a plan when an urgent task came up. GenAI could suggest which activities to simplify or postpone,
-        leaving the choice to the student.
-        <a data-resource="pdf" href="../../papers/chi2026-adhd.pdf#page=12">§ 4.2.2 ↗</a>
-      </p>
-      <button type="button" class="framebutton" aria-label="Enlarge the research framework">
-        <img
-          src="assets/framework.svg"
-          alt="Organization leads to initiation and continuation. Students monitor their progress, reflect and adjust. Support spans task and self-awareness, reflective execution, emotional regulation and adaptation to changing circumstances."
-        /><img
-          hidden
-          loading="lazy"
-          src="../../images/pub-chi2026-adhd.jpg"
-          alt="Figure 2 as published in the paper."
-        /><span class="zoom" aria-hidden="true"
-          ><svg viewBox="0 0 24 24">
-            <circle cx="10" cy="10" r="7" />
-            <path d="M15 15l6 6M7 10h6M10 7v6" /></svg
-        ></span>
-      </button>
-      <div class="figure-credit">
-        <span id="frametext">Adapted from Fig. 2 · The original stages, connections, and legend are preserved.</span
-        ><a
-          data-resource="pdf"
-          class="source"
-          href="../../papers/chi2026-adhd.pdf#page=8"
-          target="_blank"
-          rel="noopener"
-          >Fig. 2 ↗</a
-        >
-      </div>
-    </section>
     <section id="implications">
       <h2 class="section-title">Design implications</h2>
       <article>
         <div>
-          <h3>Leave students room to check and revise a plan.</h3>
+          <h3>Promote Reflection, <br />Not Automation</h3>
           <a
             data-resource="pdf"
             class="source"
@@ -852,11 +826,11 @@
       </article>
       <article>
         <div>
-          <h3>Help students weigh their interests against deadlines.</h3>
+          <h3>Balance Interests with Reality, <br />Not Reinforce Bias</h3>
           <a
             data-resource="pdf"
             class="source"
-            href="../../papers/chi2026-adhd.pdf#page=16"
+            href="../../papers/chi2026-adhd.pdf#page=15"
             target="_blank"
             rel="noopener"
             >§ 5.2.2 ↗</a
@@ -871,7 +845,7 @@
       </article>
       <article>
         <div>
-          <h3>Help students develop ways to manage emotions on their own.</h3>
+          <h3>Encourage Emotional Growth, <br />Not Dependency</h3>
           <a
             data-resource="pdf"
             class="source"
@@ -892,6 +866,47 @@
         This exploratory study identified design opportunities. It did not test whether the proposed interfaces improved
         metacognitive skills.
       </p>
+    </section>
+    <section id="framework" aria-labelledby="figure-title">
+      <div class="people">
+        <h2 class="section-title" id="figure-title">Metacognitive challenges and GenAI support</h2>
+        <div class="comparison" aria-label="Figure 2 version" role="group">
+          <button id="adapted" aria-pressed="true">Web version</button
+          ><button id="published" aria-pressed="false">Original figure</button>
+        </div>
+      </div>
+      <p class="desc">
+        The figure pairs the challenges students reported at each stage of task management with the support they
+        proposed. When plans changed, for example, students wanted GenAI to suggest options so they could decide
+        which tasks to simplify or reschedule.
+        <a data-resource="pdf" href="../../papers/chi2026-adhd.pdf#page=12">§ 4.2.2 ↗</a>
+      </p>
+      <button type="button" class="framebutton" aria-label="Enlarge Figure 2">
+        <img
+          src="assets/framework.svg?v=2"
+          alt="Figure 2 groups challenges and proposed GenAI support by task stage. Organization involves task and self-awareness. Execution includes initiation and continuation, with support for reflection and emotional regulation. Adjustment involves adapting to changes. Students reflect between execution and adjustment, and monitor and evaluate between organization and adjustment."
+        /><img
+          hidden
+          loading="lazy"
+          src="../../images/pub-chi2026-adhd.jpg"
+          alt="Figure 2 as published in the paper."
+        /><span class="zoom" aria-hidden="true"
+          ><svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M15 15l6 6M7 10h6M10 7v6" /></svg
+        ></span>
+      </button>
+      <div class="figure-credit">
+        <span id="frametext">Adapted from Figure 2. Each icon links a challenge to an aspect of metacognition.</span
+        ><a
+          data-resource="pdf"
+          class="source"
+          href="../../papers/chi2026-adhd.pdf#page=8"
+          target="_blank"
+          rel="noopener"
+          >Fig. 2 ↗</a
+        >
+      </div>
     </section>
     <section id="follow-up" class="follow">
       <a data-resource="project" class="source" href="../chi2027-metaplan/">MetaPlan · CHI 2027 →</a>

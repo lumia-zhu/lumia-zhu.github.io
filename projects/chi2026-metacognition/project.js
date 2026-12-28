@@ -5,8 +5,6 @@
   const snippets = {
     collect:
       '<div class="minor"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7m4 10q2 2 4 0M12 2v2"/></svg> My tasks</div><div class="added"><span>French class</span><span>Tomorrow</span></div>',
-    five: '<div class="minor">Your priority</div><div class="stars" aria-label="5 out of 5 stars"><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg></div><strong>Kept at 5 stars</strong>',
-    four: '<div class="minor">Your priority</div><div class="stars" aria-label="4 out of 5 stars"><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="gold"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="blank"><path d="m12 2 3 6.3 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1z"/></svg></div><strong>Changed from 5 to 4 stars</strong>',
     steps:
       '<div class="stepList"><div><span>1</span>Turn on the computer</div><div><span>2</span>Open Unity</div><div><span>3</span>Decide on a style for the effects</div></div>',
     go: '<svg viewBox="0 0 170 106" aria-hidden="true" class="cue"><g stroke="#25463e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none"><g class="rays" stroke="#54837a"><path d="M29 30 15 19m9 31H6m23 20-15 11M141 30l14-11m-9 31h18m-23 20 15 11"/></g><g class="visage"><circle cx="85" cy="52" r="44" fill="#bfe5d7"/><path stroke="#dc967b" stroke-width="5" d="M56 57h6m46 0h6"/><path stroke-width="3.5" d="M65 47q5-9 10 0m20 0q5-9 10 0M72 63q13 19 26 0Z"/></g></g></svg><strong>You’ve taken the first step!</strong>',
@@ -381,11 +379,27 @@
     reduced.addEventListener('change', () => restart(reduced.matches));
     restart(reduced.matches);
   }
-  // Time in milliseconds, target, and press duration for the first five illustrations.
+  function updatePriority(slider) {
+    const rating = slider.closest('.priority').querySelector('.rating');
+    const stars = Math.round(slider.valueAsNumber);
+    const position = (slider.valueAsNumber - 1) / 4;
+    slider.style.setProperty('--position', position * 100 + '%');
+    const label = stars + ' out of 5 stars';
+    if (slider.getAttribute('aria-valuetext') === label) return;
+    slider.setAttribute('aria-valuetext', label);
+    rating.querySelectorAll('svg').forEach((star, i) => {
+      star.classList.toggle('gold', i < stars);
+      star.classList.toggle('blank', i >= stars);
+    });
+    rating.querySelector('strong').textContent = 'Your priority · ' + stars + (stars === 1 ? ' star' : ' stars');
+  }
+
+  const assignmentHold = 700;
+  // Time in milliseconds, target, and gesture duration for the first five illustrations.
   const showPlans = {
     '3a': { length: 5350, steps: [[2040, '[data-act="collect"]', 820]] },
-    '3b': { length: 5810, steps: [[3020, '[data-act="four"]', 245]] },
-    '4a': { length: 5840, steps: [[1910, '[data-act="steps"]', 245]] },
+    '3b': { length: 5810, steps: [[3020, 'input[type="range"]', 980]] },
+    '4a': { length: 5840, steps: [[2190, '[data-act="steps"]', assignmentHold]] },
     '4b': { length: 5280, steps: [[2410, '[data-act="go"]', 225]] },
     '4c': {
       length: 8270,
@@ -442,7 +456,10 @@
       v.dataset.playstate = manual ? 'manual' : done ? 'ended' : paused ? 'paused' : live ? 'playing' : 'waiting';
     }
     function clearPoint() {
-      if (pressed) pressed.classList.remove('pressing', 'guided-contact');
+      if (pressed) {
+        pressed.classList.remove('pressing', 'guided-contact');
+        pressed.style.removeProperty('--progress');
+      }
       target = point = pressed = null;
       activeUntil = 0;
       pointer.style.opacity = '0';
@@ -452,6 +469,13 @@
       if (manual) return;
       manual = true;
       paused = false;
+      // A reader can take over halfway through the animated drag.
+      const slider = mount.querySelector('input[type="range"]');
+      if (slider) {
+        slider.step = '1';
+        slider.value = Math.round(slider.valueAsNumber);
+        updatePriority(slider);
+      }
       clearPoint();
       v.classList.remove('auto-shown');
       bar.style.transform = 'scaleX(0)';
@@ -460,29 +484,47 @@
     function locate(el) {
       const a = mount.getBoundingClientRect(),
         b = el.getBoundingClientRect();
-      const x = b.left - a.left + b.width * (id === '3a' ? 0.82 : id === '4a' ? 0.85 : id === '4c' ? 0.52 : 0.78);
+      if (el.type === 'range') {
+        const thumb = parseFloat(getComputedStyle(el).getPropertyValue('--thumb-size'));
+        return {
+          x: b.right - a.left - thumb / 2,
+          y: b.top - a.top + b.height / 2,
+          travel: (b.width - thumb) / 4,
+          w: a.width,
+        };
+      }
+      const x = b.left - a.left + b.width * (id === '3a' ? 0.82 : id === '4a' ? 0.87 : id === '4c' ? 0.52 : 0.78);
       const y = b.top - a.top + b.height * (id === '3a' ? 0.73 : id === '4c' ? 0.43 : 0.65);
       return { x, y, w: a.width, h: a.height };
     }
     function animatePointer(el, due, duration) {
-      if (!el || reduced.matches) return;
+      const hold = Math.min(1, Math.max(0, (ms - due + duration) / duration));
+      const drag = hold * hold * (3 - 2 * hold);
+      if (el.type === 'range' && hold > 0 && (!reduced.matches || hold === 1)) {
+        // Ease from five stars to four, then return to whole-star steps.
+        el.step = hold === 1 ? '1' : 'any';
+        el.value = 5 - drag;
+        updatePriority(el);
+      }
+      if (reduced.matches) return;
       if (target !== el || !point) {
         target = el;
         point = locate(el);
       }
       if (point.w !== mount.offsetWidth && Math.abs(point.w - mount.offsetWidth) > 1) point = locate(el);
       const lead = due - duration - 825,
-        frac = Math.min(1, Math.max(0, (ms - lead) / 630)),
-        hold = Math.min(1, Math.max(0, (ms - due + duration) / duration));
+        frac = Math.min(1, Math.max(0, (ms - lead) / 630));
       const k = 1 - Math.pow(1 - frac, 3);
       let x = point.x + (1 - k) * (point.w * 0.48 - point.x);
       let y = point.y + (1 - k) * (Math.max(15, point.y - 70) - point.y);
+      if (el.type === 'range') x -= point.travel * drag;
+      if (id === '4a') el.style.setProperty('--progress', hold);
       pointer.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + (hold ? 0.8 : 1) + ')';
       pointer.style.opacity = String(Math.min(1, frac * 3));
       pointer.style.setProperty('--hold', hold + 'turn');
       if (hold > 0 && pressed !== el) {
         el.classList.add('guided-contact');
-        if (id === '3a') el.classList.add('pressing');
+        if (id === '3a' || id === '4a') el.classList.add('pressing');
         pressed = el;
       }
     }
@@ -502,7 +544,8 @@
             step++;
             activeUntil = ms + 170;
             el.classList.remove('guided-contact', 'pressing');
-            el.click();
+            if (el.type !== 'range') el.click();
+            if (id === '4a') clearPoint();
             if (!live) return;
           }
         }
@@ -619,25 +662,43 @@
       }
       createGuidedDemo(v, reset);
       function init() {
-        const b = mount.querySelector('.bubble');
+        const slider = mount.querySelector('input[type="range"]');
+        if (slider) slider.oninput = () => updatePriority(slider);
+        const b = mount.querySelector('.bubble, .project');
         if (!b) return;
-        let timer;
+        const duration = b.dataset.act === 'steps' ? assignmentHold : 440;
+        let frame, startX, startY;
         function clear() {
-          clearTimeout(timer);
+          if (!frame) return;
+          cancelAnimationFrame(frame);
+          frame = null;
           b.classList.remove('pressing');
+          b.style.removeProperty('--progress');
         }
         b.onpointerdown = (e) => {
-          if (e.button !== 0) return;
+          if (e.button !== 0 || !e.isPrimary || b.disabled) return;
           clear();
+          startX = e.clientX;
+          startY = e.clientY;
+          const start = performance.now();
           b.classList.add('pressing');
-          timer = setTimeout(() => {
-            clear();
-            b.click();
-          }, 440);
+          function advance() {
+            if (!b.isConnected || v.hidden || document.hidden) return clear();
+            const elapsed = performance.now() - start;
+            if (elapsed >= duration) {
+              clear();
+              b.click();
+              return;
+            }
+            b.style.setProperty('--progress', elapsed / duration);
+            frame = requestAnimationFrame(advance);
+          }
+          frame = requestAnimationFrame(advance);
         };
-        b.onpointercancel = clear;
-        b.onpointerleave = clear;
-        b.onpointerup = clear;
+        b.onpointermove = (e) => {
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) clear();
+        };
+        b.onpointercancel = b.onpointerleave = b.onpointerup = b.onblur = clear;
         b.oncontextmenu = (e) => e.preventDefault();
       }
       init();
@@ -645,6 +706,14 @@
         const b = e.target.closest('button[data-act]');
         if (!b) return;
         const act = b.dataset.act;
+        if (act === 'steps') {
+          // A completed hold, the guided demo and keyboard activation all generate a zero-detail click.
+          if (e.detail !== 0 || b.disabled) return;
+          b.setAttribute('aria-expanded', 'true');
+          b.disabled = true;
+          feedback('.result', snippets.steps);
+          return;
+        }
         if (act === 'collect' && b.hasAttribute('aria-pressed')) return;
         if (act === 'delay' && mount.querySelector('.reschedule')) {
           mount.querySelector('input').focus();
@@ -673,8 +742,7 @@
               ' more pages to meet the goal.</strong>',
           );
         } else {
-          const region = act === 'steps' ? '.result' : act === 'five' || act === 'four' ? '.rating' : '.changing';
-          feedback(region, snippets[act]);
+          feedback('.changing', snippets[act]);
         }
       });
     });
@@ -694,7 +762,9 @@
     g.addEventListener(
       'touchstart',
       (e) => {
-        start = e.touches.length === 1 && !e.target.closest('select,button,.transcript') ? e.touches[0] : null;
+        start = e.touches.length === 1 && !e.target.closest('select,button,input,.priority-scale,.transcript')
+          ? e.touches[0]
+          : null;
       },
       { passive: true },
     );
@@ -726,7 +796,7 @@
     const linked = picks.findIndex((x) => x.dataset.id === location.hash.slice(1));
     select(linked >= 0 ? linked : now);
   }
-  // Compare the framework and sketches against the published figures.
+  // Compare the diagram and sketches with the published figures.
   function settings(a, b, selector, after) {
     function choose(original) {
       $(a).setAttribute('aria-pressed', String(!original));
@@ -760,7 +830,7 @@
       const render = (cn) => {
         const image = chart ? btn.querySelector('img:not([hidden])') : btn.querySelectorAll('img')[cn ? 1 : 0];
         $('#dt').textContent = chart
-          ? 'Fig. 2 · Research framework'
+          ? 'Fig. 2 · ' + $('#figure-title').textContent
           : btn.dataset.caption + (cn ? ' · Appendix Fig. ' + btn.dataset.ref : ' · English translation');
         $('#context').textContent = btn.dataset.note || '';
         $('#evidence').hidden = chart;
@@ -771,13 +841,14 @@
         $('#switchView').onclick = () => render(!cn);
         $('#pageRef').href = '../../papers/chi2026-adhd.pdf#page=' + (cn ? btn.dataset.cn : btn.dataset.pg);
         $('#pageRef').textContent = cn ? 'Appendix p. ' + btn.dataset.cn + ' ↗' : 'Account p. ' + btn.dataset.pg + ' ↗';
-        view.classList.remove('big');
+        const enlarged = chart && window.matchMedia('(max-width: 780px)').matches;
+        view.classList.toggle('big', enlarged);
         view.classList.toggle('chart', chart);
-        $('#magnify').textContent = 'Zoom in';
+        $('#magnify').textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+        if (!dialog.open) dialog.showModal();
         view.scrollTo(0, 0);
       };
       render(!chart);
-      dialog.showModal();
     };
   $('#magnify').onclick = () => {
     $('#magnify').textContent = view.classList.toggle('big') ? 'Fit to screen' : 'Zoom in';

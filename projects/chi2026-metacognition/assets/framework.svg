@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1740" height="820" viewBox="0 0 1740 820" role="img" aria-labelledby="framework-title framework-desc" lang="en">
   <title id="framework-title">Metacognitive challenges and opportunities for GenAI support in academic task management</title>
-  <desc id="framework-desc">Students organize tasks, begin work and continue working. Reflection connects execution and adjustment in both directions. Monitoring and evaluation connect adjustment back to organization. Students may struggle to identify task requirements and assess their own capacity, begin work, track progress, notice distractions, regulate emotions, and adapt when circumstances change. Students proposed support for task and self-awareness, reflective task execution, emotional regulation and adaptation to context. The person, checklist, eye and sliders identify self-awareness, task awareness, metacognitive monitoring and metacognitive control, respectively. Adapted from Figure 2 of Scaffolding Metacognition with GenAI, CHI 2026.</desc>
+  <desc id="framework-desc">Students organize tasks, begin work and continue working. Reflection connects execution and adjustment in both directions. Monitoring and evaluation connect organization and adjustment in both directions. Students may struggle to identify task requirements and assess their own capacity, begin work, track progress, notice distractions, regulate emotions, and adapt when circumstances change. Students proposed support for task and self-awareness, reflective task execution, emotional regulation and adaptation to context. The person, checklist, eye and sliders identify self-awareness, task awareness, metacognitive monitoring and metacognitive control, respectively. Adapted from Figure 2 of Scaffolding Metacognition with GenAI, CHI 2026.</desc>
   <style>
     text {font-family: Arial, "Segoe UI", sans-serif; font-size: 21px; fill: #223737}
-    .stage {font-size: 26px; font-weight: 700; letter-spacing: -0.35px; fill: #fff; text-anchor: middle}
-    .substage {font-size: 23px; font-weight: 700; fill: #215a55; text-anchor: middle}
-    .loop {font-size: 21px; font-weight: 700; fill: #35657a; text-anchor: middle}
-    .label {font-size: 23px; font-weight: 700; letter-spacing: -0.45px; text-anchor: middle}
-    .theme {font-size: 22px; font-weight: 700; text-anchor: middle; letter-spacing: -0.3px}
+    .phase {fill: #e1efeb; stroke: #a1c5bc; stroke-width: 2}
+    .subphase {fill: white; stroke: #bbd6d0; stroke-width: 1.4}
+    .stage, .substage, .loop, .label, .theme {font-weight: 700; text-anchor: middle; letter-spacing: -0.35px}
+    .stage {font-size: 26px; fill: #204f4c}
+    .substage {font-size: 23px; fill: #245551}
+    .loop {fill: #376981}
+    .label {font-size: 23px}
+    .theme {font-size: 20px}
+    .panel {fill: #f3f6f5}
+    .context {fill: #edf4f7}
     .key {font-size: 20px; font-weight: 600}
-    .guide {fill: none; stroke: #35657a; stroke-width: 2.6; stroke-dasharray: 8 7; stroke-linecap: round}
+    .guide {fill: none; stroke: #44748b; stroke-width: 2.7; stroke-dasharray: 9 7; stroke-linecap: round}
     .pictogram {fill: none; stroke: #2c5b59; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round}
   </style>
   <defs>
@@ -32,85 +37,86 @@
   </defs>
   <rect width="1740" height="820" fill="#fff"/>
   <g id="stages">
-    <text class="label" x="98" y="108">Task <tspan x="98" dy="28">management</tspan></text>
-    <path class="guide" d="M386 48V35q0-10 10-10H831M1097 25H1533q10 0 10 10v13"/>
-    <path fill="#35657a" d="M378 45h16l-8 13ZM1535 45h16l-8 13Z"/>
-    <text class="loop" x="964" y="32">Monitor &amp; Evaluate</text>
-    <rect x="229" y="64" width="314" height="102" rx="12" fill="#286c67"/>
-    <text class="stage" x="386" y="124">Organization</text>
-    <rect x="610" y="60" width="688" height="110" rx="12" fill="#e6f2ef" stroke="#94bcb4" stroke-width="1.5"/>
-    <text class="substage" x="954" y="92">Execution</text>
-    <rect x="651" y="106" width="248" height="49" rx="8" fill="#fff" stroke="#bdd8d1"/>
-    <rect x="1013" y="106" width="248" height="49" rx="8" fill="#fff" stroke="#bdd8d1"/>
-    <text class="substage" x="775" y="139">Initiation</text>
-    <text class="substage" x="1137" y="139">Continuation</text>
-    <path stroke="#286c67" fill="none" stroke-width="3.2" d="M543 130h93m263 0h99"/>
-    <path fill="#286c67" d="M633 122v16l15-8ZM995 122v16l15-8Z"/>
-    <rect x="1412" y="64" width="262" height="102" rx="12" fill="#35657a"/>
-    <text class="stage" x="1543" y="124">Adjustment</text>
-    <text class="loop" x="1355" y="107">Reflect</text>
-    <path class="guide" d="M1317 129h78"/>
-    <path fill="#35657a" d="M1318 121v16l-14-8ZM1393 121v16l14-8Z"/>
+    <text class="label" x="94" y="135">Task <tspan x="94" dy="28">management</tspan></text>
+    <text class="loop" x="964" y="30">Monitor &amp; Evaluate</text>
+    <path class="guide" d="M384 74V57q0-12 12-12H1532q12 0 12 12v17"/>
+    <path fill="#44748b" d="M376 72h16l-8 14ZM1536 72h16l-8 14Z"/>
+
+    <rect class="phase" x="241" y="90" width="286" height="102" rx="14"/>
+    <text class="stage" x="384" y="150">Organization</text>
+
+    <rect class="phase" x="620" y="72" width="688" height="120" rx="14"/>
+    <text class="stage" x="964" y="104">Execution</text>
+    <rect class="subphase" x="660" y="116" width="224" height="50" rx="9"/>
+    <rect class="subphase" x="1018" y="116" width="256" height="50" rx="9"/>
+    <text class="substage" x="772" y="149">Initiation</text>
+    <text class="substage" x="1146" y="149">Continuation</text>
+    <path stroke="#376b65" stroke-width="3.5" d="M527 141h117M884 141h118"/>
+    <path fill="#376b65" d="M642 132v18l16-9ZM1000 132v18l16-9Z"/>
+
+    <rect x="1412" y="90" width="264" height="102" rx="14" fill="#dcedf4" stroke="#91b6c7" stroke-width="2"/>
+    <text class="stage" x="1544" y="150" style="fill:#2d5970">Adjustment</text>
+    <text class="loop" x="1360" y="120">Reflect</text>
+    <path class="guide" d="M1324 141h72"/>
+    <path fill="#44748b" d="M1326 133v16l-14-8ZM1394 133v16l14-8Z"/>
   </g>
   <g id="challenges">
-    <text class="label" x="98" y="278">Metacognitive <tspan x="98" dy="28">challenges</tspan></text>
-    <rect x="202" y="194" width="367" height="188" rx="10" fill="#f2f6f5"/>
-    <rect x="587" y="194" width="754" height="188" rx="10" fill="#f2f6f5"/>
-    <path d="M964 212v152" stroke="#d4e1dd" stroke-width="1.5"/>
-    <rect x="1359" y="194" width="367" height="188" rx="10" fill="#eff5f8"/>
-    <use xlink:href="#list" x="222" y="222"/>
-    <text x="262" y="241">Difficulty identifying task <tspan x="262" dy="28">sources, timing and priorities</tspan></text>
-    <use xlink:href="#person" x="222" y="301"/>
-    <text x="262" y="322">Limited awareness of one’s <tspan x="262" dy="28">own cognitive abilities</tspan></text>
-    <use xlink:href="#sliders" x="607" y="222"/>
-    <text x="647" y="241">Difficulty starting tasks</text>
-    <use xlink:href="#eye" x="607" y="301"/>
-    <text x="647" y="322">Difficulty tracking task progress</text>
-    <use xlink:href="#eye" x="985" y="222"/>
-    <text x="1025" y="241">Difficulty recognizing <tspan x="1025" dy="28">distractions</tspan></text>
-    <use xlink:href="#sliders" x="985" y="301"/>
-    <text x="1025" y="322">Difficulty recognizing and <tspan x="1025" dy="28">regulating emotions</tspan></text>
-    <use xlink:href="#sliders" x="1379" y="261"/>
-    <text x="1419" y="281">Difficulty adapting to <tspan x="1419" dy="28">external changes</tspan></text>
+    <text class="label" x="94" y="291">Metacognitive <tspan x="94" dy="28">Challenges</tspan></text>
+    <rect class="panel" x="202" y="210" width="364" height="178" rx="13"/>
+    <rect class="panel" x="584" y="210" width="760" height="178" rx="13"/>
+    <rect class="context" x="1362" y="238" width="364" height="122" rx="13"/>
+
+    <use xlink:href="#list" x="220" y="246"/>
+    <text x="258" y="253">Lack task awareness: source, <tspan x="258" dy="28">time, and prioritization</tspan></text>
+    <use xlink:href="#person" x="220" y="324"/>
+    <text x="258" y="331">Lack self-awareness: <tspan x="258" dy="28">cognitive ability</tspan></text>
+
+    <use xlink:href="#sliders" x="604" y="246"/>
+    <text x="642" y="267">Struggle to initiate tasks</text>
+    <use xlink:href="#eye" x="604" y="324"/>
+    <text x="642" y="345">Difficulty tracking task progress</text>
+    <use xlink:href="#eye" x="982" y="246"/>
+    <text x="1020" y="253">Difficulty recognizing <tspan x="1020" dy="28">distractions</tspan></text>
+    <use xlink:href="#sliders" x="982" y="324"/>
+    <text x="1020" y="331">Limitations in recognizing <tspan x="1020" dy="28">and regulating emotions</tspan></text>
+
+    <use xlink:href="#sliders" x="1382" y="285"/>
+    <text x="1420" y="292">Struggle to adapt to <tspan x="1420" dy="28">external changes</tspan></text>
   </g>
   <g id="support">
-    <text class="label" x="98" y="551">GenAI <tspan x="98" dy="28">support</tspan></text>
+    <text class="label" x="94" y="551">GenAI <tspan x="94" dy="28">Support</tspan></text>
+    <!-- The two proposals under Execution share a panel, as in Figure 2. -->
+    <rect class="panel" x="202" y="406" width="364" height="308" rx="13"/>
+    <rect class="panel" x="584" y="406" width="760" height="308" rx="13"/>
+    <rect class="context" x="1362" y="458" width="364" height="204" rx="13"/>
     <g id="awareness">
-      <rect x="202" y="405" width="367" height="307" rx="10" fill="#ecf6f3"/>
-      <rect x="202" y="405" width="367" height="88" rx="10" fill="#d6ece6"/>
-      <path fill="#d6ece6" d="M202 478h367v15H202z"/>
-      <text class="theme" style="fill:#16564f" x="386" y="443">Cognitive scaffolding for <tspan x="386" dy="27">task and self-awareness</tspan></text>
-      <g fill="#286c67"><circle cx="225" cy="521" r="3.6"/><circle cx="225" cy="588" r="3.6"/><circle cx="225" cy="655" r="3.6"/></g>
-      <text x="241" y="528">Integrate fragmented task <tspan x="241" dy="27">information</tspan></text>
-      <text x="241" y="595">Estimate task duration and <tspan x="241" dy="27">calibrate expectations</tspan></text>
-      <text x="241" y="662">Personalize task prioritization</text>
+      <rect x="216" y="420" width="336" height="82" rx="8" fill="#d9eaf4"/>
+      <text class="theme" style="fill:#235774" x="384" y="455">Cognitive Scaffolding to Enhance <tspan x="384" dy="27">Task and Self-Awareness</tspan></text>
+      <g fill="#396984"><circle cx="227" cy="532" r="3.5"/><circle cx="227" cy="598" r="3.5"/><circle cx="227" cy="664" r="3.5"/></g>
+      <text x="242" y="539">Integrate fragmented task info</text>
+      <text x="242" y="605">Estimate task duration &amp; <tspan x="242" dy="27">calibrate expectation</tspan></text>
+      <text x="242" y="671">Personalized task prioritization</text>
     </g>
     <g id="reflection">
-      <rect x="587" y="405" width="370" height="307" rx="10" fill="#fcf7ed"/>
-      <rect x="587" y="405" width="370" height="88" rx="10" fill="#f5e6c6"/>
-      <path fill="#f5e6c6" d="M587 478h370v15H587z"/>
-      <text class="theme" style="fill:#745016" x="772" y="443">Promoting reflective <tspan x="772" dy="27">task execution</tspan></text>
-      <g fill="#996b21"><circle cx="610" cy="521" r="3.6"/><circle cx="610" cy="588" r="3.6"/><circle cx="610" cy="655" r="3.6"/></g>
-      <text x="626" y="528">Break tasks down <tspan x="626" dy="27">collaboratively</tspan></text>
-      <text x="626" y="595">Offer creative and <tspan x="626" dy="27">motivational prompts</tspan></text>
-      <text x="626" y="662">Evaluate and visualize <tspan x="626" dy="27">task progress</tspan></text>
+      <rect x="598" y="420" width="356" height="82" rx="8" fill="#f7e7c9"/>
+      <text class="theme" style="fill:#774e18" x="776" y="455">Promoting Reflective <tspan x="776" dy="27">Task Execution</tspan></text>
+      <g fill="#936522"><circle cx="609" cy="532" r="3.5"/><circle cx="609" cy="598" r="3.5"/><circle cx="609" cy="664" r="3.5"/></g>
+      <text x="624" y="539">Collaborative task <tspan x="624" dy="27">decomposition</tspan></text>
+      <text x="624" y="605">Creative and motivational <tspan x="624" dy="27">prompts</tspan></text>
+      <text x="624" y="671">Evaluate and visualize <tspan x="624" dy="27">task progress</tspan></text>
     </g>
     <g id="emotion">
-      <rect x="971" y="405" width="370" height="307" rx="10" fill="#f6f3fa"/>
-      <rect x="971" y="405" width="370" height="88" rx="10" fill="#e9e2f3"/>
-      <path fill="#e9e2f3" d="M971 478h370v15H971z"/>
-      <text class="theme" style="fill:#5b4379" x="1156" y="443">Facilitating <tspan x="1156" dy="27">emotional regulation</tspan></text>
-      <g fill="#745b94"><circle cx="994" cy="521" r="3.6"/><circle cx="994" cy="588" r="3.6"/></g>
-      <text x="1010" y="528">Simulate a study companion</text>
-      <text x="1010" y="595">Support emotional regulation <tspan x="1010" dy="27">to sustain task engagement</tspan></text>
+      <rect x="974" y="420" width="356" height="82" rx="8" fill="#f7e0db"/>
+      <text class="theme" style="fill:#863f35" x="1152" y="455">Facilitating <tspan x="1152" dy="27">Emotional Regulation</tspan></text>
+      <g fill="#a55447"><circle cx="985" cy="532" r="3.5"/><circle cx="985" cy="598" r="3.5"/></g>
+      <text x="1000" y="539">Simulate a study companion</text>
+      <text x="1000" y="605">Facilitate Productivity-oriented <tspan x="1000" dy="27">emotional regulation</tspan></text>
     </g>
     <g id="adaptation">
-      <rect x="1359" y="405" width="367" height="307" rx="10" fill="#eff5f8"/>
-      <rect x="1359" y="405" width="367" height="88" rx="10" fill="#dbeaf1"/>
-      <path fill="#dbeaf1" d="M1359 478h367v15H1359z"/>
-      <text class="theme" style="fill:#2f5872" x="1543" y="457">Contextual adaptivity</text>
-      <circle cx="1382" cy="521" r="3.6" fill="#35657a"/>
-      <text x="1398" y="528">Suggest task adjustments <tspan x="1398" dy="27">when circumstances change</tspan></text>
+      <rect x="1376" y="473" width="336" height="72" rx="8" fill="#cfeae3"/>
+      <text class="theme" style="fill:#195d55" x="1544" y="516">Contextual Adaptivity</text>
+      <circle cx="1387" cy="583" r="3.5" fill="#286c67"/>
+      <text x="1402" y="590">Adaptive suggestions for <tspan x="1402" dy="27">task adjustment</tspan></text>
     </g>
   </g>
   <g id="legend">
@@ -118,10 +124,10 @@
     <use xlink:href="#person" x="194" y="761"/>
     <text class="key" x="232" y="782">Self-awareness</text>
     <use xlink:href="#list" x="527" y="761"/>
-    <text class="key" x="565" y="782">Task awareness</text>
+    <text class="key" x="565" y="782">Task Awareness</text>
     <use xlink:href="#eye" x="870" y="761"/>
-    <text class="key" x="908" y="782">Metacognitive monitoring</text>
+    <text class="key" x="908" y="782">Metacognitive Monitoring</text>
     <use xlink:href="#sliders" x="1300" y="761"/>
-    <text class="key" x="1338" y="782">Metacognitive control</text>
+    <text class="key" x="1338" y="782">Metacognitive Control</text>
   </g>
 </svg>
