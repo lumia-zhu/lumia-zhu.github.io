@@ -2520,10 +2520,6 @@ body:has(dialog[open]) {
 .group .summary strong {
   font-family: poppins-semibold, sans-serif;
 }
-.version:is([data-playstate='waiting'], [data-playstate='paused']) .cue *,
-.version:is([data-playstate='waiting'], [data-playstate='paused']) .stepList > div {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: no-preference) {
   .breakdown .result.appear {
     overflow: hidden;
@@ -2576,6 +2572,12 @@ body:has(dialog[open]) {
       transform: none;
     }
   }
+}
+.version:is([data-playstate='waiting'], [data-playstate='paused']) .stage * {
+  animation-play-state: paused;
+}
+.version[data-playstate='waiting'] .touch-demo {
+  visibility: hidden;
 }
 @container (max-width:355px) {
   .group .version .topline {

@@ -169,6 +169,71 @@
   </svg>`;
   }
 
+  // All three carousels share one playback slot. A paused or finished example
+  // keeps its place so another demo won't start while the reader is still there.
+  const demos = new Map();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const dialog = $('#light');
+  let activeDemo = null,
+    preferred = null,
+    startTimer = 0,
+    scrollFrame = 0;
+
+  function activate(next) {
+    clearTimeout(startTimer);
+    if (next === activeDemo) return;
+    const previous = activeDemo;
+    activeDemo = next;
+    demos.get(previous)?.sync();
+    demos.get(next)?.sync();
+  }
+
+  function takeControl(v) {
+    // A click, key press, or swipe takes precedence over the viewport midpoint.
+    preferred = { view: v, y: window.scrollY };
+    activate(v);
+  }
+
+  function inView(box) {
+    const visible = Math.min(box.bottom, window.innerHeight) - Math.max(0, box.top);
+    return box.height > 0 && visible >= Math.min(box.height, window.innerHeight) * 0.65;
+  }
+
+  function updatePlayback() {
+    scrollFrame = 0;
+    if (document.hidden || dialog.open) {
+      activate(null);
+      return;
+    }
+    if (preferred && Math.abs(window.scrollY - preferred.y) > 48) preferred = null;
+    const height = window.innerHeight;
+    let next = null,
+      closest = Infinity;
+    for (const [v, { stage }] of demos) {
+      if (v.hidden) continue;
+      const box = stage.getBoundingClientRect();
+      if (preferred?.view === v && box.top < height && box.bottom > 0) {
+        next = v;
+        break;
+      }
+      if (!inView(box)) continue;
+      const distance = Math.abs((box.top + box.bottom - height) / 2);
+      if (distance <= height * 0.3 && distance < closest) {
+        next = v;
+        closest = distance;
+      }
+    }
+    if (next && next === activeDemo) return;
+    activate(null);
+    // Let fast scrolling pass without starting each example along the way.
+    if (next) startTimer = setTimeout(() => activate(next), 180);
+  }
+
+  function schedulePlayback() {
+    clearTimeout(startTimer);
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updatePlayback);
+  }
+
   // Illustrative conversations based on Figures 5a and 5b.
   const chatScenes = {
     '5a': [
@@ -201,14 +266,12 @@
       meter = get('.chatMeter div'),
       stage = get('.stage'),
       status = get('.status');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const stopPath = 'M8 5v14M16 5v14',
       playPath = 'M6 4l13 8-13 8Z';
     const end = turns[turns.length - 1][0] + 2200;
     let last = 0,
       now = 0,
       idx = 0,
-      visible = false,
       paused = false,
       frame = 0,
       running = false,
@@ -218,12 +281,13 @@
     const orator = id === '5a' ? 'Study companion' : 'Game character';
     function controls() {
       play.hidden = now >= end;
-      play.querySelector('path').setAttribute('d', paused ? playPath : stopPath);
-      const title = paused ? 'Resume conversation' : 'Pause conversation';
+      play.querySelector('path').setAttribute('d', running ? stopPath : playPath);
+      const title = running ? 'Pause conversation' : now ? 'Resume conversation' : 'Play conversation';
       play.title = title;
       play.setAttribute('aria-label', title);
-      status.textContent = now >= end ? 'Demo ended' : paused ? 'Paused' : 'Chat demo';
+      status.textContent = now >= end ? 'Demo ended' : !running && now ? 'Paused' : 'Chat demo';
       v.classList.toggle('moving', running);
+      v.dataset.playstate = now >= end ? 'ended' : paused ? 'paused' : running ? 'playing' : 'waiting';
     }
     function drawMood(next) {
       if (next === mood) return;
@@ -267,7 +331,7 @@
     }
     function render() {
       while (idx < turns.length && turns[idx][0] <= now) {
-        add(turns[idx]);
+        add(turns[idx], now === 0);
         idx++;
       }
       const t = turns[idx];
@@ -298,8 +362,7 @@
       frame = requestAnimationFrame(animate);
     }
     function sync() {
-      const on =
-        visible && !v.hidden && !document.hidden && !document.querySelector('dialog[open]') && !paused && now < end;
+      const on = activeDemo === v && !v.hidden && !paused && now < end;
       if (on !== running) {
         running = on;
         last = 0;
@@ -307,6 +370,8 @@
         if (on) {
           frame = requestAnimationFrame(animate);
           follow(false);
+        } else {
+          chat.scrollTo({ top: chat.scrollTop, behavior: 'instant' });
         }
       }
       controls();
@@ -334,11 +399,15 @@
     }
     play.onclick = () => {
       if (now < end) {
-        paused = !paused;
+        paused = running;
+        if (!paused) takeControl(v);
         sync();
       }
     };
-    reset.onclick = () => restart();
+    reset.onclick = () => {
+      restart();
+      takeControl(v);
+    };
     const hold = () => {
       if (running) {
         paused = true;
@@ -350,24 +419,7 @@
     chat.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key)) hold();
     });
-    new MutationObserver(sync).observe(document.querySelector('#light'), {
-      attributes: true,
-      attributeFilter: ['open'],
-    });
-    new MutationObserver(() => {
-      if (v.hidden) {
-        visible = false;
-        sync();
-      } else if (now === end && !reduced.matches) restart();
-    }).observe(v, { attributes: true, attributeFilter: ['hidden'] });
-    new IntersectionObserver(
-      (entries) => {
-        const e = entries[entries.length - 1];
-        visible = e.isIntersecting && e.intersectionRatio >= 0.57;
-        sync();
-      },
-      { threshold: [0, 0.57, 0.7] },
-    ).observe(stage);
+    demos.set(v, { stage, sync, restart });
     let oldWidth = 0;
     new ResizeObserver(() => {
       if (chat.offsetWidth !== oldWidth && chat.offsetHeight && !reduced.matches) {
@@ -375,7 +427,6 @@
         follow(false);
       }
     }).observe(chat);
-    document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', () => restart(reduced.matches));
     restart(reduced.matches);
   }
@@ -421,14 +472,11 @@
     const description = status.textContent,
       bar = q('.demoMeter i'),
       pointer = q('.touch-demo');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const accessible = document.querySelector('#light');
     let ms = 0,
       last = 0,
       tick = 0,
       step = 0,
       live = false,
-      shown = false,
       paused = false,
       manual = false,
       pressed = null;
@@ -438,19 +486,11 @@
     function statusUI() {
       const done = ms >= plan.length;
       play.hidden = manual || done;
-      play.querySelector('path').setAttribute('d', paused ? 'M6 4l13 8-13 8Z' : 'M8 5v14M16 5v14');
-      const title = paused ? 'Play demo' : 'Pause demo';
+      play.querySelector('path').setAttribute('d', live ? 'M8 5v14M16 5v14' : 'M6 4l13 8-13 8Z');
+      const title = live ? 'Pause demo' : 'Play demo';
       play.setAttribute('aria-label', title);
       play.title = title;
-      status.textContent = manual
-        ? description
-        : done
-          ? 'Demo ended'
-          : paused
-            ? ms
-              ? 'Paused'
-              : description
-            : description;
+      status.textContent = manual ? description : done ? 'Demo ended' : !live && ms ? 'Paused' : description;
       v.classList.toggle('auto-live', live);
       v.classList.toggle('controlled', manual);
       v.dataset.playstate = manual ? 'manual' : done ? 'ended' : paused ? 'paused' : live ? 'playing' : 'waiting';
@@ -466,8 +506,10 @@
       pointer.style.setProperty('--hold', '0turn');
     }
     function handover() {
-      if (manual) return;
+      const alreadyManual = manual;
       manual = true;
+      takeControl(v);
+      if (alreadyManual) return;
       paused = false;
       // A reader can take over halfway through the animated drag.
       const slider = mount.querySelector('input[type="range"]');
@@ -558,8 +600,7 @@
       tick = requestAnimationFrame(present);
     }
     function sync() {
-      const should =
-        shown && !v.hidden && !document.hidden && !accessible.open && !paused && !manual && ms < plan.length;
+      const should = activeDemo === v && !v.hidden && !paused && !manual && ms < plan.length;
       if (should !== live) {
         live = should;
         last = 0;
@@ -584,10 +625,14 @@
       sync();
     }
     play.onclick = () => {
-      paused = !paused;
+      paused = live;
+      if (!paused) takeControl(v);
       sync();
     };
-    replay.onclick = () => restart();
+    replay.onclick = () => {
+      restart();
+      takeControl(v);
+    };
     for (const name of ['pointerdown', 'keydown', 'click', 'focusin'])
       mount.addEventListener(
         name,
@@ -596,25 +641,7 @@
         },
         true,
       );
-    const visibility = new IntersectionObserver(
-      (changes) => {
-        const entry = changes[changes.length - 1];
-        const height = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height || innerHeight);
-        shown = entry.isIntersecting && entry.intersectionRect.height >= height * 0.57;
-        sync();
-      },
-      { threshold: [0, 0.2, 0.33, 0.45, 0.56, 0.57, 0.6, 0.7, 0.8, 0.95] },
-    );
-    visibility.observe(stage);
-    new MutationObserver(sync).observe(accessible, { attributes: true, attributeFilter: ['open'] });
-    new MutationObserver(() => {
-      if (v.hidden) {
-        shown = false;
-        sync();
-      } else if (ms >= plan.length && !manual && !reduced.matches) restart();
-      else sync();
-    }).observe(v, { attributes: true, attributeFilter: ['hidden'] });
-    document.addEventListener('visibilitychange', sync);
+    demos.set(v, { stage, sync, restart });
     reduced.addEventListener('change', () => restart(reduced.matches));
     new ResizeObserver(() => {
       point = null;
@@ -622,7 +649,7 @@
     paused = reduced.matches;
     sync();
   }
-  // Keep one active example per finding, independent of the other carousels.
+  // Each finding remembers its own selected example.
   for (const g of many('.group')) {
     const picks = Array.from(g.querySelectorAll('[data-pick]')),
       stories = Array.from(g.querySelectorAll('.detail')),
@@ -630,7 +657,7 @@
     let now = +g.dataset.index,
       start = null,
       swiped = 0;
-    function select(n) {
+    function select(n, userSelected = true) {
       now = (n + picks.length) % picks.length;
       g.dataset.index = now;
       g.dataset.idea = picks[now].dataset.id;
@@ -640,6 +667,17 @@
         views[i].hidden = i !== now;
       });
       g.querySelector('.counter').textContent = now + 1 + ' / ' + picks.length;
+      if (userSelected) {
+        const view = views[now];
+        const demo = demos.get(view);
+        if (view.dataset.playstate === 'ended' && !reduced.matches) demo.restart();
+        // On mobile the picker can be visible before its illustration.
+        if (inView(demo.stage.getBoundingClientRect())) takeControl(view);
+        else {
+          preferred = null;
+          activate(null);
+        }
+      }
     }
     views.forEach((v) => {
       if (v.dataset.idea.startsWith('5')) {
@@ -794,8 +832,17 @@
       true,
     );
     const linked = picks.findIndex((x) => x.dataset.id === location.hash.slice(1));
-    select(linked >= 0 ? linked : now);
+    select(linked >= 0 ? linked : now, false);
   }
+  window.addEventListener('scroll', schedulePlayback, { passive: true });
+  window.addEventListener('resize', schedulePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  new MutationObserver(updatePlayback).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  const layout = new ResizeObserver(schedulePlayback);
+  for (const group of many('.group')) layout.observe(group);
+  layout.observe($('#main'));
+  schedulePlayback();
+
   // Compare the diagram and sketches with the published figures.
   function settings(a, b, selector, after) {
     function choose(original) {
@@ -821,8 +868,7 @@
       (x) => ($('#frametext').textContent = x ? 'Figure 2 as published in the paper.' : note),
     );
   }
-  const dialog = $('#light'),
-    view = $('#view');
+  const view = $('#view');
 
   for (const btn of many('.picture,.framebutton'))
     btn.onclick = () => {
