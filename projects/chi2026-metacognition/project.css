@@ -815,7 +815,7 @@ section strong {
 }
 .challenges > div {
   display: grid;
-  grid-template-columns: minmax(225px, 24%) minmax(0, 1fr);
+  grid-template-columns: min(38%, 24em) minmax(0, 1fr);
   column-gap: 3.5%;
   align-items: baseline;
   padding-block: 14px;
@@ -826,6 +826,7 @@ section strong {
 .challenges dt {
   font-family: poppins-semibold, sans-serif;
   letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .challenges dd {
   margin: 0;
