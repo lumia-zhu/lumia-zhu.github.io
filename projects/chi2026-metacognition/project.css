@@ -594,30 +594,19 @@ section p {
 }
 .question h2 {
   font:
-    normal clamp(23px, 2vw, 26px)/1.4 poppins-semibold,
+    normal clamp(26px, 3vw, 36px)/1.25 poppins-semibold,
     sans-serif;
   letter-spacing: -0.035em;
   color: #293331;
-  margin-bottom: 15px;
-  text-wrap: pretty;
+  max-width: 1020px;
+  margin-bottom: 20px;
+  text-wrap: balance;
 }
 .question p + p {
   margin-top: 12px;
 }
-.question strong,
-.method strong {
+.question strong {
   color: var(--accent-dark);
-}
-.method {
-  display: grid;
-  grid-template-columns: 24% 1fr;
-  gap: 4%;
-}
-.method p {
-  max-width: 760px;
-}
-.method h2 {
-  font-size: 23px;
 }
 .people {
   display: flex;
@@ -652,13 +641,6 @@ section p {
   box-shadow: 0 0 0 1px var(--accent);
 }
 
-.question h2 {
-  max-width: 1020px;
-  font-size: clamp(22px, 2.2vw, 28px);
-  text-wrap: balance;
-  line-height: 1.35;
-  margin-bottom: 18px;
-}
 .question h2 em {
   font-style: normal;
   color: var(--accent);
@@ -671,10 +653,6 @@ section p {
   font:
     normal 13px/1.5 poppins-medium,
     sans-serif;
-}
-.method .source {
-  margin-top: 10px;
-  display: inline-block;
 }
 .follow {
   padding: 24px 0;
@@ -720,22 +698,13 @@ section p {
     font-size: 14px;
     gap: 12px;
   }
-  .question h2 {
-    text-wrap: balance;
-  }
-  .method {
-    grid-template-columns: 27% 1fr;
-  }
 }
 @media (max-width: 780px) {
-  .introduction,
-  .method {
+  .introduction {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
-  }
-  .introduction {
     padding: 14px 0 22px;
   }
   .hero-heading {
@@ -791,9 +760,7 @@ section p {
   section p {
     font-size: 14px;
   }
-  .section-title,
-  .method h2,
-  .question h2 {
+  .section-title {
     font-size: 21px;
   }
   .project-end {
@@ -822,9 +789,6 @@ section p {
 main h2 {
   font-size: 24px;
   text-wrap: pretty;
-}
-main .question h2 {
-  line-height: 1.4;
 }
 section h3 {
   font-size: 19px;
@@ -1130,10 +1094,6 @@ body:has(dialog[open]) {
   }
   .art figcaption {
     font-size: 11px;
-  }
-  .question h2 {
-    max-width: 100%;
-    text-wrap: pretty;
   }
   .group {
     grid-template-columns: 1fr;
