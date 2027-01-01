@@ -65,9 +65,16 @@ figcaption a { flex: none; }
 .intro { margin: 15px 0 24px; max-width: 79ch; }
 .intro, .stage p { text-wrap: pretty; }
 .intro a, .reference a, .stage p a { text-decoration: underline; text-decoration-color: #accdc7; }
+/* Keep the player in view on a direct Demo visit. Ordinary reading keeps the intro first. */
+@media (max-height: 930px), (max-width: 960px) {
+  #design:has(#design-title:target) { display: flex; flex-direction: column; reading-flow: flex-visual; }
+  #design-title:target { margin-bottom: 12px; }
+  #design-title:target + .intro { order: 1; margin: 24px 0 0; }
+}
 .stage-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
 .tabs { display: flex; gap: 34px; }
 .tabs button { position: relative; font: 14px/1.5 var(--medium); padding: 12px 0; color: var(--muted); }
+.tabs button span { margin-right: 3px; font-size: 11px; }
 #tab-start { --tone: #247257; }
 #tab-stuck { --tone: #ae4b15; }
 #tab-reflect { --tone: #3767a1; }
@@ -152,6 +159,10 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .section { padding: 42px 0; }
   .split { grid-template-columns: 1fr; gap: 18px; }
 }
+@media (min-width: 781px) and (max-width: 1120px) {
+  .resources { gap: 8px; }
+  .resources a { flex: 1 0 auto; padding-inline: 6px; gap: 6px; }
+}
 @media (max-width: 780px) {
   .hero, .stage { grid-template-columns: minmax(0, 1fr); }
   .hero figure { max-width: 600px; margin-inline: auto; }
@@ -171,8 +182,8 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .hero { padding: 32px 0; }
   .subtitle { font-size: 17px; }
   .authors { margin-top: 18px; }
-  .resources { gap: 8px; }
-  .resources a { padding-inline: 12px; }
+  .resources { gap: 6px; }
+  .resources a { gap: 4px; padding-inline: clamp(6px, 5vw - 12px, 14px); }
   .section { padding: 35px 0; }
   .scores dt { font-size: 13px; }
   .statistics { font-size: 12px; }
@@ -181,7 +192,8 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .implementation-links a { font-size: 13px; }
   .stage-nav { gap: 12px; }
   .tabs { gap: clamp(12px, 4vw, 22px); }
-  .tabs button { font-size: 13px; }
+  .tabs button { font-size: 13px; padding-block: 7px; }
+  .tabs button span { display: block; margin: 0; font-size: 10px; }
   .play-all { gap: 5px; padding-left: 0; font-size: 12px; }
   figcaption { flex-wrap: wrap; font-size: 11px; }
   .toolbar { padding: 8px 12px; gap: 10px; flex-wrap: wrap; font-size: 11px; }
@@ -204,7 +216,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   nav { gap: 8px; font-size: 10px; }
   .back span { display: none; }
   .eyebrow { font-size: 10px; }
-  .resources a { font-size: 12px; padding-inline: 8px; }
+  .resources a { font-size: 12px; padding-inline: 5px; }
   .implementation-links { column-gap: 10px; }
   .implementation-links a { font-size: 12px; }
 }

@@ -1,4 +1,4 @@
-import { registerDemo } from './project.js';
+import { registerDemo } from './project.js?v=continuous-demo';
 import { createReflectionSession } from './reflection-replies.js';
 
 // Initiation and Reflection share the same controls and timing conventions as Execution.
@@ -59,7 +59,7 @@ import { createReflectionSession } from './reflection-replies.js';
     let entryTimer;
     const playback = registerDemo(stage, {
       duration,
-      start: () => go(0, 'play'),
+      start: paused => go(0, paused ? 'pause' : 'play'),
       setPaused(value) { paused = value; sync(); }
     });
     const taps = [];
@@ -103,8 +103,9 @@ import { createReflectionSession } from './reflection-replies.js';
     function tick(now) {
       render(time + (now - (previous ?? now)) * playback.rate / 1000, true);
       previous = now;
-      if (time < duration) frame = requestAnimationFrame(tick);
-      else sync();
+      if (time >= duration) return sync();
+      playback.update(time, playing);
+      frame = requestAnimationFrame(tick);
     }
 
     // On first arrival, let the reader finish the introduction or scroll past.
@@ -122,7 +123,8 @@ import { createReflectionSession } from './reflection-replies.js';
       entryTimer = setTimeout(() => {
         const box = player.getBoundingClientRect();
         const visibleHeight = Math.min(box.bottom, innerHeight) - Math.max(0, box.top);
-        if (!box.height || visibleHeight < .8 * Math.min(box.height, innerHeight)) return;
+        const threshold = location.hash === '#design-title' ? .55 : .8;
+        if (!box.height || visibleHeight < threshold * Math.min(box.height, innerHeight)) return;
         stopWaiting();
         sync();
       }, 350);
@@ -143,7 +145,7 @@ import { createReflectionSession } from './reflection-replies.js';
       play.firstElementChild.className = playing ? 'fa fa-pause' : 'fa fa-play';
       if (playing) frame = requestAnimationFrame(tick);
       scene.onVisibility?.(visible && manual);
-      playback.update(!manual && time >= duration);
+      playback.update(manual ? null : time, playing);
     }
     function reveal() {
       const box = player.getBoundingClientRect();

@@ -19,11 +19,17 @@ function activateTab(index) {
   });
 }
 
+function selectTab(index) {
+  if (index === current) return;
+  if (tour === 'idle') activateTab(index);
+  else startDemo(index, true, false);
+}
+
 tabs.forEach((tab, i) => {
   stages[i].setAttribute('role', 'tabpanel');
   stages[i].setAttribute('aria-labelledby', tab.id);
   stages[i].tabIndex = 0;
-  tab.addEventListener('click', () => activateTab(i));
+  tab.addEventListener('click', () => selectTab(i));
   tab.addEventListener('keydown', event => {
     const keys = {
       ArrowRight: (i + 1) % tabs.length,
@@ -33,7 +39,7 @@ tabs.forEach((tab, i) => {
     };
     if (!Object.hasOwn(keys, event.key)) return;
     event.preventDefault();
-    activateTab(keys[event.key]);
+    selectTab(keys[event.key]);
     tabs[keys[event.key]].focus();
   });
 });
@@ -53,6 +59,7 @@ function setTour(mode) {
   tour = mode;
   const [icon, label] = {
     idle: ['play', 'Play all'],
+    ready: ['play', 'Play all'],
     playing: ['pause', 'Pause all'],
     paused: ['play', 'Resume all'],
     finished: ['repeat', 'Replay all']
@@ -67,11 +74,12 @@ function leaveTour() {
 
 function startDemo(index, continuous, reveal) {
   const previous = stages[current];
+  const paused = tour === 'paused';
   const moveFocus = previous.contains(document.activeElement) || tabList.contains(document.activeElement);
   activateTab(index);
   const stage = stages[index];
-  demos.get(stage).start();
-  if (continuous) setTour('playing');
+  demos.get(stage).start(paused);
+  if (continuous) setTour(paused ? 'paused' : 'playing');
   if (previous !== stage && !reducedMotion.matches) {
     stage.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
   }
@@ -84,6 +92,10 @@ function startDemo(index, continuous, reveal) {
 
 // The local play/pause button and the tour button control the same clock.
 function toggleTour() {
+  if (tour === 'ready') {
+    startDemo(current, true, true);
+    return true;
+  }
   if (tour !== 'playing' && tour !== 'paused') return false;
   const pause = tour === 'playing';
   setTour(pause ? 'paused' : 'playing');
@@ -115,8 +127,10 @@ export function registerDemo(stage, demo) {
     updateTourLength();
   });
   demos.set(stage, demo);
-  next?.addEventListener('click', () => startDemo(index + 1, false, true));
+  next?.addEventListener('click', () => startDemo(index + 1, tour === 'playing', true));
   if (demos.size === stages.length) {
+    // Let the first player's reading and visibility checks start the tour.
+    if (current === 0 && !reducedMotion.matches) setTour('ready');
     updateTourLength();
     playAll.hidden = false;
   }
@@ -124,9 +138,17 @@ export function registerDemo(stage, demo) {
     get rate() { return playbackRate; },
     leaveTour,
     toggleTour,
-    update(ended) {
-      if (next) next.hidden = !ended || !demos.has(stages[index + 1]);
-      if (!ended || current !== index || tour !== 'playing') return;
+    update(position, playing) {
+      if (current !== index) return;
+      if (playing && tour === 'ready') setTour('playing');
+      const ended = position !== null && position >= demo.duration;
+      if (next) {
+        // Use playback time so the cue follows pauses, seeks and speed changes.
+        const upcoming = tour === 'playing' && playing && demo.duration - position <= 1.5 * playbackRate;
+        const show = (upcoming || ended) && demos.has(stages[index + 1]);
+        if (next.hidden === show) next.hidden = !show;
+      }
+      if (!ended || tour !== 'playing') return;
       if (index + 1 < stages.length) startDemo(index + 1, true, false);
       else setTour('finished');
     }

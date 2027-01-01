@@ -1,4 +1,4 @@
-import { registerDemo } from './project.js';
+import { registerDemo } from './project.js?v=continuous-demo';
 
 // Leave the original figures in place if the walkthrough isn't supported.
 (() => {
@@ -86,7 +86,7 @@ import { registerDemo } from './project.js';
   let practice = false;
   const playback = registerDemo(stage, {
     duration,
-    start() { setPractice(false); showFrame(0, true); },
+    start(paused) { setPractice(false); showFrame(0, !paused); },
     setPaused(value) { paused = value; sync(); }
   });
   const pad = n => String(n).padStart(2, '0');
@@ -175,8 +175,9 @@ import { registerDemo } from './project.js';
   function tick(now) {
     render(position + (now - (lastTick ?? now)) * playback.rate / 1000);
     lastTick = now;
-    if (position >= duration) sync();
-    else frame = requestAnimationFrame(tick);
+    if (position >= duration) return sync();
+    playback.update(position, playing);
+    frame = requestAnimationFrame(tick);
   }
 
   function isVisible(box) {
@@ -193,7 +194,7 @@ import { registerDemo } from './project.js';
     play.title = play.getAttribute('aria-label');
     play.firstElementChild.className = playing ? 'fa fa-pause' : 'fa fa-play';
     if (playing) frame = requestAnimationFrame(tick);
-    playback.update(!practice && position >= duration);
+    playback.update(practice ? null : position, playing);
   }
 
   // On a phone the chapter list sits below the player. Keep the chosen frame visible.

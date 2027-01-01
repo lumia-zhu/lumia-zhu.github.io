@@ -297,16 +297,30 @@
 .playback-speed:hover { color: var(--orange); }
 .playback-speed i { position: absolute; right: 7px; font-size: 13px; pointer-events: none; }
 .stage .execution-demo figcaption { justify-content: space-between; flex-wrap: wrap; gap: 5px 12px; padding: 4px 2px 0; }
+/* Keep the cue inside the visible part of the player on short screens. */
+:is(#start, #stuck) :is(.execution-player, .execution-screen) { overflow: clip; }
 .demo-next {
+  grid-area: 1 / 1;
+  place-self: end;
+  position: sticky;
+  bottom: 14px;
+  margin: 0 14px 2px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 0 5px 8px;
+  gap: 10px;
+  padding: 10px 15px;
+  border-radius: 6px;
   font: 12px/1.65 var(--medium);
-  color: var(--ink);
+  background: var(--dark);
+  color: white;
+  box-shadow: 0 2px 8px #2033281a;
 }
 .demo-next span { font: 18px/1 sans-serif; }
-.demo-next:hover { color: var(--rust); }
+.demo-next:hover { background: var(--ink); }
+@media (max-height: 780px) {
+  /* Leave the animated Continue task button visible on the right. */
+  .demo-next { justify-self: start; gap: 6px; padding-inline: 10px; }
+}
 .execution-originals { display: flex; align-items: baseline; gap: 12px; }
 .execution-originals a { text-decoration: underline; text-decoration-color: #accdc7; padding-block: 5px; }
 
@@ -350,10 +364,6 @@
   .execution-controls { gap: 6px; padding-inline: 3px; }
   .execution-originals { gap: 10px; }
   .stage .execution-demo figcaption { justify-content: center; }
-}
-@container (max-width: 555px) {
-  .stage .execution-demo figcaption:has(.demo-next:not([hidden])) { justify-content: center; }
-  .demo-next { order: -1; width: 100%; justify-content: center; padding-inline: 0; }
 }
 @container (max-width: 470px) {
   .stage .execution-demo figcaption { flex-direction: column; align-items: center; gap: 0; }

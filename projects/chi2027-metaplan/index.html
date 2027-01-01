@@ -15,13 +15,13 @@
   <link rel="icon" href="../../favicon.ico">
   <link rel="stylesheet" href="../../css/fonts.css">
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
-  <link rel="stylesheet" href="project.css?v=plain-controls">
-  <link rel="stylesheet" href="execution.css?v=plain-controls">
+  <link rel="stylesheet" href="project.css?v=continuous-demo">
+  <link rel="stylesheet" href="execution.css?v=continuous-demo">
   <link rel="stylesheet" href="stages.css?v=play-all">
   <link rel="stylesheet" href="../../css/project-research.css">
-  <script type="module" src="project.js"></script>
-  <script type="module" src="execution.js?v=playback-speed"></script>
-  <script type="module" src="stages.js?v=scroll-start"></script>
+  <script type="module" src="project.js?v=continuous-demo"></script>
+  <script type="module" src="execution.js?v=continuous-demo"></script>
+  <script type="module" src="stages.js?v=continuous-demo"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,6 +54,7 @@
         <div class="resources">
           <a class="primary" data-resource="pdf" href="../../papers/chi2027-metaplan.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6M9 17h6"/></svg>PDF</a>
           <a data-resource="code" href="https://github.com/lumia-zhu/MetaPlan" target="_blank" rel="noopener"><i class="fa fa-github fa-lg" aria-hidden="true"></i>Code</a>
+          <a data-resource="demo" href="#design-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>Demo</a>
           <a data-resource="arxiv" href="https://arxiv.org/abs/2612.33599" target="_blank" rel="noopener">arXiv</a>
           <a href="#citation">Cite</a>
         </div>
@@ -82,9 +83,9 @@
       <div class="stages">
         <div class="stage-nav" hidden>
           <div class="tabs" role="tablist" aria-label="Task stages">
-            <button type="button" role="tab" id="tab-start" aria-controls="start" aria-selected="true">Initiation</button>
-            <button type="button" role="tab" id="tab-stuck" aria-controls="stuck" aria-selected="false" tabindex="-1">Execution</button>
-            <button type="button" role="tab" id="tab-reflect" aria-controls="reflect" aria-selected="false" tabindex="-1">Reflection</button>
+            <button type="button" role="tab" id="tab-start" aria-controls="start" aria-selected="true"><span aria-hidden="true">01</span> Initiation</button>
+            <button type="button" role="tab" id="tab-stuck" aria-controls="stuck" aria-selected="false" tabindex="-1"><span aria-hidden="true">02</span> Execution</button>
+            <button type="button" role="tab" id="tab-reflect" aria-controls="reflect" aria-selected="false" tabindex="-1"><span aria-hidden="true">03</span> Reflection</button>
           </div>
           <button type="button" class="play-all" hidden>
             <i class="fa fa-play" aria-hidden="true"></i>
@@ -155,6 +156,7 @@
                     <button class="started-step" type="button" aria-label="Mark the first step complete"><i class="fa fa-square-o" aria-hidden="true"></i><span>Open the PDF and skim the abstract.</span></button>
                   </div>
                 </div>
+                <button type="button" class="demo-next" hidden>Up next · Execution <span aria-hidden="true">→</span></button>
               </div>
             </div>
             <figcaption>
@@ -163,7 +165,6 @@
                 <a class="figure-link" href="assets/task-hub.png" target="_blank" rel="noopener" data-preview-alt="The Task Hub, first-step prompt and daily mood check-in in Figure 2a–b.">Task Hub</a>
                 <a class="figure-link" href="assets/first-step.png" target="_blank" rel="noopener" data-preview-alt="A student can enter a first step, choose a suggested action or skip the prompt.">First step</a>
               </span>
-              <button type="button" class="demo-next" hidden>Next · Execution <span aria-hidden="true">→</span></button>
             </figcaption>
           </figure>
           <figure class="first-step">
@@ -239,6 +240,7 @@
                     <div class="task-actions"><span>When one small action feels doable, try it.</span><button type="button" class="task-continue">Continue task</button></div>
                   </div>
                 </div>
+                <button type="button" class="demo-next" hidden>Up next · Reflection <span aria-hidden="true">→</span></button>
               </div>
               <div class="execution-controls" role="group" aria-label="Demonstration playback">
                 <button type="button" class="execution-toggle" aria-label="Play demo"><i class="fa fa-play" aria-hidden="true"></i></button>
@@ -271,7 +273,6 @@
                 <a class="figure-link" href="assets/stuck-reason.png" target="_blank" rel="noopener" data-preview-alt="A student can select a common reason or write their own.">Prompt</a>
                 <a class="figure-link" href="assets/stuck.png" target="_blank" rel="noopener" data-preview-alt="A student who keeps jumping between sections discusses a guiding question with AI.">Chat</a>
               </span>
-              <button type="button" class="demo-next" hidden>Next · Reflection <span aria-hidden="true">→</span></button>
             </figcaption>
           </figure>
           <figure class="execution-flow">
