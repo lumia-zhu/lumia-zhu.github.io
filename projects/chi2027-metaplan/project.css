@@ -65,14 +65,29 @@ figcaption a { flex: none; }
 .intro { margin: 15px 0 24px; max-width: 79ch; }
 .intro, .stage p { text-wrap: pretty; }
 .intro a, .reference a, .stage p a { text-decoration: underline; text-decoration-color: #accdc7; }
-.tabs { display: flex; gap: 34px; border-bottom: 1px solid var(--line); }
+.stage-nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 34px; }
 .tabs button { position: relative; font: 14px/1.5 var(--medium); padding: 12px 0; color: var(--muted); }
 #tab-start { --tone: #247257; }
 #tab-stuck { --tone: #ae4b15; }
 #tab-reflect { --tone: #3767a1; }
 .tabs button[aria-selected=true], .tabs button:hover { color: var(--tone); }
 .tabs button[aria-selected=true]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: currentColor; }
+.play-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 0 5px 10px;
+  font: 13px/1.5 var(--medium);
+  white-space: nowrap;
+  color: var(--dark);
+}
+.play-all:hover { color: var(--accent); }
+.play-all i { font-size: 11px; }
+.tour-duration { font: 12px/1.5 "poppins-regular", sans-serif; color: var(--muted); }
 .stage { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 7%; align-items: center; margin-top: 34px; scroll-margin-top: 90px; }
+.execution-chapters[hidden] + .stage-insight { margin-top: 1em; }
 .stage p .figure-link { display: inline; }
 .stage em { font-family: var(--medium); font-style: normal; }
 #reflect img { height: clamp(318px, 35vw, 415px); object-fit: contain; }
@@ -119,12 +134,13 @@ figcaption a { flex: none; }
 pre { padding: 20px; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font-family: Consolas, "Liberation Mono", monospace; }
 #copy-status { min-height: 24px; margin-top: 6px; font-size: 12px; color: var(--accent); }
-dialog { border: 0; padding: 14px 20px; border-radius: 8px; max-width: min(96vw, 1480px); text-align: right; }
+dialog { border: 0; }
+.figure-preview { padding: 14px 20px; border-radius: 8px; max-width: min(96vw, 1480px); text-align: right; }
 dialog::backdrop { background: rgb(20 33 32 / .7); }
-dialog img { max-height: 75vh; width: auto; max-width: 100%; margin: auto; object-fit: contain; }
-dialog button { color: var(--ink); font-size: 30px; line-height: 1; width: 44px; height: 44px; }
-dialog a { display: inline-block; padding: 12px 0 4px; font-size: 13px; }
-html:has(dialog[open]) { overflow: hidden; }
+.figure-preview img { max-height: 75vh; width: auto; max-width: 100%; margin: auto; object-fit: contain; }
+.figure-preview button { color: var(--ink); font-size: 30px; line-height: 1; width: 44px; height: 44px; }
+.figure-preview a { display: inline-block; padding: 12px 0 4px; font-size: 13px; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 @media (max-width: 960px) {
   .shell { width: calc(100% - 48px); }
@@ -163,14 +179,19 @@ html:has(dialog[open]) { overflow: hidden; }
   .findings-list h3 { font-size: 18px; }
   .implementation-links { column-gap: 16px; }
   .implementation-links a { font-size: 13px; }
-  .tabs { justify-content: space-between; gap: 8px; }
+  .stage-nav { gap: 12px; }
+  .tabs { gap: clamp(12px, 4vw, 22px); }
   .tabs button { font-size: 13px; }
+  .play-all { gap: 5px; padding-left: 0; font-size: 12px; }
   figcaption { flex-wrap: wrap; font-size: 11px; }
   .toolbar { padding: 8px 12px; gap: 10px; flex-wrap: wrap; font-size: 11px; }
   pre { padding: 13px; font-size: 11px; }
-  dialog { padding: 6px 10px; }
+  .figure-preview { padding: 6px 10px; }
 }
 @media (max-width: 425px) {
+  .tour-duration { display: none; }
+  .tabs { gap: 12px; }
+  .tabs button { font-size: 12px; }
   .scores dt { max-width: 9em; }
   .statistics { flex-direction: column; }
 }
@@ -178,6 +199,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .authors { display: grid; grid-template-columns: max-content max-content; column-gap: 26px; }
 }
 @media (max-width: 374px) {
+  .stage-nav, .tabs { gap: 8px; }
   .shell { width: calc(100% - 28px); }
   nav { gap: 8px; font-size: 10px; }
   .back span { display: none; }
@@ -186,9 +208,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .implementation-links { column-gap: 10px; }
   .implementation-links a { font-size: 12px; }
 }
+@media (max-height: 580px) {
+  html { scroll-padding-top: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .resources a { transition: background-color .16s, border-color .16s; }
   .stage[role="tabpanel"] { animation: reveal .18s ease-out; }
-  @keyframes reveal { from { opacity: .3; transform: translateY(4px); } }
+  @keyframes reveal { from { opacity: .3; } }
 }
