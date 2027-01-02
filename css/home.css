@@ -114,21 +114,30 @@
     background: #66BAB7;
 }
 .selected-pubs .sel-pub-item { padding: 1.45rem 0; border-bottom: 0; }
-/* Compact labels with deliberate gaps; keep the original paper typography. */
 .selected-pubs .sel-pub-body {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
 }
-.selected-pubs .sel-pub-body .pub-badge {
-    align-self: flex-start;
-    line-height: 1.8;
-    /* Optical centering for Poppins capitals; preserve the total label height. */
-    padding: .3rem .7rem .1rem;
-    margin-bottom: .8rem;
-}
 .selected-pubs .sel-pub-title { margin-bottom: .7rem; }
-.selected-pubs .sel-pub-authors { margin-bottom: 1rem; }
+.selected-pubs .sel-pub-authors {
+    margin-bottom: 1rem;
+    text-wrap: balance;
+}
+.selected-pubs .sel-pub-authors > span { white-space: nowrap; }
+.selected-pubs .sel-pub-authors .pub-badge {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 1.09rem;
+    line-height: 1;
+}
+.selected-pubs .venue-separator {
+    padding-inline: .32rem;
+    color: #889994;
+    font: normal 1.27rem/1 "poppins-medium", sans-serif;
+}
 /* Size each row to the links themselves, without the surrounding text baseline. */
 .selected-pubs .pub-links li { display: flex; align-items: center; }
 .selected-pubs .pub-links a { white-space: nowrap; }
@@ -138,8 +147,7 @@
 @container (max-width: 26rem) {
     .selected-pubs .pub-links:has(li:nth-child(5)) a { padding-inline: .46rem; }
 }
-/* Label (2.2rem) + gap (.8rem) places the image at the title's first line. */
-.selected-pubs .sel-pub-thumb { margin-top: 3rem; }
+.selected-pubs .sel-pub-thumb { margin-top: 0; }
 .selected-pubs .sel-pub-thumb img {
     aspect-ratio: 2 / 1;
     object-fit: contain;
