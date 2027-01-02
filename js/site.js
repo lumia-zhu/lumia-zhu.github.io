@@ -82,6 +82,16 @@
     });
   });
 
+  // In the stacked CHI 2026 layout, the demo heading precedes the animation.
+  const demo = document.querySelector('.selected-pubs a[data-stacked-anchor]');
+  if (demo) {
+    const stacked = window.matchMedia('(max-width: 780px)');
+    const animation = demo.hash;
+    const alignDemo = () => { demo.hash = stacked.matches ? demo.dataset.stackedAnchor : animation; };
+    alignDemo();
+    stacked.addEventListener('change', alignDemo);
+  }
+
   const lightbox = document.getElementById('lightbox');
   const preview = document.getElementById('lightbox-img');
   function closePreview() {

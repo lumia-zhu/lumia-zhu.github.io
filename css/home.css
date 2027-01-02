@@ -116,6 +116,7 @@
 .selected-pubs .sel-pub-item { padding: 1.45rem 0; border-bottom: 0; }
 /* Compact labels with deliberate gaps; keep the original paper typography. */
 .selected-pubs .sel-pub-body {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
 }
@@ -130,6 +131,13 @@
 .selected-pubs .sel-pub-authors { margin-bottom: 1rem; }
 /* Size each row to the links themselves, without the surrounding text baseline. */
 .selected-pubs .pub-links li { display: flex; align-items: center; }
+.selected-pubs .pub-links a { white-space: nowrap; }
+@container (max-width: 28rem) {
+    .selected-pubs .pub-links:has(li:nth-child(5)) { column-gap: .54rem; }
+}
+@container (max-width: 26rem) {
+    .selected-pubs .pub-links:has(li:nth-child(5)) a { padding-inline: .46rem; }
+}
 /* Label (2.2rem) + gap (.8rem) places the image at the title's first line. */
 .selected-pubs .sel-pub-thumb { margin-top: 3rem; }
 .selected-pubs .sel-pub-thumb img {
