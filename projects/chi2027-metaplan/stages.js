@@ -1,5 +1,5 @@
 import { registerDemo } from './project.js?v=continuous-demo';
-import { createReflectionSession } from './reflection-replies.js';
+import { createReflectionSession, dayPrompts, weekPrompts } from './reflection-replies.js?v=reflection-prompts';
 
 // Initiation and Reflection share the same controls and timing conventions as Execution.
 (() => {
@@ -414,23 +414,21 @@ import { createReflectionSession } from './reflection-replies.js';
       // Adapted from the exchange in Figure 3a.
       turns: [
         {
-          at: 0,
-          greeting: { text: 'Good afternoon! You finished **both tasks** you planned for today 😊', chart: 'day-completion' },
-          text: 'You spent **nearly 49 minutes** on the CHI paper, even with a stuck point along the way.',
-          chart: 'day-duration',
+          at: 0, chart: 'day-duration', prompts: dayPrompts[0],
+          text: 'Good afternoon! 😊 You spent **nearly 49 minutes** reading the CHI paper.',
           ask: 'When you think back to that reading, what comes to mind first?'
         },
         { ...firstReply, text: 'The paper felt harder to start than it actually was once I got into it.' },
         {
-          at: 19, chart: 'day-activity',
-          text: 'It’s really useful that you noticed that gap between how the task felt before you started and what it was like once you dug in.',
-          ask: 'What small thing happened right before you pushed past that initial stuck feeling to start reading?'
+          at: 19, chart: 'day-activity', prompts: dayPrompts[1],
+          text: 'Getting started felt harder than the reading itself. Later, you noted that you were **jumping between sections**.',
+          ask: 'What helped you get back on track?'
         },
         { ...secondReply, text: 'I think focusing on just the next section helped.' },
         {
-          at: 35,
-          text: 'I like how specific that is. You had a whole paper in front of you, and you gave yourself just **one section** to think about.',
-          ask: 'How might it feel to try that again the next time a paper feels heavy to start?'
+          at: 35, prompts: dayPrompts[2],
+          text: 'You had a whole paper in front of you, and you gave yourself just **one section** to think about.',
+          ask: 'How might you try that again next time?'
         }
       ]
     };
@@ -439,29 +437,26 @@ import { createReflectionSession } from './reflection-replies.js';
       // Figure 3b supplies the weekly charts. The dialogue is illustrative.
       turns: [
         {
-          at: 0,
-          greeting: { text: 'Good afternoon! On **four days** this week, you finished everything you’d planned 😊', chart: 'week-overview' },
-          text: 'You spent about **86 minutes a day** on your tasks.',
-          chart: 'week-averages',
-          ask: 'I’m curious about the days behind that average. Which one stands out to you?'
+          at: 0, chart: 'week-averages', prompts: weekPrompts[0],
+          text: 'Good afternoon! 😊 You spent about **86 minutes a day** on tasks this week.',
+          ask: 'When you think about the days behind that average, which one stands out?'
         },
         { ...firstReply, text: 'Saturday surprised me. I felt just okay, but I finished everything I’d planned.' },
         {
-          at: 19, chart: 'week-activity',
-          text: 'That “just okay” would be easy to miss if we looked at your list of finished tasks alone. I’m curious about that stretch of activity on **Saturday afternoon**.',
-          ask: 'What do you remember about how you got started that afternoon?'
+          at: 19, chart: 'week-activity', prompts: weekPrompts[1],
+          text: 'You felt “just okay” on Saturday but finished everything. Take a look at **Saturday afternoon**.',
+          ask: 'How did you get started that day?'
         },
         { ...secondReply, text: 'I sat down with a friend and we picked a question we both wanted the paper to answer.' },
         {
-          at: 35,
-          text: 'I’m glad you mentioned your friend. I’d never have guessed from the chart that you went into that paper with **a question you both cared about**.',
-          ask: 'What part of that afternoon would you like to bring into next week’s reading?'
+          at: 35, prompts: weekPrompts[2],
+          text: 'You and your friend started with **one question you both cared about**. The chart alone couldn’t tell me that.',
+          ask: 'What would you like to try again next week?'
         }
       ]
     };
     let example = day;
     let turns = [];
-    let chartCues = [];
     const sessions = new Map();
     let session;
     let target = null;
@@ -504,18 +499,12 @@ import { createReflectionSession } from './reflection-replies.js';
     }
 
     function bubble(turn) {
-      const { text, type, greeting, ask } = turn;
+      const { text, type, ask } = turn;
       const node = document.createElement('div');
       node.className = type ? 'student-turn' : 'ai-turn';
       if (type) {
         node.textContent = text;
         return node;
-      }
-      if (greeting) {
-        const intro = document.createElement('span');
-        intro.className = 'review-greeting';
-        appendObservation(intro, greeting);
-        node.append(intro);
       }
       appendObservation(node, turn);
       if (ask) {
@@ -536,13 +525,16 @@ import { createReflectionSession } from './reflection-replies.js';
         dashboard.scrollTop += box.top - panel.top - margin;
       }
     }
-    function spotlight(id, temporary = false) {
+    function spotlight(id, temporary = false, source = null) {
       clearTimeout(fadeTimer);
       target?.classList.remove('in-focus');
       target = id ? find('#' + id) : null;
       target?.classList.add('in-focus');
+      const log = ui.manual ? practice : chat;
+      const active = source || (id && [...log.querySelectorAll('.ai-turn:not([hidden]) .reference-link')]
+        .reverse().find(link => link.getAttribute('aria-controls') === id));
       for (const link of find('.review-dialogue').querySelectorAll('.reference-link')) {
-        link.setAttribute('aria-pressed', String(link.getAttribute('aria-controls') === id));
+        link.setAttribute('aria-pressed', String(link === active));
       }
       frameChart();
       if (temporary) fadeTimer = setTimeout(() => spotlight(null), highlightDuration);
@@ -552,7 +544,7 @@ import { createReflectionSession } from './reflection-replies.js';
       if (!link) return;
       ui.pause();
       hideNote();
-      spotlight(link.getAttribute('aria-controls'), true);
+      spotlight(link.getAttribute('aria-controls'), true, link);
     });
     function hideNote() {
       find('.review-dashboard').querySelectorAll('.trace-point').forEach(point => {
@@ -599,12 +591,7 @@ import { createReflectionSession } from './reflection-replies.js';
       find('.review-date').textContent = example.date;
       find('.review-source').textContent = daily ? 'Day example · Fig. 3a' : 'Week example · Fig. 3b';
       periods.forEach((button, i) => button.setAttribute('aria-pressed', String((i === 0) === daily)));
-      session = sessions.get(example) || newSession();
-      showChoices();
       turns = example.turns.map(turn => ({ ...turn, node: bubble(turn) }));
-      // The opening is a single message. Give each reference its own spotlight.
-      chartCues = turns.filter(turn => turn.chart).flatMap(({ at, chart, greeting }) =>
-        greeting ? [{ at, chart: greeting.chart }, { at: at + 6, chart }] : [{ at, chart }]);
       chat.replaceChildren(...turns.map(turn => turn.node));
       hideNote();
       spotlight(null);
@@ -628,11 +615,13 @@ import { createReflectionSession } from './reflection-replies.js';
       for (const node of visible) node.style.marginBottom = '';
       const last = visible[visible.length - 1];
       const bottom = last.offsetTop + last.offsetHeight;
-      const first = visible.find(node => bottom - node.offsetTop <= log.clientHeight);
+      // Keep a reply with its questions. Never scroll past the reply just to fit the chips.
+      const first = visible.find(node => node !== suggestions && bottom - node.offsetTop <= log.clientHeight);
       if (first && first !== visible[0]) {
         last.style.marginBottom = (log.clientHeight - bottom + first.offsetTop) + 'px';
       }
-      log.scrollTo({ top: log.scrollHeight, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
+      const top = !first && last === suggestions ? last.previousElementSibling.offsetTop : log.scrollHeight;
+      log.scrollTo({ top, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
     }
     if (window.ResizeObserver) {
       const resize = new ResizeObserver(() => {
@@ -671,11 +660,16 @@ import { createReflectionSession } from './reflection-replies.js';
       const typing = turns.find(turn => time >= turn.type && time < turn.at);
       typeInto(input, typing?.text || '', typing ? between(time, typing.type, typing.at - .4) : 0);
       send.classList.toggle('ready', !!typing);
-      if (changed) follow(chat, animate);
+      const latest = turns.findLast(turn => time >= turn.at);
+      if (changed || !animate) {
+        showPrompts(latest.node, latest.prompts, animate);
+        follow(chat, animate);
+      }
 
       // As in MetaPlan, a chart reference lights up the data pane after the
       // assistant speaks. A reader can reactivate any reference in the thread.
-      const cue = chartCues.find(cue => time >= cue.at + .3 && time < cue.at + .3 + highlightDuration / 1000);
+      const elapsed = time - latest.at;
+      const cue = latest.chart && elapsed >= .3 && elapsed < (latest.at === 0 ? 10 : 7) ? latest : null;
       const showMarker = cue?.chart === 'day-activity' && time >= cue.at + 1.2;
       if (autoChart !== cue?.chart || !animate) {
         autoChart = cue?.chart;
@@ -697,16 +691,23 @@ import { createReflectionSession } from './reflection-replies.js';
       const messages = example.turns.filter(turn => turn.at <= (resume ? ui.time : still));
       const student = messages.filter(turn => turn.type).at(-1);
       return {
-        router: createReflectionSession(example === week, student?.text),
+        router: createReflectionSession(example === week, student?.text, messages.at(-1).prompts),
         messages, draft: '', ended: false
       };
     }
 
-    function showChoices() {
-      const { ended, router } = session;
-      const choices = router.prompts();
+    // Move one set of controls with the active reply, including on reverse seeks.
+    function showPrompts(node, choices, animate) {
+      suggestions.hidden = !choices;
+      if (!choices) return;
       prompts.forEach((button, i) => { button.textContent = choices[i]; });
-      suggestions.hidden = ended;
+      if (node.nextElementSibling !== suggestions) {
+        node.after(suggestions);
+        if (animate && !reduced.matches) suggestions.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
+      }
+    }
+
+    function updateComposer(ended) {
       end.querySelector('span').textContent = ended ? 'New reflection' : 'End reflection';
       end.firstElementChild.className = ended ? 'fa fa-repeat' : 'fa fa-check';
       input.disabled = ended;
@@ -714,19 +715,23 @@ import { createReflectionSession } from './reflection-replies.js';
       send.disabled = ended || !ui.manual || !input.value.trim();
     }
 
+    function updatePractice() {
+      const { ended, messages } = session;
+      showPrompts(practice.lastElementChild, !ended && messages.at(-1).prompts, true);
+      updateComposer(ended);
+    }
+
     function begin(resume = false) {
       hideNote();
-      if (!sessions.has(example)) {
-        session = newSession(resume);
-        sessions.set(example, session);
-      }
+      session = sessions.get(example) || newSession(resume);
+      sessions.set(example, session);
       practice.replaceChildren(...session.messages.map(bubble));
       input.value = session.draft;
       input.classList.remove('writing');
       send.classList.remove('ready');
-      showChoices();
       go(ui.time, 'practice');
-      const chart = session.messages.at(-1)?.chart;
+      updatePractice();
+      const chart = !session.ended && session.messages.at(-1)?.chart;
       spotlight(chart, !!chart);
       follow(practice);
       if (!session.ended) input.focus({ preventScroll: true });
@@ -742,7 +747,7 @@ import { createReflectionSession } from './reflection-replies.js';
       session.ended = !!next.ended;
       hideNote();
       spotlight(next.chart, !!next.chart);
-      showChoices();
+      updatePractice();
       follow(practice, true);
       (session.ended ? end : input).focus({ preventScroll: true });
     }
@@ -767,7 +772,7 @@ import { createReflectionSession } from './reflection-replies.js';
       });
     }
     end.addEventListener('click', () => {
-      if (session.ended) {
+      if (ui.manual && session.ended) {
         sessions.delete(example);
         begin();
         return;
@@ -777,7 +782,7 @@ import { createReflectionSession } from './reflection-replies.js';
       input.value = session.draft = '';
       hideNote();
       spotlight(null);
-      showChoices();
+      updatePractice();
       follow(practice);
       end.focus({ preventScroll: true });
     });
@@ -797,10 +802,9 @@ import { createReflectionSession } from './reflection-replies.js';
       },
       reset() {
         sessions.clear();
-        session = newSession();
         practice.replaceChildren();
         input.value = '';
-        showChoices();
+        updateComposer(false);
         hideNote();
         spotlight(null);
       }

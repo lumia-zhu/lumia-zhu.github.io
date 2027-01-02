@@ -17,11 +17,11 @@
   <link rel="stylesheet" href="../../css/font-awesome/css/font-awesome.min.css">
   <link rel="stylesheet" href="project.css?v=continuous-demo">
   <link rel="stylesheet" href="execution.css?v=continuous-demo">
-  <link rel="stylesheet" href="stages.css?v=play-all">
+  <link rel="stylesheet" href="stages.css?v=reflection-prompts">
   <link rel="stylesheet" href="../../css/project-research.css">
   <script type="module" src="project.js?v=continuous-demo"></script>
-  <script type="module" src="execution.js?v=continuous-demo"></script>
-  <script type="module" src="stages.js?v=continuous-demo"></script>
+  <script type="module" src="execution.js?v=ai-label"></script>
+  <script type="module" src="stages.js?v=reflection-prompts"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -224,13 +224,13 @@
                   <div class="task-body">
                     <div class="task-chat" tabindex="0" role="region" aria-label="Sample conversation">
                       <div class="conversation-reason"><b>Blocker</b> <span>I keep jumping between sections while making my slides.</span></div>
-                      <div class="ai-turn" data-at="7.4"><small>MetaPlan</small>You’ve tried a few sections. What question does your slide need to answer?</div>
+                      <div class="ai-turn" data-at="7.4"><small>AI</small>You’ve tried a few sections. What question does your slide need to answer?</div>
                       <div class="student-turn" data-at="12.9" data-type="10.7"><small>Student</small>How did they measure metacognition?</div>
-                      <div class="ai-turn" data-at="14.2"><small>MetaPlan</small>You could skim the <b>Method</b> section for what students filled out. Would that help?</div>
+                      <div class="ai-turn" data-at="14.2"><small>AI</small>You could skim the <b>Method</b> section for what students filled out. Would that help?</div>
                       <div class="student-turn" data-at="19.9" data-type="17.4"><small>Student</small>I tried. I keep mixing up the questionnaires.</div>
-                      <div class="ai-turn" data-at="21.3"><small>MetaPlan</small>Think of a paper where the method made sense to you. What helped it click?</div>
+                      <div class="ai-turn" data-at="21.3"><small>AI</small>Think of a paper where the method made sense to you. What helped it click?</div>
                       <div class="student-turn" data-at="27" data-type="24.5"><small>Student</small>I usually start with a result I understand.</div>
-                      <div class="ai-turn" data-at="28.4"><small>MetaPlan</small>Then try tracing <b>one score in Findings</b> back to the questionnaire it came from.</div>
+                      <div class="ai-turn" data-at="28.4"><small>AI</small>Then try tracing <b>one score in Findings</b> back to the questionnaire it came from.</div>
                     </div>
                     <div class="task-chat practice-chat" role="log" aria-label="Guided practice with scripted replies" tabindex="0" hidden></div>
                     <div class="task-compose">
@@ -409,10 +409,10 @@
                     <div class="task-title">AI Assistant <button type="button" class="end-review"><i class="fa fa-check" aria-hidden="true"></i> <span>End reflection</span></button></div>
                     <div class="task-chat" tabindex="0" role="region" aria-label="An example conversation"></div>
                     <div class="task-chat practice-chat" tabindex="0" role="log" aria-label="Reflection with scripted replies" hidden></div>
-                    <div class="explore-prompts">
-                      <div>You could explore</div>
-                      <button type="button">When was I most active?</button>
-                      <button type="button">Which apps did I use?</button>
+                    <div class="explore-prompts" role="group" aria-label="You could explore" hidden>
+                      <div aria-hidden="true">You could explore</div>
+                      <button type="button"></button>
+                      <button type="button"></button>
                     </div>
                     <div class="task-compose">
                       <textarea class="task-draft" rows="2" aria-label="Your reflection" maxlength="180" autocomplete="off" spellcheck="false" placeholder="Share what you’re thinking…" readonly></textarea>

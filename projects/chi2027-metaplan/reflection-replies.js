@@ -6,6 +6,20 @@ const mood = 'How did my mood vary?';
 const advice = 'Any ideas for next time?';
 const tasks = 'How did my tasks compare?';
 const average = 'What was my daily average?';
+const stuckPoint = 'Where did I get stuck?';
+const note = 'What did I write?';
+const refocus = 'How could I refocus?';
+const section = 'How do I pick a section?';
+const retry = 'What if I get stuck again?';
+const weekend = 'How did Sunday compare?';
+const completed = 'Which days did I finish everything?';
+const together = 'How do we pick a question?';
+const alone = 'What if I read alone?';
+const start = 'How could I start small?';
+const question = 'What could I ask myself?';
+
+export const dayPrompts = [[tasks, stuckPoint], [note, refocus], [section, retry]];
+export const weekPrompts = [[mood, active], [weekend, completed], [together, alone]];
 
 const weekDays = [
   [/friday|周五|星期五/, 'Friday', 'about 67%'],
@@ -47,31 +61,83 @@ const strategies = {
   }
 };
 
-export function createReflectionSession(weekly, context = '') {
-  const starter = weekly ? [mood, active] : [active, apps];
+export function createReflectionSession(weekly, context = '', previous = []) {
   let topic = strategyIn(context.toLowerCase());
   let lastMove;
-
-  // Suggested questions are alternate entry points, never required replies.
-  function prompts() {
-    if (!lastMove) return starter;
-    const other = weekly ? average : tasks;
-    if (lastMove === 'advice' || lastMove === 'apps') return [other, active];
-    if (lastMove === 'activity') return [weekly ? mood : apps, advice];
-    if (lastMove === 'emotion' || lastMove === 'unsure') return [active, other];
-    return [lastMove === 'comparison' || lastMove === 'average' ? active : other, advice];
-  }
+  const data = weekly ? [active, mood, average, completed] : [tasks, active, stuckPoint, apps];
+  const followUps = {
+    comparison: weekly ? [active, completed, average, weekend] : [stuckPoint, start, active, refocus],
+    average: [mood, active, completed, weekend],
+    completion: weekly ? [weekend, average, mood, active] : [tasks, stuckPoint, active, apps],
+    weekend: [weekend, active, average, completed],
+    activity: [stuckPoint, weekly ? weekend : apps, note, advice],
+    apps: [active, refocus, stuckPoint, note],
+    mood: [active, tasks, start, advice],
+    stuck: [note, refocus, section, retry],
+    note: [refocus, question, section, retry],
+    starting: [section, stuckPoint, start, question],
+    company: [together, alone, question, section],
+    alone: [start, section, retry, question],
+    retry: [note, refocus, start, question],
+    section: [section, retry, question, start],
+    notes: [question, section, advice, start],
+    question: [section, alone, retry, start],
+    strategy: [start, question, section, advice],
+    advice: [question, retry, section, start],
+    emotion: [start, advice, refocus, question],
+    unsure: [note, active, start, stuckPoint]
+  };
 
   function respond(message) {
     const text = message.trim().toLowerCase().replaceAll('’', "'");
+    const matches = label => label.replace(/\?$/, '').toLowerCase() === text.replace(/[?？.!]+$/, '');
     const move = (name, response) => {
       lastMove = name;
-      return response;
+      // Offer two new directions after each reply, even on repeated topics.
+      const options = followUps[name === 'strategy' ? topic : name] || data;
+      previous = [...new Set([...options, ...data, start, advice])]
+        .filter(label => !previous.includes(label) && !matches(label))
+        .slice(0, 2);
+      return { ...response, prompts: previous };
     };
     const intent = text.replace(/^(?:i'm |i am |we're |let's |please |i want to |i'd like to |we can |ok[,. ]+)/, '');
     const finished = /^(?:done|stop|end|finish|that's (?:it|all|enough)|enough|no more|all done|thanks|thank you)(?: (?:here|now|for (?:today|now)|the reflection|reflection|there|reflecting|please))?[.! ,]*$/.test(intent);
     if (finished || /^(?:end|stop|finish) (?:our |the |this )?(?:reflection|conversation|chat)|先这样|到这里|结束反思|^结束|不用了|可以了|再见/.test(intent)) {
       return { ended: true, text: 'We can leave it here. Thanks for taking a moment to look back with me.' };
+    }
+
+    if (matches(stuckPoint) || matches(note)) {
+      topic = 'stuck';
+      return move(matches(note) ? 'note' : 'stuck', {
+        text: matches(note)
+          ? 'Your note says “I keep jumping between sections while making my slides.”'
+          : 'You marked a **stuck point** while moving between sections of the CHI paper to make your slides.',
+        chart: weekly ? 'week-activity' : 'day-activity',
+        ask: 'What were you looking for in the paper at that point?'
+      });
+    }
+    if (matches(refocus)) {
+      return move('advice', { text: topic === 'apps'
+        ? 'Before switching apps, you could jot down what you need from the next window. What would tell you it’s time to switch back?'
+        : 'Try writing down the one thing your slide needs to explain. Which section would you check first?' });
+    }
+    if (matches(retry)) {
+      return move('retry', { text: 'You could mark the sentence where you lost the thread and write down one question about it before switching sections.' });
+    }
+    if (matches(section)) {
+      return move('advice', { text: 'Start with a result you understand. If you want to know how it was measured, follow it back to **Method**.' });
+    }
+    if (matches(together)) {
+      return move('company', { text: 'Each of you could name one thing you want to learn from the paper. Which question would you both like to answer first?' });
+    }
+    if (matches(alone)) {
+      return move('alone', { text: 'You could write one question in your notes before you start, then read just far enough to find a first answer.' });
+    }
+    if (matches(question)) {
+      return move('question', { text: 'Try asking “What did the students actually do in this study?” Which part of the paper would you open to find out?' });
+    }
+    if (matches(start)) {
+      return move('starting', { text: 'You could read just the first paragraph of the abstract. What would you want to know before reading on?' });
     }
 
     const strategy = strategyIn(text);
@@ -123,8 +189,9 @@ export function createReflectionSession(weekly, context = '') {
       });
     }
     if (weekly && (days.length >= 2 || /mood|心情|情绪/.test(text) || (comparison && !time))) {
-      const weekend = !days.length || (days.length === 2 && days[0][1] === 'Saturday' && days[1][1] === 'Sunday');
-      return move('comparison', weekend ? {
+      const compareWeekend = !days.length || matches(weekend) ||
+        (days.length === 2 && days[0][1] === 'Saturday' && days[1][1] === 'Sunday');
+      return move('comparison', compareWeekend ? {
         text: 'You marked a brighter mood on **Sunday** than on **Saturday**. On Saturday you finished everything you’d planned, and on Sunday you finished 40%.',
         chart: 'week-overview', ask: 'What stands out when you think back to those two days?'
       } : {
@@ -203,5 +270,5 @@ export function createReflectionSession(weekly, context = '') {
     });
   }
 
-  return { respond, prompts };
+  return { respond };
 }

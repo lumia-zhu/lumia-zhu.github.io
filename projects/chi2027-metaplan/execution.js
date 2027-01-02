@@ -281,7 +281,7 @@ import { registerDemo } from './project.js?v=continuous-demo';
     const bubble = document.createElement('div');
     const label = document.createElement(role === 'Blocker' ? 'b' : 'small');
     label.textContent = role;
-    bubble.className = { Blocker: 'conversation-reason', MetaPlan: 'ai-turn', Student: 'student-turn' }[role];
+    bubble.className = { Blocker: 'conversation-reason', AI: 'ai-turn', Student: 'student-turn' }[role];
     bubble.append(label, role === 'Blocker' ? ' ' + text : text);
     practiceChat.append(bubble);
   }
@@ -329,7 +329,7 @@ import { registerDemo } from './project.js?v=continuous-demo';
     if (!difficulty.value.trim()) return;
     if (!practice) return showFrame(7.75, !reduced.matches);
     addTurn('Blocker', difficulty.value.trim());
-    addTurn('MetaPlan', promptFor(difficulty.value));
+    addTurn('AI', promptFor(difficulty.value));
     showPracticeChat();
   });
 
@@ -356,7 +356,7 @@ import { registerDemo } from './project.js?v=continuous-demo';
     draft.value = '';
     send.disabled = true;
     replies++;
-    addTurn('MetaPlan', promptFor(answer));
+    addTurn('AI', promptFor(answer));
     if (replies < studentTurns.length) {
       draft.focus({ preventScroll: true });
     } else {
