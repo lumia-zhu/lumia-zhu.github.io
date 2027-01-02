@@ -174,6 +174,8 @@
   const demos = new Map();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = $('#light');
+  // The homepage Demo link targets the introduction on desktop and the first heading on mobile.
+  let landingDemo = ['#demos', '#awareness-title'].includes(location.hash) ? $('#demo0 .version') : null;
   let activeDemo = null,
     preferred = null,
     startTimer = 0,
@@ -182,6 +184,11 @@
   function activate(next) {
     clearTimeout(startTimer);
     if (next === activeDemo) return;
+    // Record the position after the initial anchor scroll settles, just as for a manual selection.
+    if (next && landingDemo) {
+      if (next === landingDemo) preferred = { view: next, y: window.scrollY };
+      landingDemo = null;
+    }
     const previous = activeDemo;
     activeDemo = next;
     demos.get(previous)?.sync();
@@ -217,6 +224,10 @@
         break;
       }
       if (!inView(box)) continue;
+      if (v === landingDemo) {
+        next = v;
+        break;
+      }
       const distance = Math.abs((box.top + box.bottom - height) / 2);
       if (distance <= height * 0.3 && distance < closest) {
         next = v;
